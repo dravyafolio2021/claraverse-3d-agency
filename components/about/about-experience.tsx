@@ -133,7 +133,7 @@ function Orbit() {
       </div>
       {/* the founder at the centre of it all */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/team-dravya.webp" alt="Dravya Bansal, founder of Claraverse" width={900} height={1031} className="xp-founder" />
+      <img src="/team-dravya.webp" alt="Dravya Bansal, founder of Claraverse" width={1000} height={1350} className="xp-founder" />
       <div className="xp-layer xp-front">{rings}</div>
     </div>
   );
@@ -157,7 +157,7 @@ function Enter() {
         <div className="xp-orbit-wrap absolute inset-x-0 top-[60%] flex justify-center">
           <Orbit />
         </div>
-        <span className="xp-name absolute inset-x-0 top-[calc(60%+1.5svh)] z-[3] flex flex-col items-center gap-1">
+        <span className="xp-name absolute inset-x-0 top-[47%] z-[3] flex flex-col items-center gap-1 sm:inset-x-auto sm:top-[30%] sm:left-[calc(50%+clamp(150px,15vw,260px))] sm:items-start">
           <b className="font-display text-[clamp(18px,2.2vw,30px)] font-semibold tracking-[-0.045em] whitespace-nowrap text-paper">Dravya Bansal</b>
           <span className="text-[clamp(9px,0.9vw,11px)] font-semibold tracking-[0.18em] whitespace-nowrap text-lime uppercase">Founder, Claraverse</span>
         </span>
