@@ -23,8 +23,8 @@ const IN_THE_WORKS = ['Why Indian shoppers leave at checkout, and the fixes that
 export default async function BlogPage() {
   const [articles, categories] = await Promise.all([getArticles(), getCategoryNames()]);
   const [lead, ...rest] = articles;
-  const side = rest.slice(0, 4);
-  const more = rest.slice(4);
+  const side = rest.slice(0, 3);
+  const more = rest.slice(3);
   const today = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
   return (
