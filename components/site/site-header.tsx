@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon, Button, Wordmark } from '@/components/brand';
-import { industries, industryFocus, industryHref, resources, serviceHref, servicesIn } from '@/lib/site-data';
+import { contact, industries, industryFocus, industryHref, resources, serviceHref, servicesIn, socials } from '@/lib/site-data';
+import { SOCIAL_ICONS } from './social-icons';
 import { cn } from '@/lib/utils';
 import './cube.css';
 import { ART } from '@/components/home/industries-grid';
@@ -219,11 +220,11 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header ref={ref} className="sticky top-0 z-50 gutter pt-3.5" onClickCapture={(e) => (e.target as HTMLElement).closest('a') && (setMenu(null), setMobile(false))}>
+    <header ref={ref} className="sticky top-0 z-50 gutter pt-2 lg:pt-3.5" onClickCapture={(e) => (e.target as HTMLElement).closest('a') && (setMenu(null), setMobile(false))}>
       <div className="relative mx-auto max-w-(--container-page)" onPointerEnter={(e) => e.pointerType === 'mouse' && cancelClose()} onPointerLeave={hoverClose}>
-        <div className="flex items-center justify-between gap-4 rounded-chip border border-line bg-surface/85 py-2 pr-2 pl-5 backdrop-blur-md">
+        <div className="flex items-center justify-between gap-3 rounded-chip border border-line bg-surface/85 py-1.5 pr-1.5 pl-4 backdrop-blur-md lg:gap-4 lg:py-2 lg:pr-2 lg:pl-5">
           <Link href="/" aria-label="Claraverse home" className="text-ink" onPointerEnter={hoverClose}>
-            <Wordmark />
+            <Wordmark className="text-[16px] lg:text-[19px]" />
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-6.5 text-sm font-medium lg:flex">
             {NAV.map((n) =>
@@ -252,12 +253,15 @@ export function SiteHeader() {
             )}
           </nav>
           <div className="flex items-center gap-1.5" onPointerEnter={hoverClose}>
-            <Button href="/contact" arrow>
+            <Button href="/contact" arrow className="hidden sm:inline-flex">
               Let’s talk
             </Button>
-            <button type="button" aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} onClick={() => setMobile(!mobile)} className="flex size-11 items-center justify-center rounded-full border border-line bg-surface lg:hidden">
+            <Button href="/contact" size="sm" className="min-h-9 px-3.5 sm:hidden">
+              Let’s talk
+            </Button>
+            <button type="button" aria-label="Open menu" aria-expanded={mobile} aria-controls="site-drawer" onClick={() => setMobile(true)} className="flex size-9 items-center justify-center rounded-full bg-paper text-ink sm:size-11 lg:hidden">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                {mobile ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+                <path d="M4 8h16M4 16h10" />
               </svg>
             </button>
           </div>
@@ -275,55 +279,119 @@ export function SiteHeader() {
           </>
         ) : null}
 
-        {mobile ? (
-          <div className="mt-2 max-h-[calc(100vh-100px)] animate-in overflow-auto rounded-card border border-line bg-surface p-2 shadow-float fade-in lg:hidden">
-            <MobileGroup title="Shopify Services">
-              {(['Migrate', 'Build', 'Automate', 'Integrate', 'Grow & care'] as const).map((g) => (
-                <div key={g} className="flex flex-col gap-2 py-2">
-                  <p className={panelHeading}>{g}</p>
-                  {servicesIn(g).map((s) => (
-                    <Link key={s.slug} href={serviceHref(s.slug)} className="text-[15px] font-medium">
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </MobileGroup>
-            <MobileGroup title="Industries">
-              {industries.map((i) => (
-                <Link key={i.slug} href={industryHref(i.slug)} className="py-1.5 text-[15px] font-medium">
-                  {i.name}
-                </Link>
-              ))}
-            </MobileGroup>
-            <Link href="/work" className="block px-4 py-3.5 font-medium">
-              Work
-            </Link>
-            <MobileGroup title="Resources">
-              {[...resources.learn, ...resources.proof, ...resources.tools].map((r) => (
-                <Link key={r.name} href={r.href} className="py-1.5 text-[15px] font-medium">
-                  {r.name}
-                </Link>
-              ))}
-            </MobileGroup>
-            <Link href="/about" className="block px-4 py-3.5 font-medium">
-              About
-            </Link>
-          </div>
-        ) : null}
+        <MobileDrawer open={mobile} onClose={() => setMobile(false)} />
       </div>
     </header>
   );
 }
 
-function MobileGroup({ title, children }: { title: string; children: React.ReactNode }) {
+const DRAWER_GROUPS: { title: string; groups: { heading?: string; links: L[] }[] }[] = [
+  {
+    title: 'Shopify services',
+    groups: [
+      { heading: 'Build', links: toLinks(servicesIn('Build')) },
+      { heading: 'AI & systems', links: toLinks(servicesIn('Automate', 'Integrate')) },
+      { heading: 'Grow & care', links: toLinks(servicesIn('Grow & care')) },
+      { heading: 'Migrate to Shopify', links: toLinks(servicesIn('Migrate')) },
+    ],
+  },
+  { title: 'Industries', groups: [{ links: industries.map((i) => ({ name: i.name, href: industryHref(i.slug) })) }] },
+  { title: 'Resources', groups: [{ links: [...resources.learn, ...resources.proof, ...resources.tools] }] },
+];
+
+/** Phones and tablets: a right-hand drawer with the full menu, grouped and collapsible. */
+function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    if (open) {
+      document.documentElement.style.overflow = 'hidden';
+      lenis?.stop();
+      panel.current?.querySelector<HTMLElement>('button')?.focus();
+    } else {
+      document.documentElement.style.overflow = '';
+      lenis?.start();
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [open]);
+
+  const row = 'flex w-full items-center justify-between py-4 font-display text-[22px] font-semibold tracking-[-0.045em] text-ink no-underline';
   return (
-    <details className="group border-b border-line last:border-0">
-      <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 font-medium [&::-webkit-details-marker]:hidden">
-        {title}
-        <Plus open={false} />
-      </summary>
-      <div className="flex flex-col px-4 pb-4">{children}</div>
-    </details>
+    <div className={cn('fixed inset-0 z-[70] lg:hidden', open ? '' : 'pointer-events-none')} aria-hidden={!open} inert={!open}>
+      <div className={cn('absolute inset-0 bg-ink/40 backdrop-blur-[2px] transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')} onClick={onClose} />
+      <div
+        ref={panel}
+        id="site-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={cn('absolute inset-y-0 right-0 flex w-[min(400px,88vw)] flex-col bg-surface shadow-[-24px_0_60px_rgba(7,16,9,0.18)] transition-transform duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)]', open ? 'translate-x-0' : 'translate-x-full')}
+      >
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <Wordmark className="text-[16px]" />
+          <button type="button" aria-label="Close menu" onClick={onClose} className="flex size-9 items-center justify-center rounded-full bg-paper text-ink">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-5">
+          {DRAWER_GROUPS.map((d) => (
+            <details key={d.title} className="group border-b border-line">
+              <summary className={cn(row, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden')}>
+                {d.title}
+                <span className="flex size-7 items-center justify-center rounded-full bg-paper transition-transform duration-200 group-open:rotate-45">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </summary>
+              <div className="flex flex-col gap-5 pb-5">
+                {d.groups.map((g, i) => (
+                  <div key={g.heading || i} className="flex flex-col gap-1">
+                    {g.heading ? <p className={cn(panelHeading, 'mb-1')}>{g.heading}</p> : null}
+                    {g.links.map((l) => (
+                      <Link key={l.href + l.name} href={l.href} className="py-1.5 text-[15px] font-medium text-muted no-underline hover:text-ink">
+                        {l.name}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+          {[
+            { name: 'Work', href: '/work' },
+            { name: 'About', href: '/about' },
+            { name: 'Journal', href: '/blog' },
+            { name: 'Contact', href: '/contact' },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className={cn(row, 'border-b border-line')}>
+              {l.name}
+              <ArrowIcon size={16} className="text-forest" />
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex flex-col gap-4 border-t border-line bg-paper px-5 pt-5 pb-[max(20px,env(safe-area-inset-bottom))]">
+          <Button href="/contact" variant="lime" arrow className="w-full">
+            Start a project
+          </Button>
+          <div className="flex items-center justify-between gap-3">
+            <a href={`mailto:${contact.email}`} className="text-[14px] font-semibold text-ink no-underline">
+              {contact.email}
+            </a>
+            <span className="flex gap-2">
+              {socials.map((s) => (
+                <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Claraverse on ${s.label}`} className="flex size-9 items-center justify-center rounded-full border border-line bg-surface text-ink">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[s.icon]} /></svg>
+                </a>
+              ))}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
