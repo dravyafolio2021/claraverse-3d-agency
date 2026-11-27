@@ -39,7 +39,7 @@ function Set({ hidden }: { hidden?: boolean }) {
               <Mark key={k} k={k} />
             ))}
           </span>
-          <span className="flex flex-col gap-2">
+          <span className="flex flex-col gap-3">
             <span className="font-display text-[22px] leading-tight font-semibold tracking-[-0.045em] text-ink">{p.name}</span>
             <span className="text-[15px] leading-[1.55] text-muted">{p.d}</span>
           </span>
@@ -49,10 +49,10 @@ function Set({ hidden }: { hidden?: boolean }) {
   );
 }
 
-/** Platforms we build on: an endless, slow-moving row of cards that pauses on hover. */
+/** Platforms we build on: an endless, slow-moving row of platforms. */
 export function StackCarousel() {
   return (
-    <section aria-label="Platforms we build on" className="flex w-full flex-col items-center gap-[clamp(36px,5vw,56px)] pt-[clamp(88px,11vw,144px)] pb-[clamp(24px,3vw,40px)] text-center">
+    <section aria-label="Platforms we build on" className="flex w-full flex-col items-center gap-[clamp(48px,6vw,80px)] pt-[clamp(112px,13vw,176px)] pb-[clamp(64px,8vw,112px)] text-center">
       <div className="gutter flex flex-col items-center gap-3" data-reveal>
         <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">OUR STACK</p>
         <h2 className="m-0 font-display text-[clamp(28px,4vw,44px)] leading-[1.05] font-semibold tracking-[-0.055em]">The platforms we build on.</h2>

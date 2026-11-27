@@ -124,12 +124,11 @@
 @media (max-width:899px){.pc-stage{min-height:380px}}
 }
 
-/* Stack marquee: two copies of the list slide left forever; pauses on hover. */
+/* Stack marquee: two copies of the list slide left forever. */
 .mq-view{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .mq-track{display:flex;width:max-content;animation:mq-slide 70s linear infinite}
-.mq-view:hover .mq-track{animation-play-state:paused}
 .mq-set{display:flex;gap:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px)}
 @keyframes mq-slide{to{transform:translateX(-50%)}}
-.mq-item{flex:0 0 auto;width:clamp(250px,22vw,300px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 12px;text-align:center}
+.mq-item{flex:0 0 auto;width:clamp(250px,22vw,300px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 12px;text-align:center}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq-view{overflow-x:auto}}
 
