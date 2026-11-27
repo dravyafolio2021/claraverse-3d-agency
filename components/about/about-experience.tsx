@@ -239,13 +239,13 @@ function Store({ live }: { live?: boolean }) {
   );
 }
 
-export function StoreAssemble() {
+export function StoreAssemble({ eyebrow = 'WE BUILD THE STORE' }: { eyebrow?: string }) {
   const s = useScene(BUILD.length);
   return (
     <Scene scene={s} screens={4} label="We build the store" className="bg-ink text-paper">
       <div className="mx-auto grid h-full max-w-page grid-rows-[auto_1fr] items-center gap-6 px-4 pt-[100px] pb-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-1 lg:gap-12 lg:pt-[84px]">
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Eyebrow light>WE BUILD THE STORE</Eyebrow>
+          <Eyebrow light>{eyebrow}</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">Every piece, <span className="text-sage">built to sell.</span></h2>
           <ol className="m-0 hidden list-none flex-col p-0 sm:flex">
             {BUILD.map((b, i) => {
@@ -458,7 +458,7 @@ function Control() {
     <Scene scene={s} screens={3.5} label="You stay in control" className="bg-paper text-ink">
       <div className="mx-auto grid h-full max-w-page content-center gap-10 px-4 pt-[90px] pb-6 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="flex flex-col gap-5">
-          <Eyebrow>02 · HOW WE WORK WITH YOU</Eyebrow>
+          <Eyebrow>03 · HOW WE WORK WITH YOU</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Agents do the work. <span className="text-sage">You make the calls.</span>
           </h2>
@@ -528,6 +528,7 @@ export function AboutExperience() {
     <>
       <Enter />
       <Story />
+      <StoreAssemble eyebrow="02 · WHAT WE BUILD" />
       <Control />
     </>
   );
