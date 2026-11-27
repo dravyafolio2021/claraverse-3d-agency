@@ -12,7 +12,7 @@ export const PROJECT_PHOTOS: Record<string, string> = {
   fetch: '/work/photos/fetch.webp',
 };
 
-function Card({ p, wide }: { p: Project; wide?: boolean }) {
+export function WorkCard({ p, wide }: { p: Project; wide?: boolean }) {
   return (
     <Link href={projectHref(p.slug)} className="wk-card group" data-reveal>
       <div className={`wk-photo ${wide ? 'md:aspect-[3/2]' : ''}`} style={{ background: p.background }}>
@@ -42,7 +42,7 @@ export function WorkGrid({ kind }: { kind: 'client' | 'concept' }) {
   return (
     <div className={`grid gap-x-6 gap-y-12 md:grid-cols-2 ${kind === 'client' ? 'lg:grid-cols-3' : ''}`}>
       {list.map((p) => (
-        <Card key={p.slug} p={p} wide={kind === 'concept'} />
+        <WorkCard key={p.slug} p={p} wide={kind === 'concept'} />
       ))}
     </div>
   );
