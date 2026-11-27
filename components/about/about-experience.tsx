@@ -517,30 +517,55 @@ function Control() {
 
 /* ---------- 5. Reach (not pinned) ---------- */
 
+const MARKETS = [
+  { n: 'India', city: 'Mumbai', tz: 'Asia/Kolkata', v: 50, c: '#CBFF65' },
+  { n: 'United States', city: 'New York', tz: 'America/New_York', v: 30, c: '#80BF24' },
+  { n: 'Europe', city: 'London', tz: 'Europe/London', v: 20, c: '#3f7a2c' },
+];
+
+/** Where our clients are: one split bar, then a card per region with its live local time. */
 export function MarketSplit() {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setIn] = useState(false);
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setIn(true), io.disconnect()), { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setIn(true), io.disconnect()), { threshold: 0.3 });
     io.observe(el);
-    return () => io.disconnect();
+    setNow(new Date());
+    const t = window.setInterval(() => setNow(new Date()), 30000);
+    return () => { io.disconnect(); window.clearInterval(t); };
   }, []);
-  const rows: [string, number][] = [['India', 50], ['United States', 30], ['Europe', 20]];
+  const time = (tz: string) => (now ? now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }) : '--:--');
   return (
-    <div ref={ref} className={`flex flex-col gap-5 ${inView ? 'xp-in' : ''}`}>
-      {rows.map(([n, v], i) => (
-        <div key={n} className="flex flex-col gap-2">
-          <span className="flex items-baseline justify-between">
-            <b className="font-display text-[18px] font-semibold tracking-[-0.04em]">{n}</b>
-            <span className="text-[14px] font-semibold text-forest">{v}% of clients</span>
-          </span>
-          <span className="block h-3 overflow-hidden rounded-full bg-line">
-            <span className="xp-bar block h-full rounded-full" style={{ width: `${v * 2}%`, background: i === 0 ? '#CBFF65' : i === 1 ? '#80BF24' : '#244A1A', transitionDelay: `${i * 150}ms` }} />
-          </span>
-        </div>
-      ))}
+    <div ref={ref} className={`flex flex-col gap-4 ${inView ? 'xp-in' : ''}`}>
+      <div className="flex h-3 w-full gap-1 overflow-hidden rounded-full" aria-hidden="true">
+        {MARKETS.map((m, i) => (
+          <span key={m.n} className="xp-bar block h-full rounded-full" style={{ width: `${m.v}%`, background: m.c, transitionDelay: `${i * 160}ms` }} />
+        ))}
+      </div>
+      <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:gap-3">
+        {MARKETS.map((m, i) => (
+          <li key={m.n} className={`flex flex-col gap-3 rounded-[18px] p-3 sm:gap-4 sm:rounded-[22px] sm:p-5 ${i === 0 ? 'bg-ink text-paper' : 'border border-line bg-surface text-ink'}`}>
+            <span className="flex flex-wrap items-center justify-between gap-x-2 text-[11px] font-semibold sm:text-[12px]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 rounded-full" style={{ background: m.c }} />
+                {m.city}
+              </span>
+              <span className={`tabular-nums ${i === 0 ? 'text-lime' : 'text-forest'}`}>{time(m.tz)}</span>
+            </span>
+            <b className="font-display text-[clamp(32px,5vw,64px)] leading-none font-semibold tracking-[-0.06em]">
+              {m.v}
+              <span className={i === 0 ? 'text-lime' : 'text-leaf'}>%</span>
+            </b>
+            <span className="flex flex-col gap-1">
+              <b className="text-[13px] sm:text-[15px]">{m.n}</b>
+              <span className={`text-[13px] leading-snug ${i === 0 ? 'text-subtle' : 'text-muted'}`}>of our clients</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

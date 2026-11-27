@@ -81,13 +81,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Where we work" className="gutter mx-auto grid max-w-page gap-12 pt-[clamp(88px,11vw,152px)] lg:grid-cols-2 lg:gap-20">
+      <section aria-label="Where we work" className="gutter mx-auto grid max-w-page items-end gap-10 pt-[clamp(88px,11vw,152px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14">
         <div className="flex flex-col gap-4">
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">05 · BUILT IN INDIA, FOR THE WORLD</p>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
-            One studio. <span className="text-sage">Brands on three continents.</span>
+            One studio. <br className="hidden lg:block" /><span className="text-sage">Clients on three continents.</span>
           </h2>
-          <p className="m-0 max-w-[460px] text-[16px] leading-relaxed text-muted">Design, engineering, growth and AI under one roof, working on your time zone.</p>
+          <p className="m-0 max-w-[460px] text-[16px] leading-relaxed text-muted">Design, engineering, growth and AI under one roof.</p>
         </div>
         <MarketSplit />
       </section>
