@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowIcon } from '@/components/brand';
+import { useEffect, useRef, useState } from 'react';
 import { useTick } from './use-tick';
 
 type Agent = {
@@ -53,9 +54,44 @@ export function AiTeam() {
   const progress = allDone ? 100 : Math.round(((active + 0.5) / AGENTS.length) * 100);
   const current = allDone ? null : AGENTS[active];
 
+  // Scroll-driven expansion: the dark panel grows from an inset card to the full screen, then holds while the agents work.
+  const secRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(true);
+  useEffect(() => {
+    const sec = secRef.current, bg = bgRef.current, content = contentRef.current;
+    if (!sec || !bg || !content) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      const pad = Math.min(44, Math.max(24, vw * 0.04));
+      const panelH = content.offsetHeight + pad * 2;
+      const fits = panelH <= vh - 24;
+      if (fits !== pinned) setPinned(fits);
+      const r = sec.getBoundingClientRect();
+      const raw = fits ? 1 - r.top / vh : 1 - (r.top - vh * 0.1) / (vh * 0.6);
+      const p = Math.min(1, Math.max(0, raw));
+      const e = 1 - Math.pow(1 - p, 3);
+      const panelW = Math.min(1200, vw - 32);
+      const ix = ((vw - panelW) / 2) * (1 - e);
+      const iy = fits ? Math.max(0, (vh - panelH) / 2) * (1 - e) : 0;
+      const rad = 32 * (1 - e);
+      bg.style.clipPath = `inset(${iy}px ${ix}px round ${rad}px)`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, [pinned]);
+
   return (
-    <section id="agents" className="mx-auto max-w-page px-4 pt-[clamp(64px,9vw,112px)]">
-      <div className="rv ag4 rounded-panel p-[clamp(24px,4vw,44px)] text-paper" style={{ background: 'radial-gradient(120% 90% at 85% 10%, #17301A 0%, #0A160C 55%, #071009 100%)' }}>
+    <section id="agents" ref={secRef} className="relative mt-[clamp(64px,9vw,112px)]" style={{ height: pinned ? '200vh' : undefined }}>
+      <div className={pinned ? 'sticky top-0 flex h-svh items-center overflow-hidden' : 'relative py-[clamp(24px,4vw,44px)]'}>
+      <div ref={bgRef} aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 85% 10%, #17301A 0%, #0A160C 55%, #071009 100%)', clipPath: 'inset(0px 16px round 32px)' }} />
+      <div ref={contentRef} className="ag4 relative z-[1] mx-auto w-full max-w-page px-[calc(16px+clamp(24px,4vw,44px))] text-paper">
         <div className="flex min-w-0 flex-col gap-4">
           <p className="m-0 flex items-center gap-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-lime">
             <span className="ag-live" />
@@ -154,6 +190,7 @@ export function AiTeam() {
             );
           })}
         </div>
+      </div>
       </div>
     </section>
   );
