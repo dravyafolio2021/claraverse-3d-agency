@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="flex flex-col gap-6">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-sage">
               <Link href="/blog" className="inline-flex items-center gap-2 text-forest no-underline hover:text-ink">
-                <ArrowIcon className="rotate-180" size={13} /> Blog
+                <ArrowIcon className="rotate-180" size={13} /> Journal
               </Link>
               {cat ? (
                 <>
@@ -139,10 +139,10 @@ export default async function ArticlePage({ params }: Props) {
           <div className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-end justify-between gap-4 border-t border-line pt-8">
             <div className="flex flex-col gap-4">
               <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">KEEP READING</p>
-              <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">More from the blog.</h2>
+              <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">More from the journal.</h2>
             </div>
             <Link href="/blog" className="inline-flex items-center gap-2 font-semibold text-forest no-underline hover:text-ink">
-              All articles <ArrowIcon size={14} />
+              All notes <ArrowIcon size={14} />
             </Link>
           </div>
           <div className="bl-grid">

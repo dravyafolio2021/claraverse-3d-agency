@@ -1,85 +1,118 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowIcon } from '@/components/brand';
 import { ArticleList } from '@/components/blog/article-list';
-import { Cover, FeaturedArticle } from '@/components/blog/article-card';
-import type { Article } from '@heycora/sdk';
+import { Cover } from '@/components/blog/article-card';
 import { Newsletter } from '@/components/blog/newsletter';
 import { PageShell } from '@/components/site/page-shell';
+import { blogHref, categoryLabel, formatDate, readTime } from '@/lib/blog';
 import { getArticles, getCategoryNames } from '@/lib/cora-server';
 import '@/components/blog/blog.css';
 
 export const metadata: Metadata = {
-  title: 'Blog | Notes on building Shopify stores that sell | Claraverse',
-  description: 'What we learn building 3D Shopify stores and running AI agents for D2C brands, written for busy founders.',
+  title: 'Journal | Notes from the Claraverse studio',
+  description: 'What we learn building Shopify stores and running AI agents for D2C brands, written by the team that does the work.',
   alternates: { canonical: '/blog' },
 };
 
-const TOPICS = ['Shopify builds', 'Conversion', 'AI agents', 'Growth', 'D2C in India'];
+const eyebrow = 'm-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest';
 
 /** Shown only while no articles are published. */
-const UPCOMING = [
-  { slug: 'checkout', category: 'Conversion', title: 'Why Indian shoppers leave at checkout, and the fixes that work', excerpt: 'COD, UPI, delivery dates and the small details that keep people in the funnel.' },
-  { slug: 'subscriptions', category: 'Growth', title: 'Subscriptions for D2C brands: what to set up first', excerpt: 'How to turn first orders into routines without discounting your margin away.' },
-  { slug: 'ai-answers', category: 'AI agents', title: 'Getting your products recommended by ChatGPT', excerpt: 'What AI assistants read on a store, and how to make your pages easy to quote.' },
-];
+const IN_THE_WORKS = ['Why Indian shoppers leave at checkout, and the fixes that work', 'Subscriptions for D2C brands: what to set up first', 'Getting your products recommended by ChatGPT', 'What we check first when a store stops growing'];
 
 export default async function BlogPage() {
   const [articles, categories] = await Promise.all([getArticles(), getCategoryNames()]);
-  const [featured, ...rest] = articles;
+  const [lead, ...rest] = articles;
+  const side = rest.slice(0, 4);
+  const more = rest.slice(4);
+  const today = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
   return (
     <PageShell footerCta={false}>
-      <section aria-label="Blog" className="gutter mx-auto max-w-page pt-[clamp(12px,2vw,24px)]">
-        <div className="relative isolate overflow-hidden rounded-panel bg-[#071208] text-paper">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/blog/hero.webp" alt="" width={1600} height={900} fetchPriority="high" className="absolute inset-x-0 top-0 -z-10 h-[58%] w-full object-cover object-[78%_50%] md:inset-0 md:h-full" />
-          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#071208_44%,rgba(7,18,8,.6)_60%,transparent_76%)] md:bg-[linear-gradient(to_right,rgba(7,18,8,.92)_26%,rgba(7,18,8,.6)_48%,transparent_68%)]" />
-          <div className="flex min-h-[clamp(560px,76svh,660px)] flex-col justify-end gap-6 p-[clamp(22px,4.5vw,64px)] md:min-h-[clamp(440px,58svh,560px)] md:justify-center">
-            <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-lime">THE CLARAVERSE BLOG</p>
-            <h1 className="m-0 font-display text-[clamp(38px,4.4vw,62px)] leading-[0.98] font-semibold tracking-[-0.065em]">
-              Notes on building <br className="hidden md:block" />
-              <span className="text-[#A8C79A]">stores that sell.</span>
-            </h1>
-            <p className="m-0 max-w-[460px] text-[clamp(15px,1.3vw,17px)] leading-relaxed text-paper/75">What we learn building Shopify stores and running AI agents for D2C brands. Short, practical, written for busy founders.</p>
-            <ul className="m-0 flex max-w-[520px] list-none flex-wrap gap-2 p-0" aria-label="Topics we write about">
-              {TOPICS.map((t) => (
-                <li key={t} className="rounded-chip border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-paper/80">{t}</li>
-              ))}
-            </ul>
-          </div>
+      {/* Masthead */}
+      <section aria-label="The Claraverse Journal" className="gutter mx-auto max-w-page pt-[clamp(40px,6vw,88px)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-ink py-3 text-[12px] font-semibold tracking-[0.12em] text-forest uppercase">
+          <span>Notes from the studio</span>
+          <span className="hidden sm:inline">Mumbai, India</span>
+          <span>{today}</span>
+        </div>
+        <h1 className="m-0 py-[clamp(20px,3vw,40px)] text-center font-display text-[clamp(44px,7.6vw,116px)] leading-[0.92] font-semibold tracking-[-0.07em]">
+          The Claraverse <span className="text-sage">Journal.</span>
+        </h1>
+        <div className="grid gap-4 border-y border-line py-4 text-[14px] text-muted sm:grid-cols-3 sm:gap-6">
+          <span>Written by the people who build and run the stores.</span>
+          <span className="sm:text-center">Shopify, conversion, growth and AI agents.</span>
+          <span className="sm:text-right">A new note every couple of weeks.</span>
         </div>
       </section>
 
-      {featured ? (
+      {lead ? (
         <>
-          <section aria-label="Latest article" className="gutter mx-auto max-w-page pt-[clamp(40px,5vw,72px)]">
-            <p className="m-0 mb-[clamp(20px,2.5vw,32px)] border-t border-line pt-6 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">01 · LATEST</p>
-            <FeaturedArticle a={featured} categories={categories} />
+          {/* Lead story and a numbered side list */}
+          <section aria-label="Latest notes" className="gutter mx-auto grid max-w-page gap-x-14 gap-y-12 pt-[clamp(40px,5vw,64px)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <Link href={blogHref(lead.slug)} className="group flex flex-col gap-5 text-ink no-underline">
+              <Cover a={lead} label={categoryLabel(lead.category, categories) || 'Lead story'} size="feature" className="aspect-[16/10] rounded-[24px]" />
+              <span className="flex flex-col gap-3">
+                {lead.cover?.url ? <span className="font-display text-[clamp(26px,3vw,40px)] leading-[1.06] font-semibold tracking-[-0.055em] group-hover:text-forest">{lead.title}</span> : null}
+                {lead.excerpt ? <span className="max-w-[680px] text-[17px] leading-relaxed text-muted">{lead.excerpt}</span> : null}
+                <span className="text-[13px] text-sage">{[lead.author || 'Claraverse team', formatDate(lead.published_at), readTime(lead)].filter(Boolean).join(' · ')}</span>
+              </span>
+            </Link>
+            {side.length ? (
+              <div className="flex flex-col">
+                <p className={`${eyebrow} border-b border-ink pb-3`}>ALSO IN THE JOURNAL</p>
+                <ol className="m-0 list-none p-0">
+                  {side.map((a, i) => (
+                    <li key={a.slug} className="border-b border-line">
+                      <Link href={blogHref(a.slug)} className="group grid grid-cols-[40px_minmax(0,1fr)] gap-3 py-5 text-ink no-underline">
+                        <span className="font-display text-[22px] leading-none font-semibold tracking-[-0.05em] text-[#C9D6BE]">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="flex flex-col gap-1.5">
+                          <span className="font-display text-[17px] leading-[1.22] font-semibold tracking-[-0.04em] group-hover:text-forest">{a.title}</span>
+                          <span className="text-[12.5px] text-sage">{[formatDate(a.published_at), readTime(a)].filter(Boolean).join(' · ')}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
           </section>
-          {rest.length ? (
+          {more.length ? (
             <section aria-label="All articles" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,144px)]">
-              <ArticleList articles={rest} categories={categories} />
+              <ArticleList articles={more} categories={categories} />
             </section>
           ) : null}
         </>
       ) : (
-        <section aria-label="Coming up" className="gutter mx-auto max-w-page pt-[clamp(56px,7vw,96px)]">
-          <div className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <div className="flex flex-col gap-4">
-              <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">01 · COMING UP</p>
-              <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">What we’re writing next.</h2>
+        /* Before anything is published: a note from the founder and what's being written */
+        <section aria-label="From the founder" className="gutter mx-auto grid max-w-page gap-x-16 gap-y-12 pt-[clamp(40px,5vw,64px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="flex flex-col gap-6">
+            <p className={eyebrow}>A NOTE FROM THE FOUNDER</p>
+            <p className="m-0 font-display text-[clamp(21px,2.1vw,28px)] leading-[1.25] font-semibold tracking-[-0.04em] text-balance">
+              Every week we fix checkouts, set up subscriptions and tune ads for brands across India. This journal is where we write down what actually worked, so you can use it on your own store.
+            </p>
+            <div className="flex items-center gap-4 border-t border-line pt-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/team-dravya-portrait.webp" alt="" width={56} height={56} className="size-14 rounded-full bg-mint object-cover object-top" />
+              <span className="flex flex-col">
+                <b className="text-[15px]">Dravya Bansal</b>
+                <span className="text-[13px] text-sage">Founder, Claraverse</span>
+              </span>
+              <Link href="/about" className="ml-auto inline-flex items-center gap-2 text-[14px] font-semibold text-forest no-underline hover:text-ink">
+                About the studio <ArrowIcon size={13} />
+              </Link>
             </div>
-            <p className="m-0 max-w-[340px] text-[15px] leading-relaxed text-muted">Subscribe below and we’ll send each one as soon as it’s out.</p>
           </div>
-          <div className="bl-grid">
-            {UPCOMING.map((u) => (
-              <div key={u.slug} className="flex min-w-0 flex-col gap-4">
-                <Cover a={u as Article} label={u.category} className="aspect-[4/3] rounded-[22px]" />
-                <span className="flex flex-col gap-2 px-1">
-                  <span className="text-[14.5px] leading-relaxed text-muted">{u.excerpt}</span>
-                  <span className="self-start rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-forest uppercase">Coming soon</span>
-                </span>
-              </div>
-            ))}
+          <div className="flex flex-col">
+            <p className={`${eyebrow} border-b border-ink pb-3`}>IN THE WORKS</p>
+            <ol className="m-0 list-none p-0">
+              {IN_THE_WORKS.map((t, i) => (
+                <li key={t} className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 border-b border-line py-5">
+                  <span className="font-display text-[22px] leading-none font-semibold tracking-[-0.05em] text-[#C9D6BE]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-[17px] leading-[1.22] font-semibold tracking-[-0.04em]">{t}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       )}

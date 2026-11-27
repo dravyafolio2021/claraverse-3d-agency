@@ -25,8 +25,8 @@ export function ArticleList({ articles, categories }: { articles: Article[]; cat
     <div className="flex flex-col gap-[clamp(28px,4vw,48px)]">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex flex-col gap-4">
-          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">02 · ALL ARTICLES</p>
-          <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">Everything we’ve written.</h2>
+          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">MORE FROM THE JOURNAL</p>
+          <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">Earlier notes.</h2>
         </div>
         {cats.length > 1 ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
