@@ -126,4 +126,5 @@
 @keyframes ia-paw{0%,100%{opacity:.12}50%{opacity:.34}}
 .in-card:hover .ia-drape,.in-card:hover .ia-bob,.in-card:hover .ia-jar,.in-card:hover .ia-leaf-l,.in-card:hover .ia-leaf-r{animation-duration:2.4s}
 @media (prefers-reduced-motion:reduce){.in-tilt{transform:none!important}.in-card .in-art{translate:none}[class^="ia-"],[class*=" ia-"],.ia-paw circle{animation:none!important;opacity:1}}
+@media (max-width:899px){.pc-stage{min-height:380px}}
 }
