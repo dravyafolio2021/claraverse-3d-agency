@@ -127,10 +127,8 @@ function Orbit() {
   );
   return (
     <div className="xp-orbit" aria-hidden="true">
-      <div className="xp-layer xp-back">
-        <span className="xp-glow" />
-        {rings}
-      </div>
+      <span className="xp-glow" />
+      <div className="xp-layer xp-back">{rings}</div>
       {/* the founder at the centre of it all */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/team-dravya.webp" alt="Dravya Bansal, founder of Claraverse" width={1000} height={1350} className="xp-founder" />
