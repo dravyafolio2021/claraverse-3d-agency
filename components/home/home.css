@@ -79,4 +79,51 @@
 .in-card:hover .in-art{transform:scale(1.06)}
 .in-go{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#071009;color:#CBFF65;display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s,color .3s}
 .in-card:hover .in-go{background:#CBFF65;color:#071009;transform:rotate(45deg)}
+
+/* Industries: tilt, glare, tags and idle motion */
+.in-card{perspective:900px}
+.in-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+.in-card:hover .in-tilt{transition:transform .12s linear,box-shadow .5s;box-shadow:0 30px 60px -20px rgba(7,16,9,.35)}
+.in-card .in-art{translate:var(--px,0) var(--py,0);transition:transform .7s cubic-bezier(.2,.7,.2,1),translate .3s ease-out}
+.in-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.45),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light}
+.in-card:hover .in-glare{opacity:1}
+.in-tags{position:absolute;left:14px;bottom:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.in-tags span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;font-weight:600;color:#071009;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.in-tags span:nth-child(2){transition-delay:.06s}
+.in-card:hover .in-tags span,.in-card:focus-visible .in-tags span{opacity:1;transform:none}
+.in-card:hover .in-go{background:#CBFF65;color:#071009;transform:rotate(45deg) scale(1.08)}
+
+.ia-drape{transform-box:fill-box;transform-origin:50% 100%;animation:ia-sway 7s ease-in-out infinite}
+@keyframes ia-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+.ia-sheen{animation:ia-sheen 5.5s ease-in-out infinite}
+@keyframes ia-sheen{0%,35%{transform:translateX(0)}75%,100%{transform:translateX(420px)}}
+.ia-thread{transform-box:fill-box;transform-origin:50% 0;animation:ia-sway 4.5s ease-in-out infinite reverse}
+.ia-bob{transform-box:fill-box;animation:ia-bob 4.2s ease-in-out infinite}
+.ia-bob-2{animation-duration:3.6s;animation-delay:-1.4s}
+@keyframes ia-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ia-glint{animation:ia-glint 4.2s ease-in-out infinite}
+@keyframes ia-glint{0%,100%{opacity:.1}50%{opacity:.32}}
+.ia-drop{transform-box:fill-box;animation:ia-drop 3.2s cubic-bezier(.55,0,.8,.4) infinite;opacity:0}
+@keyframes ia-drop{0%{transform:translateY(-40px);opacity:0}15%{opacity:1}70%{transform:translateY(100px);opacity:1}72%,100%{transform:translateY(100px);opacity:0}}
+.ia-ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:ia-ripple 3.2s ease-out infinite}
+@keyframes ia-ripple{0%,70%{transform:scale(.3);opacity:0}74%{opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.ia-leaf-l{transform-box:fill-box;transform-origin:20% 100%;animation:ia-leaf 6s ease-in-out infinite}
+.ia-leaf-r{transform-box:fill-box;transform-origin:80% 100%;animation:ia-leaf 6.8s ease-in-out infinite reverse}
+@keyframes ia-leaf{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.ia-jar{transform-box:fill-box;animation:ia-bob 5s ease-in-out infinite}
+.ia-label{animation:ia-label 2.8s ease-in-out infinite}
+@keyframes ia-label{0%,100%{fill:#CBFF65}50%{fill:#DDFF94}}
+.ia-pill{transform-box:fill-box;transform-origin:center;animation:ia-float 6s ease-in-out infinite}
+.ia-pill-2{animation-duration:7.5s;animation-delay:-3s}
+@keyframes ia-float{0%{transform:translateY(30px) rotate(-10deg);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-60px) rotate(25deg);opacity:0}}
+.ia-kibble{transform-box:fill-box;animation:ia-kib 2.8s cubic-bezier(.3,0,.6,1) infinite}
+.ia-k2{animation-delay:.35s}.ia-k3{animation-delay:.7s}
+@keyframes ia-kib{0%{transform:translateY(-120px);opacity:0}12%{opacity:1}45%{transform:translateY(0)}55%{transform:translateY(-12px)}65%,88%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.ia-bowl{transform-box:fill-box;transform-origin:50% 100%;animation:ia-bowl 2.8s ease-in-out infinite}
+@keyframes ia-bowl{0%,40%,100%{transform:scale(1)}48%{transform:scale(1.03,.97)}56%{transform:scale(1)}}
+.ia-paw circle{animation:ia-paw 2.4s ease-in-out infinite}
+.ia-paw circle:nth-child(2){animation-delay:.25s}.ia-paw circle:nth-child(3){animation-delay:.5s}
+@keyframes ia-paw{0%,100%{opacity:.12}50%{opacity:.34}}
+.in-card:hover .ia-drape,.in-card:hover .ia-bob,.in-card:hover .ia-jar,.in-card:hover .ia-leaf-l,.in-card:hover .ia-leaf-r{animation-duration:2.4s}
+@media (prefers-reduced-motion:reduce){.in-tilt{transform:none!important}.in-card .in-art{translate:none}[class^="ia-"],[class*=" ia-"],.ia-paw circle{animation:none!important;opacity:1}}
 }
