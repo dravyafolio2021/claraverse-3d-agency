@@ -1,0 +1,16 @@
+import { LeadDrawerProvider } from './lead-drawer';
+import { SiteFooter } from './site-footer';
+import { SiteHeader } from './site-header';
+
+/** Header, footer and the project drawer around every page on the new site. */
+export function PageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <LeadDrawerProvider>
+      <div className="min-h-svh bg-paper font-sans text-ink">
+        <SiteHeader />
+        <main id="main-content">{children}</main>
+        <SiteFooter />
+      </div>
+    </LeadDrawerProvider>
+  );
+}
