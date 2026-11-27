@@ -18,6 +18,11 @@
   background:radial-gradient(90% 70% at 50% 30%,#1E3A16 0%,#0A160C 55%,#071009 100%);
 }
 @media (max-width:640px){.xp-portal{--pt:max(47svh,390px);--sh:22svh}}
+.xp-decor{opacity:calc(1 - var(--p) * 3)}
+.xp-dots{background-image:radial-gradient(rgba(36,74,26,.18) 1.2px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,transparent 30%,#000 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,transparent 30%,#000 75%)}
+.xp-float{animation:xp-bob 6s ease-in-out infinite}
+@keyframes xp-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.xp-float{animation:none}}
 .xp-intro{opacity:calc(1 - var(--p) * 2.4);transform:translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * .12))}
 .xp-floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;background-image:linear-gradient(rgba(203,255,101,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(203,255,101,.14) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(64deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
 /* The ecosystem orbit: two tilted rings spinning around the studio core; every face turns back to the viewer. */

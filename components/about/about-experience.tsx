@@ -136,12 +136,56 @@ function Orbit() {
   );
 }
 
+/** Light scene decoration around the About intro: a fading dot grid and floating pieces of the ecosystem. */
+const FLOATS: { k: string; x: string; y: string; d: number; node: 'logo' | 'agent' | 'chip'; v: string; label?: string }[] = [
+  { k: 'shopify', x: '10%', y: '22%', d: 0, node: 'logo', v: 'shopify' },
+  { k: 'openai', x: '86%', y: '18%', d: 1.4, node: 'logo', v: 'openai' },
+  { k: 'claude', x: '4%', y: '66%', d: 2.2, node: 'logo', v: 'claude' },
+  { k: 'meta', x: '91%', y: '60%', d: 0.8, node: 'logo', v: 'meta' },
+  { k: 'cmo', x: '3%', y: '36%', d: 1.8, node: 'agent', v: 'cmo', label: 'AI CMO' },
+  { k: 'coo', x: '84%', y: '38%', d: 0.4, node: 'agent', v: 'coo', label: 'AI COO' },
+  { k: 'order', x: '11%', y: '50%', d: 2.8, node: 'chip', v: '₹4,299', label: 'New order' },
+  { k: 'stock', x: '87%', y: '80%', d: 1.1, node: 'chip', v: 'Restocked', label: 'Kurta set' },
+];
+
+function IntroDecor() {
+  return (
+    <div className="xp-decor pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+      <div className="xp-dots absolute inset-0" />
+      {FLOATS.map((f) => (
+        <div key={f.k} className="xp-float absolute" style={{ left: f.x, top: f.y, animationDelay: `${-f.d}s` }}>
+          {f.node === 'logo' && (
+            <span className="flex size-14 items-center justify-center rounded-[18px] border border-line bg-surface shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill={LOGOS[f.v as keyof typeof LOGOS].color}><path d={LOGOS[f.v as keyof typeof LOGOS].d} /></svg>
+            </span>
+          )}
+          {f.node === 'agent' && (
+            <span className="flex items-center gap-2 rounded-chip border border-line bg-surface py-1.5 pr-3.5 pl-1.5 shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/agents/${f.v}.jpg?v=2`} alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
+              <b className="text-[12px] text-ink">{f.label}</b>
+              <span className="size-1.5 rounded-full bg-leaf" />
+            </span>
+          )}
+          {f.node === 'chip' && (
+            <span className="flex flex-col rounded-[14px] border border-line bg-surface px-3.5 py-2 shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              <span className="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">{f.label}</span>
+              <b className="text-[14px] text-forest">{f.v}</b>
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- 1. Enter ---------- */
 
 function Enter() {
   const s = useScene(2);
   return (
     <Scene scene={s} screens={2.8} label="Step inside" className="bg-paper">
+      <IntroDecor />
       <div className="xp-intro relative z-[2] mx-auto flex h-[max(47svh,390px)] sm:h-[56svh] max-w-page flex-col items-center justify-end gap-5 px-4 pb-8 text-center">
         <Eyebrow>ABOUT CLARAVERSE</Eyebrow>
         <h1 className="m-0 font-display text-[clamp(36px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
