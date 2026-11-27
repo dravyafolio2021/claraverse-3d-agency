@@ -5,7 +5,6 @@ import { FaqList } from '@/components/site/faq-list';
 import { StartProjectButton } from '@/components/site/lead-drawer';
 import { PageShell } from '@/components/site/page-shell';
 import { ReplyStatus } from '@/components/contact/reply-status';
-import { IntroDecor } from '@/components/about/about-experience';
 
 export const metadata: Metadata = {
   title: 'Contact Claraverse | Talk to a Shopify studio',
@@ -31,19 +30,44 @@ const eyebrow = 'm-0 font-display text-[11px] font-semibold tracking-[0.16em] te
 export default function ContactPage() {
   return (
     <PageShell footerCta={false}>
-      <section aria-label="Contact" className="relative overflow-hidden" style={{ '--p': 0 } as React.CSSProperties}>
-        <IntroDecor />
-        <div className="relative z-[1] mx-auto flex min-h-[min(88svh,760px)] max-w-page flex-col items-center justify-center gap-6 px-4 pt-[clamp(110px,12vw,150px)] pb-[clamp(48px,6vw,80px)] text-center">
+      <section aria-label="Contact" className="gutter mx-auto grid max-w-page items-center gap-10 pt-[clamp(56px,7vw,96px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="flex flex-col gap-5">
           <p className={eyebrow}>CONTACT</p>
-          <h1 className="m-0 font-display text-[clamp(40px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
-            Let’s talk <br className="hidden md:block" />about <span className="text-leaf">your store.</span>
+          <h1 className="m-0 font-display text-[clamp(40px,5.4vw,72px)] leading-[0.98] font-semibold tracking-[-0.065em]">
+            Let’s talk about <br className="hidden sm:block" />
+            <span className="text-leaf">your store.</span>
           </h1>
-          <p className="m-0 max-w-[540px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Planning a new store, or want more from the one you have? A Claraverse lead replies within one working day.</p>
-          <div className="mt-2 flex flex-wrap justify-center gap-2.5">
+          <p className="m-0 max-w-[480px] text-[17px] leading-relaxed text-muted">Planning a new store, or want more from the one you have? A Claraverse lead replies within one working day.</p>
+          <div className="mt-1 flex flex-wrap gap-2.5">
             <StartProjectButton source="contact-hero" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[15px] font-bold text-paper">
               Start a project <ArrowIcon className="text-lime" />
             </StartProjectButton>
             <ReplyStatus />
+          </div>
+        </div>
+
+        {/* what a first conversation looks like */}
+        <div className="relative rounded-[28px] bg-mint p-[clamp(18px,2.4vw,28px)]" aria-hidden="true">
+          <div className="flex flex-col gap-3">
+            <div className="max-w-[86%] self-end rounded-[20px] rounded-br-[6px] bg-surface px-4 py-3 text-[14px] leading-relaxed text-ink shadow-[0_10px_30px_rgba(7,16,9,0.06)]">
+              We sell handwoven sarees on Shopify. Sales have stalled and the store feels dated. Can you help?
+              <span className="mt-1 block text-right text-[11px] text-muted">You · 10:12</span>
+            </div>
+            <div className="flex max-w-[90%] items-end gap-2.5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-[13px] font-semibold text-lime">C</span>
+              <div className="rounded-[20px] rounded-bl-[6px] bg-ink px-4 py-3 text-[14px] leading-relaxed text-paper">
+                Yes. We’ll start with a short call and a one-week audit, then send you a fixed-price plan.
+                <span className="mt-1 block text-[11px] text-subtle">Claraverse lead · 10:40</span>
+              </div>
+            </div>
+            <div className="ml-[46px] flex flex-wrap gap-2">
+              {['Audit booked', 'Fixed price', 'Weekly demo'].map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5 rounded-chip bg-surface px-3 py-1.5 text-[12px] font-semibold text-forest">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
