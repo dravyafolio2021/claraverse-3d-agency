@@ -7,8 +7,6 @@ import { PageShell } from '@/components/site/page-shell';
 import { ExpertCta, FeaturedProject, HeroActions, LaunchSteps, LinkRows, NumberedCards, Reasons, SectionHead, eyebrow } from '@/components/site/sector-blocks';
 import { PROJECT_MOCKS } from '@/components/work/project-mocks';
 import { BeautyExperience } from '@/components/industries/beauty-experience';
-import { WorkCard } from '@/components/work/work-grid';
-import { getProject } from '@/lib/projects';
 import { getIndustryPage, industryPages } from '@/lib/industry-pages';
 import { industryHref } from '@/lib/site-data';
 import '@/components/site/sector.css';
@@ -143,33 +141,11 @@ export default async function IndustryPageRoute({ params }: Props) {
 
 /** Beauty & personal care: the scroll-led industry experience, then the essentials. */
 function BeautyPage({ p, others }: { p: NonNullable<ReturnType<typeof getIndustryPage>>; others: typeof industryPages }) {
-  const concept = getProject('ritual');
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   return (
     <PageShell footerCta={false}>
-      <BeautyExperience />
-
-      {concept ? (
-        <section aria-label="Our beauty concept store" className={`${wrap} pt-[clamp(88px,11vw,144px)]`}>
-          <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div className="flex flex-col gap-4">
-              <p className={eyebrow}>07 · SEE IT IN A STORE</p>
-              <h2 className="m-0 font-display text-[clamp(26px,3.2vw,42px)] leading-[1.04] font-semibold tracking-[-0.055em]">
-                ritual, <span className="text-sage">our beauty concept store.</span>
-              </h2>
-              <p className="m-0 max-w-[460px] text-[16px] leading-relaxed text-muted">Where we test routine builders, refills and mobile-first product pages before we bring them to client stores. It is our own concept, not client work.</p>
-            </div>
-            <WorkCard p={concept} wide />
-          </div>
-        </section>
-      ) : null}
-
-      <section aria-label="Questions" className={`${wrap} pt-[clamp(88px,11vw,144px)] grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16`}>
-        <div className="flex flex-col gap-4">
-          <p className={eyebrow}>08 · QUESTIONS</p>
-          <h2 className="m-0 font-display text-[clamp(24px,2.8vw,36px)] leading-[1.06] font-semibold tracking-[-0.05em]">What beauty founders ask us.</h2>
-        </div>
-        <FaqList items={p.faqs} />
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <BeautyExperience faqs={p.faqs} />
 
       <section aria-label="Other industries" className={`${wrap} pt-[clamp(88px,11vw,144px)] flex flex-col gap-[18px]`}>
         <p className={eyebrow}>OTHER INDUSTRIES</p>

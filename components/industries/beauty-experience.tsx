@@ -113,7 +113,7 @@ function Hero() {
 
 function ReelVisual() {
   return (
-    <div className="relative mx-auto aspect-[9/16] h-full max-h-[460px] overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink shadow-[0_30px_70px_rgba(7,16,9,.25)]">
+    <div className="relative mx-auto aspect-[9/16] h-full max-h-full overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink shadow-[0_30px_70px_rgba(7,16,9,.25)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('model')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover object-[35%_50%]" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
@@ -139,15 +139,15 @@ function ReelVisual() {
 
 function QuizVisual() {
   return (
-    <div className="mx-auto flex w-full max-w-[380px] flex-col gap-4 rounded-[24px] bg-surface p-5 shadow-[0_30px_70px_rgba(7,16,9,.14)]">
+    <div className="mx-auto flex w-full max-w-[340px] flex-col gap-2.5 rounded-[22px] bg-surface p-4 shadow-[0_24px_60px_rgba(7,16,9,.14)]">
       <div className="flex items-center justify-between text-[12px] font-semibold">
         <span className="text-forest">Skin quiz</span>
         <span className="text-muted">3 of 4</span>
       </div>
       <span className="h-1 rounded-full bg-line"><span className="block h-full w-3/4 rounded-full bg-leaf" /></span>
-      <b className="font-display text-[20px] leading-tight tracking-[-0.04em]">How does your skin feel by noon?</b>
+      <b className="font-display text-[18px] leading-tight tracking-[-0.04em]">How does your skin feel by noon?</b>
       {['Tight and dry', 'Shiny on the T-zone', 'Oily all over', 'Comfortable'].map((o, i) => (
-        <span key={o} className={cn('flex items-center justify-between rounded-[14px] border px-4 py-3 text-[14px] font-semibold', i === 1 ? 'border-ink bg-lime' : 'border-line')}>
+        <span key={o} className={cn('flex items-center justify-between rounded-[12px] border px-3.5 py-2 text-[13px] font-semibold', i === 1 ? 'border-ink bg-lime' : 'border-line')}>
           {o}
           {i === 1 ? <span className="flex size-5 items-center justify-center rounded-full bg-ink text-lime"><Check /></span> : null}
         </span>
@@ -162,7 +162,7 @@ function QuizVisual() {
 
 function TrustVisual() {
   return (
-    <div className="relative mx-auto aspect-square h-full max-h-[440px] overflow-hidden rounded-[28px]">
+    <div className="relative mx-auto aspect-square h-full max-h-full overflow-hidden rounded-[28px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('cream')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover" />
       <span className="absolute top-4 left-4 flex flex-col gap-1.5">
@@ -180,7 +180,7 @@ function TrustVisual() {
 
 function RepeatVisual() {
   return (
-    <div className="relative mx-auto aspect-[4/5] h-full max-h-[460px] overflow-hidden rounded-[28px]">
+    <div className="relative mx-auto aspect-[4/5] h-full max-h-full overflow-hidden rounded-[28px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('refill')} alt="" width={445} height={900} className="absolute inset-0 h-full w-full object-cover" />
       <span className="absolute top-4 right-4 left-4 flex items-center gap-3 rounded-[18px] bg-surface/95 p-3 text-ink shadow-[0_14px_40px_rgba(7,16,9,.2)]">
@@ -213,32 +213,37 @@ const PATH = [
 function Path() {
   const s = useScene(PATH.length);
   return (
-    <Scene scene={s} screens={4.6} label="How beauty shoppers buy" className="bg-paper text-ink">
-      <div className="flex h-full flex-col gap-5 pt-[96px] pb-6 lg:gap-7">
+    <Scene scene={s} screens={3.6} label="How beauty shoppers buy" className="bg-paper text-ink">
+      <div className="bx-path flex h-full flex-col justify-center gap-5 pt-[84px] pb-6 lg:gap-8">
         <div className="mx-auto flex w-full max-w-page flex-wrap items-end justify-between gap-x-10 gap-y-3 px-4">
           <div className="flex flex-col gap-3">
             <Eyebrow>01 · HOW BEAUTY SHOPPERS BUY</Eyebrow>
             <h2 className="m-0 font-display text-[clamp(24px,3vw,40px)] leading-[1.04] font-semibold tracking-[-0.055em]">From a reel to a routine, <span className="text-sage">in four moments.</span></h2>
           </div>
-          <ol className="m-0 hidden list-none gap-1.5 p-0 sm:flex" aria-hidden="true">
-            {PATH.map((p, i) => (
-              <li key={p.n} className={cn('rounded-chip px-3 py-1.5 text-[12px] font-semibold transition-colors duration-500', i === s.step ? 'bg-ink text-lime' : i < s.step ? 'bg-mint text-forest' : 'bg-surface text-sage')}>
-                {p.n} {p.big}
-              </li>
-            ))}
-          </ol>
+          <div className="hidden flex-col gap-2 sm:flex" aria-hidden="true">
+            <ol className="m-0 flex list-none gap-1.5 p-0">
+              {PATH.map((p, i) => (
+                <li key={p.n} className={cn('rounded-chip px-3 py-1.5 text-[12px] font-semibold transition-colors duration-500', i === s.step ? 'bg-ink text-lime' : i < s.step ? 'bg-mint text-forest' : 'bg-surface text-sage')}>
+                  {p.n} {p.big}
+                </li>
+              ))}
+            </ol>
+            <span className="h-[3px] overflow-hidden rounded-full bg-line"><span className="bx-path-bar block h-full rounded-full bg-leaf" /></span>
+          </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-hidden">
-          <div className="bx-track flex h-full w-max px-4 lg:px-[max(16px,calc((100vw-1200px)/2))]" style={{ '--i': s.step } as V}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="bx-track flex w-max items-stretch px-4 lg:px-[max(16px,calc((100vw-1200px)/2+16px))]">
             {PATH.map((p, i) => (
-              <article key={p.n} className={cn('grid h-full w-[var(--cw)] grid-rows-[minmax(0,1fr)_auto] gap-5 rounded-panel border p-5 transition-[background-color,border-color,opacity] duration-500 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:p-10', i === s.step ? 'border-ink/20 bg-surface' : 'border-line bg-surface/60 opacity-50')}>
-                <div className="order-2 flex flex-col gap-2.5 lg:order-1">
-                  <span className="font-display text-[clamp(40px,5.6vw,84px)] leading-[0.9] font-semibold tracking-[-0.07em] text-[#D7E3CB]">{p.n}</span>
-                  <span className="text-[12px] font-semibold tracking-[0.14em] text-forest uppercase">{p.big}</span>
-                  <h3 className="m-0 font-display text-[clamp(20px,2.4vw,32px)] leading-[1.08] font-semibold tracking-[-0.05em] text-balance">{p.title}</h3>
-                  <p className="m-0 max-w-[420px] text-[14.5px] leading-relaxed text-muted lg:text-[16px]">{p.body}</p>
+              <article key={p.n} className={cn('grid h-[min(66svh,560px)] w-[var(--cw)] grid-rows-[minmax(0,1fr)_auto] gap-4 rounded-panel border p-5 transition-[background-color,border-color,opacity] duration-700 sm:h-[min(60svh,520px)] lg:h-[min(54svh,440px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:px-10 lg:py-8', i === s.step ? 'border-ink/15 bg-surface' : 'border-line bg-surface/60 opacity-45')}>
+                <div className="order-2 flex flex-col gap-2 lg:order-1">
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-display text-[clamp(30px,3.6vw,56px)] leading-[0.9] font-semibold tracking-[-0.07em] text-[#D7E3CB]">{p.n}</span>
+                    <span className="text-[12px] font-semibold tracking-[0.14em] text-forest uppercase">{p.big}</span>
+                  </span>
+                  <h3 className="m-0 font-display text-[clamp(19px,2.1vw,28px)] leading-[1.08] font-semibold tracking-[-0.05em] text-balance">{p.title}</h3>
+                  <p className="m-0 max-w-[400px] text-[14px] leading-relaxed text-muted lg:text-[15px]">{p.body}</p>
                 </div>
-                <div className="order-1 flex min-h-0 items-center justify-center lg:order-2 lg:h-full">{p.visual}</div>
+                <div className="order-1 flex h-full min-h-0 items-center justify-center lg:order-2">{p.visual}</div>
               </article>
             ))}
           </div>
@@ -262,63 +267,74 @@ function Routine() {
   const shown = Math.min(ROUTINE.length, s.step + 1);
   const total = ROUTINE.slice(0, shown).reduce((t, r) => t + r.price, 0);
   const done = s.step >= ROUTINE.length;
-  const cur = ROUTINE[Math.min(s.step, ROUTINE.length - 1)];
+  const cur = Math.min(s.step, ROUTINE.length - 1);
   return (
-    <Scene scene={s} screens={4.4} label="What we build for beauty brands" className="bg-ink text-paper">
-      <div className="mx-auto grid h-full max-w-page grid-rows-[auto_1fr] items-center gap-6 px-4 pt-[96px] pb-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:grid-rows-1 lg:gap-14 lg:pt-[84px]">
-        <div className="flex flex-col gap-4 lg:gap-6">
-          <Eyebrow light>02 · WHAT WE BUILD</Eyebrow>
-          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
-            A store built <span className="text-sage">around the routine.</span>
-          </h2>
-          <div className="relative min-h-[92px]" aria-live="polite">
-            {ROUTINE.map((r, i) => (
-              <div key={r.feature} className="absolute inset-0 flex flex-col gap-1.5 transition-[opacity,transform] duration-500" style={{ opacity: Math.min(s.step, ROUTINE.length - 1) === i ? 1 : 0, transform: Math.min(s.step, ROUTINE.length - 1) === i ? 'none' : 'translateY(12px)' }}>
-                <span className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-lime uppercase">
-                  <span className="flex size-5 items-center justify-center rounded-full bg-lime text-[10px] text-ink">{i + 1}</span>
-                  {r.feature}
-                </span>
-                <p className="m-0 max-w-[420px] text-[15px] leading-relaxed text-subtle">{r.d}</p>
-              </div>
-            ))}
+    <Scene scene={s} screens={3.4} label="What we build for beauty brands" className="bg-ink text-paper">
+      <div className="mx-auto grid h-full max-w-page content-center gap-6 px-4 pt-[84px] pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        <div className="flex flex-col gap-5 lg:gap-7">
+          <div className="flex flex-col gap-3">
+            <Eyebrow light>02 · WHAT WE BUILD</Eyebrow>
+            <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+              A store built <span className="text-sage">around the routine.</span>
+            </h2>
           </div>
-          <span className="sr-only">{cur.feature}</span>
+          <ol className="m-0 hidden list-none flex-col p-0 sm:flex">
+            {ROUTINE.map((r, i) => {
+              const on = i === cur;
+              return (
+                <li key={r.feature} className={cn('flex gap-3.5 border-t border-white/10 py-3 transition-opacity duration-500', on ? 'opacity-100' : i < cur ? 'opacity-55' : 'opacity-30')}>
+                  <span className={cn('mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-500', i <= cur ? 'bg-lime text-ink' : 'bg-white/10 text-paper')}>{i < cur || done ? <Check /> : i + 1}</span>
+                  <span className="flex flex-col">
+                    <b className="text-[15px]">{r.feature}</b>
+                    <span className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]" style={{ gridTemplateRows: on ? '1fr' : '0fr' }}>
+                      <span className="overflow-hidden text-[14px] leading-relaxed text-subtle"><span className="block pt-1">{r.d}</span></span>
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="m-0 text-[14px] text-subtle sm:hidden" aria-live="polite">{ROUTINE[cur].feature}: {ROUTINE[cur].d}</p>
+          <Link href="/work/ritual" className="inline-flex items-center gap-2 self-start text-[13.5px] font-semibold text-lime no-underline hover:text-paper">
+            See it working in ritual, our concept store <ArrowIcon size={14} />
+          </Link>
         </div>
         <div className="flex justify-center">
-          <div className="w-full max-w-[440px] overflow-hidden rounded-[26px] bg-surface text-ink shadow-[0_40px_90px_rgba(0,0,0,.45)]" aria-hidden="true">
-            <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
+          <div className="w-full max-w-[400px] overflow-hidden rounded-[24px] bg-surface text-ink shadow-[0_40px_90px_rgba(0,0,0,.45)]" aria-hidden="true">
+            <div className="flex items-center justify-between border-b border-line px-5 py-3">
               <b className="font-display text-[16px] tracking-[-0.05em]">ritual</b>
               <span className="flex gap-1.5">
                 <span className="rounded-chip bg-ink px-2.5 py-1 text-[11px] font-bold text-lime">AM</span>
                 <span className="rounded-chip border border-line px-2.5 py-1 text-[11px] font-semibold text-muted">PM</span>
               </span>
             </div>
-            <div className="flex flex-col px-5 py-3">
-              <span className="py-1 text-[11px] font-semibold tracking-[0.1em] text-sage uppercase">Your morning routine</span>
+            <div className="flex flex-col gap-2 px-4 py-3">
+              <span className="px-1 text-[11px] font-semibold tracking-[0.1em] text-sage uppercase">Your morning routine</span>
               {ROUTINE.map((r, i) => (
-                <div key={r.name} className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]" style={{ gridTemplateRows: i < shown ? '1fr' : '0fr', opacity: i < shown ? 1 : 0 }}>
-                  <div className="overflow-hidden">
-                    <div className="flex items-center gap-3 border-t border-[#EEF1EA] py-2.5 first:border-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={IMG(r.img)} alt="" width={96} height={96} className="size-12 shrink-0 rounded-[12px] object-cover sm:size-14" />
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="text-[10.5px] font-bold tracking-[0.08em] text-forest uppercase">Step {i + 1} · {r.step}</span>
-                        <b className="truncate text-[14px]">{r.name}</b>
-                      </span>
-                      <span className="text-[13px] font-semibold">₹{r.price}</span>
-                    </div>
+                <div key={r.name} className="relative h-[60px] rounded-[14px] border border-dashed border-line-strong sm:h-[64px]">
+                  <span className="absolute inset-0 flex items-center gap-3 px-3 text-[12px] font-semibold text-sage">
+                    <span className="flex size-9 items-center justify-center rounded-[10px] bg-paper text-[13px]">+</span>Step {i + 1} · {r.step}
+                  </span>
+                  <div className="bx-row absolute -inset-px flex items-center gap-3 rounded-[14px] border border-line bg-surface px-3" style={{ '--s': 0.06 + i * 0.19 } as V}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={IMG(r.img)} alt="" width={96} height={96} className="size-10 shrink-0 rounded-[10px] object-cover sm:size-11" />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-[10px] font-bold tracking-[0.08em] text-forest uppercase">Step {i + 1} · {r.step}</span>
+                      <b className="truncate text-[13.5px]">{r.name}</b>
+                    </span>
+                    <span className="text-[13px] font-semibold">₹{r.price}</span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="flex flex-col gap-2.5 border-t border-line bg-paper px-5 py-4">
+            <div className="flex flex-col gap-2.5 border-t border-line bg-paper px-5 py-3.5">
               <span className="flex items-center justify-between text-[13px]">
                 <span className={cn('font-semibold transition-colors', done ? 'text-ink' : 'text-muted')}>Subscribe & save 15%</span>
                 <span className={cn('relative h-5 w-9 rounded-full transition-colors duration-300', done ? 'bg-leaf' : 'bg-[#DCE3D5]')}>
                   <span className={cn('absolute top-0.5 size-4 rounded-full bg-white transition-[left] duration-300', done ? 'left-[18px]' : 'left-0.5')} />
                 </span>
               </span>
-              <span className="flex h-11 items-center justify-center rounded-[12px] bg-lime text-[14px] font-bold">
+              <span className="flex h-11 items-center justify-center rounded-[12px] bg-lime text-[14px] font-bold tabular-nums">
                 {done ? `Routine added · ₹${Math.round(total * 0.85).toLocaleString('en-IN')}` : `Add ${shown} to routine · ₹${total.toLocaleString('en-IN')}`}
               </span>
             </div>
@@ -349,7 +365,7 @@ function ShadeFinder() {
   const u = UNDERTONES[under];
   const shade = mix(TONES[tone], u.shift);
   return (
-    <section aria-label="Shade finder" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,144px)]">
+    <section aria-label="Shade finder" className="gutter mx-auto max-w-page py-[clamp(88px,11vw,144px)]">
       <div className="grid overflow-hidden rounded-panel border border-line bg-surface lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5 p-[clamp(22px,4vw,48px)]">
           <Eyebrow>03 · TRY IT</Eyebrow>
@@ -374,13 +390,15 @@ function ShadeFinder() {
               ))}
             </div>
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-4 border-t border-line pt-5" aria-live="polite">
-            <span className="size-14 shrink-0 rounded-full border-4 border-white shadow-[0_8px_20px_rgba(7,16,9,.15)] transition-colors duration-500" style={{ background: shade }} />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-[11px] font-bold tracking-[0.1em] text-forest uppercase">Your match</span>
-              <b className="font-display text-[19px] leading-tight tracking-[-0.04em]">{u.k}{tone + 1} · {DEPTH[tone]} {u.n.toLowerCase()}</b>
-            </span>
-            <StartProjectButton source="industry-beauty-shade-finder" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper">
+          <div className="mt-1 flex flex-col gap-4 border-t border-line pt-5">
+            <div className="flex items-center gap-4" aria-live="polite">
+              <span className="size-14 shrink-0 rounded-full border-4 border-white shadow-[0_8px_20px_rgba(7,16,9,.15)] transition-colors duration-500" style={{ background: shade }} />
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[11px] font-bold tracking-[0.1em] text-forest uppercase">Your match</span>
+                <b className="font-display text-[20px] leading-tight tracking-[-0.04em]">{u.k}{tone + 1} · {DEPTH[tone]} {u.n.toLowerCase()}</b>
+              </span>
+            </div>
+            <StartProjectButton source="industry-beauty-shade-finder" className="inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper">
               Want this on your store? <ArrowIcon size={14} className="text-lime" />
             </StartProjectButton>
           </div>
@@ -513,7 +531,61 @@ function Packages() {
   );
 }
 
-/* ---------- 7. Free beauty store audit (lead capture) ---------- */
+/* ---------- 7. Questions, answered at the counter ---------- */
+
+function Questions({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState(0);
+  const cur = items[open];
+  return (
+    <section aria-label="Questions" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,144px)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>06 · QUESTIONS</Eyebrow>
+            <h2 className="m-0 font-display text-[clamp(26px,3.2vw,42px)] leading-[1.04] font-semibold tracking-[-0.055em]">What beauty founders <span className="text-sage">ask us first.</span></h2>
+          </div>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {items.map((f, i) => {
+              const on = open === i;
+              return (
+                <li key={f.q} className={cn('rounded-[18px] border transition-colors duration-300', on ? 'border-ink bg-surface' : 'border-line bg-surface/60 hover:border-ink/40')}>
+                  <button type="button" aria-expanded={on} onClick={() => setOpen(i)} className="flex w-full cursor-pointer items-center gap-3.5 border-0 bg-transparent px-4 py-3.5 text-left text-ink">
+                    <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors', on ? 'bg-lime text-ink' : 'bg-mint text-forest')}>{String(i + 1).padStart(2, '0')}</span>
+                    <b className="flex-1 text-[15px] leading-snug">{f.q}</b>
+                    <span className={cn('shrink-0 transition-transform duration-300 lg:hidden', on ? 'rotate-90' : '')}><ArrowIcon size={14} /></span>
+                  </button>
+                  <div className="grid transition-[grid-template-rows] duration-300 lg:hidden" style={{ gridTemplateRows: on ? '1fr' : '0fr' }}>
+                    <p className="m-0 overflow-hidden px-4 text-[14.5px] leading-relaxed text-muted"><span className="block pb-4 pl-[42px]">{f.a}</span></p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="sticky top-28 hidden flex-col gap-4 rounded-panel bg-ink p-7 text-paper lg:flex" aria-live="polite">
+          <span className="flex items-center gap-2 text-[12px] font-semibold text-subtle">
+            <span className="size-2 rounded-full bg-lime" /> Ask the counter
+          </span>
+          <div key={open} className="bx-chat flex flex-col gap-3">
+            <span className="max-w-[85%] self-end rounded-[18px] rounded-br-[6px] bg-white/10 px-4 py-3 text-[15px] font-semibold">{cur.q}</span>
+            <span className="flex max-w-[92%] items-end gap-2.5">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-lime font-display text-[14px] font-bold text-ink">c</span>
+              <span className="rounded-[18px] rounded-bl-[6px] bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink">{cur.a}</span>
+            </span>
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+            <span className="text-[14px] text-subtle">Something else on your mind?</span>
+            <StartProjectButton source="industry-beauty-faq" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-chip border-0 bg-lime px-5 text-[13.5px] font-semibold text-ink">
+              Ask us <ArrowIcon size={14} />
+            </StartProjectButton>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 8. Free beauty store audit (lead capture) ---------- */
 
 const CHALLENGES = ['Low conversion', 'Few repeat orders', 'Not enough traffic', 'Too much manual work'];
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -544,7 +616,7 @@ function Audit() {
     <section id="beauty-audit" aria-label="Free beauty store audit" className="gutter mx-auto max-w-page scroll-mt-28 pt-[clamp(88px,11vw,144px)]">
       <div className="grid gap-8 overflow-hidden rounded-panel bg-[#EFE6DA] p-[clamp(22px,4vw,52px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
         <div className="flex flex-col gap-5">
-          <Eyebrow>06 · FREE BEAUTY STORE AUDIT</Eyebrow>
+          <Eyebrow>07 · FREE BEAUTY STORE AUDIT</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.4vw,44px)] leading-[1.03] font-semibold tracking-[-0.055em]">Get a plan <span className="text-[#8A6E50]">in two days.</span></h2>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {['A 10-point review of your product pages, routine and shade experience', 'Where shoppers drop off between reel, product and checkout', 'Your repeat-order setup: refills, subscriptions and reminders', 'The three fixes that will move revenue first'].map((x) => (
@@ -596,7 +668,7 @@ function Audit() {
   );
 }
 
-export function BeautyExperience() {
+export function BeautyExperience({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <>
       <Hero />
@@ -605,6 +677,7 @@ export function BeautyExperience() {
       <ShadeFinder />
       <Day />
       <Packages />
+      <Questions items={faqs} />
       <Audit />
     </>
   );
