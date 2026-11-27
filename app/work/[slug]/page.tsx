@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <section className="px-4 pt-[clamp(36px,5vw,56px)]">
         <div className="cs-hero" style={{ background: p.background }}>
-          {isSupplement ? supplementHero : PROJECT_MOCKS[p.slug]}
+          <div data-speed="0.12" className="flex w-full justify-center">{isSupplement ? supplementHero : PROJECT_MOCKS[p.slug]}</div>
         </div>
       </section>
 

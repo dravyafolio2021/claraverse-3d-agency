@@ -11,6 +11,7 @@
 @import 'tw-animate-css';
 @import '@fontsource-variable/unbounded';
 @import '@fontsource-variable/inter';
+@import 'lenis/dist/lenis.css';
 
 @custom-variant dark (&:is(.dark *));
 

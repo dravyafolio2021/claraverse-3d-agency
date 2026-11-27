@@ -104,7 +104,7 @@ export function NumberedCards({ items }: { items: { title: string; body: string 
   return (
     <div className={items.length === 4 ? 'id-grid4l' : 'id-grid3'}>
       {items.map((it, i) => (
-        <div key={it.title} className="id-why">
+        <div key={it.title} className="id-why" data-reveal>
           <span className="font-display text-[13px] font-semibold text-leaf">{String(i + 1).padStart(2, '0')}</span>
           <b className="font-display text-[18px] font-semibold tracking-[-0.04em]">{it.title}</b>
           <span className="text-[15px] leading-relaxed text-muted">{it.body}</span>

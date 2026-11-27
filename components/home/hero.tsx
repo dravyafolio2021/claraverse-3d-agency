@@ -78,13 +78,13 @@ export function Hero() {
         </Link>
       </div>
 
-      <div className="relative mt-[18px] aspect-square w-full max-w-[600px]">
+      <div className="relative mt-[18px] aspect-square w-full max-w-[600px]" data-speed="0.12">
         <div ref={wrap} className="absolute inset-[-4%] cursor-grab touch-pan-y" role="img" aria-label="Globe showing client stores and live orders across the United States, Europe and India">
           <canvas className="block h-full w-full" />
         </div>
       </div>
 
-      <div id="markets" className="mt-7 flex w-full flex-col items-center gap-5">
+      <div id="markets" className="mt-7 flex w-full flex-col items-center gap-5" data-reveal>
         <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">OUR CORE MARKETS</p>
         <div role="tablist" aria-label="Markets" className="grid w-full max-w-[420px] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
           {MARKETS.map((m) => {

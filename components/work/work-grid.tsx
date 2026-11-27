@@ -34,7 +34,7 @@ export function WorkGrid() {
       </div>
       <div className="wk-grid">
         {shown.map((p) => (
-          <Link key={p.slug} href={projectHref(p.slug)} className="wk-card">
+          <Link key={p.slug} href={projectHref(p.slug)} className="wk-card" data-reveal>
             <div className="wk-img" style={{ background: p.background }}>
               {PROJECT_MOCKS[p.slug]}
               <span className="wk-read">

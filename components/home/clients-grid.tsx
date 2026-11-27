@@ -15,7 +15,7 @@ export function ClientsGrid() {
       </p>
       <ul className="m-0 grid list-none grid-cols-2 border-y border-line p-0 lg:grid-cols-4">
         {CLIENTS.map((c) => (
-          <li key={c.name} className="flex h-[clamp(96px,10vw,140px)] items-center justify-center px-3 text-center text-[#5B6457] opacity-85 transition-opacity hover:opacity-100">
+          <li key={c.name} data-reveal className="flex h-[clamp(96px,10vw,140px)] items-center justify-center px-3 text-center text-[#5B6457] opacity-85 transition-opacity hover:opacity-100">
             <span style={c.style}>{c.name}</span>
           </li>
         ))}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 export function WorkGrid() {
   return (
 <section id="work" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(64px, 9vw, 112px) 20px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "clamp(28px, 4vw, 48px)" }}>
-<h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(32px, 4.8vw, 60px)", lineHeight: "1.04", letterSpacing: "-0.055em" }}>Stores built to sell, <br className="hidden md:block" /><span style={{ color: "#8E9A88" }}>designed to stay with you.</span></h2>
+<h2 data-speed="-0.25" style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(32px, 4.8vw, 60px)", lineHeight: "1.04", letterSpacing: "-0.055em" }}>Stores built to sell, <br className="hidden md:block" /><span style={{ color: "#8E9A88" }}>designed to stay with you.</span></h2>
 <div className="pf-grid">
 <Link href="/work" className="pf-card" style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", aspectRatio: "5 / 4", borderRadius: "24px", overflow: "hidden", background: "radial-gradient(120% 90% at 30% 10%, #5A4A36 0%, #2A2219 60%, #15110C 100%)", textDecoration: "none", color: "#F7F8F4" }}>
 <span style={{ position: "absolute", top: "22px", left: "24px", display: "flex", alignItems: "center", gap: "10px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", color: "#F7F8F4", zIndex: "2" }}><span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#CBFF65" }}></span>VIEW STORE CONCEPT</span>

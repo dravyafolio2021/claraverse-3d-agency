@@ -7,7 +7,7 @@ export function StartSection() {
   return (
     <section id="start" className="gutter mx-auto max-w-page scroll-mt-24 pt-[clamp(64px,9vw,112px)]">
       <div className="lf-wrap">
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4" data-reveal>
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">START A PROJECT</p>
           <h2 className="m-0 font-display text-[clamp(32px,4.6vw,52px)] leading-[1.02] font-semibold tracking-[-0.055em]">Let’s build what’s next.</h2>
           <p className="m-0 max-w-[400px] text-base leading-relaxed text-muted">Three quick questions, under a minute. A Claraverse lead replies within one working day.</p>

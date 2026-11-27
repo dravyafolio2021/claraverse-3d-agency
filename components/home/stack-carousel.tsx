@@ -23,7 +23,7 @@ export function StackCarousel() {
 
   return (
     <section aria-label="Platforms we build on" className="flex w-full flex-col items-center gap-7 pt-[clamp(64px,9vw,112px)] text-center">
-      <div className="gutter flex flex-col items-center gap-3">
+      <div className="gutter flex flex-col items-center gap-3" data-reveal>
         <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">OUR STACK</p>
         <h2 className="m-0 font-display text-[clamp(28px,4vw,44px)] leading-[1.05] font-semibold tracking-[-0.055em]">The platforms we build on.</h2>
       </div>
