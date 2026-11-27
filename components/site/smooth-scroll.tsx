@@ -57,12 +57,14 @@ export function SmoothScroll() {
         );
       });
       const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]');
-      gsap.set(reveals, { autoAlpha: 0, y: 40 });
-      ScrollTrigger.batch(reveals, {
-        start: 'top 88%',
-        once: true,
-        onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
-      });
+      if (reveals.length) {
+        gsap.set(reveals, { autoAlpha: 0, y: 40 });
+        ScrollTrigger.batch(reveals, {
+          start: 'top 88%',
+          once: true,
+          onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+        });
+      }
     });
 
     const refresh = () => ScrollTrigger.refresh();

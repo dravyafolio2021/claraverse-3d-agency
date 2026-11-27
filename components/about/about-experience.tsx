@@ -121,16 +121,17 @@ function Orbit() {
   return (
     <div className="xp-orbit" aria-hidden="true">
       <div className="xp-tilt">
-        <Ring items={ECOSYSTEM} radius="min(46vmin, 44vw)" speed={90} reverse big />
-        <Ring items={PLATFORMS} radius="min(28vmin, 29vw)" speed={60} />
+        <Ring items={ECOSYSTEM} radius="min(50vmin, 46vw)" speed={90} reverse big />
+        <Ring items={PLATFORMS} radius="min(33vmin, 33vw)" speed={60} />
         <div className="xp-stand-anchor">
+          <span className="xp-glow" aria-hidden="true" />
         {/* the core: the founder at the centre of it all */}
         <div className="xp-core xp-stand flex flex-col items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/team-dravya.webp" alt="Dravya Bansal, founder of Claraverse" width={640} height={733} className="xp-founder block h-[clamp(150px,29svh,300px)] w-auto" />
-          <span className="-mt-6 flex flex-col items-center gap-0.5 pb-[clamp(8px,2svh,20px)]">
-            <b className="font-display text-[clamp(13px,1.4vw,17px)] font-semibold tracking-[-0.04em] whitespace-nowrap text-paper">Dravya Bansal</b>
-            <span className="text-[clamp(8px,0.85vw,10px)] font-semibold tracking-[0.14em] whitespace-nowrap text-lime uppercase">Founder, Claraverse</span>
+          <img src="/team-dravya.webp" alt="Dravya Bansal, founder of Claraverse" width={640} height={733} className="xp-founder block h-[clamp(230px,45svh,500px)] w-auto" />
+          <span className="-mt-10 flex flex-col items-center gap-1 pb-[clamp(6px,1.4svh,14px)]">
+            <b className="font-display text-[clamp(17px,2vw,26px)] font-semibold tracking-[-0.04em] whitespace-nowrap text-paper">Dravya Bansal</b>
+            <span className="text-[clamp(9px,0.9vw,11px)] font-semibold tracking-[0.16em] whitespace-nowrap text-lime uppercase">Founder, Claraverse</span>
           </span>
         </div>
         </div>
@@ -154,10 +155,10 @@ function Enter() {
       </div>
       <div className="xp-portal absolute inset-0 z-[1]" aria-hidden="true">
         <div className="xp-floor" />
-        <div className="xp-orbit-wrap absolute inset-x-0 top-[47%] flex -translate-y-1/2 justify-center">
+        <div className="xp-orbit-wrap absolute inset-x-0 top-[59%] flex justify-center">
           <Orbit />
         </div>
-        <p className="xp-arrive absolute inset-x-0 bottom-[6svh] m-0 px-6 text-center font-display text-[clamp(26px,4vw,52px)] leading-[1.05] font-semibold tracking-[-0.055em] text-paper">
+        <p className="xp-arrive absolute inset-x-0 bottom-[4svh] m-0 px-6 text-center font-display text-[clamp(24px,3.4vw,46px)] leading-[1.05] font-semibold tracking-[-0.055em] text-paper">
           This is where your store <span className="text-lime">comes to life.</span>
         </p>
       </div>
