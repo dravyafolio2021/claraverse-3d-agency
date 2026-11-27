@@ -5,22 +5,18 @@ import type { Article } from '@heycora/sdk';
 export const blogHref = (slug: string) => `/blog/${slug}`;
 
 const TILES = [
-  { bg: 'radial-gradient(120% 90% at 30% 10%, #3C6A2A 0%, #1B3A14 60%, #0C1A0F 100%)', ink: '#CBFF65' },
-  { bg: 'linear-gradient(160deg,#EEF5E2,#D3E0C4)', ink: '#244A1A' },
-  { bg: 'radial-gradient(80% 80% at 50% 40%,#1E3A16,#071009 80%)', ink: '#CBFF65' },
-  { bg: 'linear-gradient(160deg,#F6DD92,#EFBD62)', ink: '#071009' },
-  { bg: 'linear-gradient(160deg,#d3c6b6,#b3a18c)', ink: '#FFFFFF' },
+  { bg: 'radial-gradient(120% 100% at 85% 0%, #2E5A20 0%, #12260E 55%, #071009 100%)', ink: '#F7F8F4', accent: '#CBFF65', dark: true },
+  { bg: 'linear-gradient(160deg,#EEF5E2,#D3E0C4)', ink: '#071009', accent: '#244A1A', dark: false },
+  { bg: 'linear-gradient(160deg,#F6E3B0,#EBC77A)', ink: '#071009', accent: '#7A4E0A', dark: false },
+  { bg: 'radial-gradient(120% 100% at 15% 0%, #3C6A2A 0%, #1B3A14 60%, #0C1A0F 100%)', ink: '#F7F8F4', accent: '#CBFF65', dark: true },
+  { bg: 'linear-gradient(160deg,#E7DFD3,#CDBFAC)', ink: '#071009', accent: '#5B4630', dark: false },
 ];
 
-/** A stable colour tile and short mark for articles without a cover image. */
+/** A stable cover style for articles without a cover image, picked from the slug so neighbours differ. */
 export function articleTile(a: Pick<Article, 'slug' | 'category' | 'title'>) {
-  const key = a.category || a.slug;
   let h = 0;
-  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const t = TILES[h % TILES.length];
-  const words = (a.category || a.title || '').replace(/[-_]/g, ' ').split(/\s+/).filter(Boolean);
-  const mark = words.length > 1 ? (words[0][0] + words[1][0]).toUpperCase() : (words[0] || 'C').slice(0, 2).toUpperCase();
-  return { ...t, mark };
+  for (const ch of a.slug || a.title || 'c') h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return TILES[h % TILES.length];
 }
 
 export function formatDate(iso?: string | null) {
