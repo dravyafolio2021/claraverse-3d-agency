@@ -54,7 +54,7 @@ export const resources = {
   ],
   tools: [
     { name: 'Shopify plan calculator', href: '/tools/shopify-plan-calculator' },
-    { name: 'Store health checklist', href: '/blog/shopify-store-health-check' },
+    { name: 'E-commerce health check', href: '/tools/store-health-check' },
   ],
 };
 

@@ -17,6 +17,7 @@ const publicRoutes = [
   '/contact',
   '/blog',
   '/tools/shopify-plan-calculator',
+  '/tools/store-health-check',
   '/approach',
   '/start',
   '/privacy',
