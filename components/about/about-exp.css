@@ -31,12 +31,10 @@
 @keyframes xp-spin{to{transform:rotateZ(360deg)}}
 @media (max-width:640px){.xp-orbit{--tilt:50deg;height:min(110vw,64svh)}}
 .xp-core{opacity:calc(.6 + min(1,var(--p) * 2) * .4)}
-.xp-aura{background:conic-gradient(from 0deg,rgba(203,255,101,0),rgba(203,255,101,.35),rgba(128,191,36,0),rgba(203,255,101,.28),rgba(203,255,101,0));filter:blur(18px);animation:xp-turn 6s linear infinite}
-.xp-halo{animation:xp-pulse 3.2s ease-in-out infinite}
-.xp-halo-2{animation:xp-turn 24s linear infinite reverse}
-@keyframes xp-turn{to{transform:rotate(360deg)}}
-@keyframes xp-pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:.4}}
-@media (prefers-reduced-motion:reduce){.xp-ring,.xp-face,.xp-aura,.xp-halo{animation:none}}
+.xp-stand-anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.xp-stand{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(calc(var(--tilt) * -1))}
+.xp-founder{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+@media (prefers-reduced-motion:reduce){.xp-ring,.xp-face{animation:none}}
 .xp-arrive{--t:clamp(0,(var(--p) - .55) * 3.2,1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 30px))}
 
 /* The store being assembled */
