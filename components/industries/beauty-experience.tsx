@@ -34,7 +34,7 @@ const FLOATS = [
 
 function Decor() {
   return (
-    <div className="xp-decor pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+    <div className="xp-decor pointer-events-none absolute inset-0 z-0 hidden lg:block" aria-hidden="true">
       <div className="xp-dots absolute inset-0" />
       {FLOATS.map((f) => (
         <div key={f.k} className="xp-float absolute" style={{ left: f.x, top: f.y, animationDelay: `${-f.d}s` }}>
