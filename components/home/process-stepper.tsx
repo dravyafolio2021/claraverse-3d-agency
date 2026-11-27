@@ -37,8 +37,8 @@ export function ProcessStepper() {
         <div className="flex min-w-0 flex-col justify-between gap-10 py-2">
           <div className="flex flex-col gap-3">
             <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">HOW WE WORK</p>
-            <h2 className="m-0 font-display text-[clamp(28px,3.8vw,44px)] leading-[1.04] font-semibold tracking-[-0.055em] text-balance">
-              Live in eight weeks. <span className="text-sage">Growing from week nine.</span>
+            <h2 className="m-0 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.04] font-semibold tracking-[-0.055em]">
+              Live in eight weeks. <br className="hidden md:block" /><span className="text-sage">Growing from week nine.</span>
             </h2>
           </div>
           <div className="flex flex-col">

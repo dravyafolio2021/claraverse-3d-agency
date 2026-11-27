@@ -41,7 +41,7 @@ export function AiTeam() {
             <span className="ag-live" />
             AGENTIC COMMERCE
           </p>
-          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em] text-balance">
+          <h2 className="m-0 font-display text-[clamp(26px,3.2vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em] text-balance">
             Your AI team runs the store. <span className="text-sage">You just say yes.</span>
           </h2>
           <p className="m-0 max-w-[440px] text-[15px] leading-relaxed text-subtle">
