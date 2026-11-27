@@ -1,0 +1,138 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowIcon } from '@/components/brand';
+import { FaqList } from '@/components/site/faq-list';
+import { PageShell } from '@/components/site/page-shell';
+import { ExpertCta, FeaturedProject, HeroActions, LaunchSteps, LinkRows, NumberedCards, Reasons, SectionHead, eyebrow } from '@/components/site/sector-blocks';
+import { PROJECT_MOCKS } from '@/components/work/project-mocks';
+import { getIndustryPage, industryPages } from '@/lib/industry-pages';
+import { industryHref } from '@/lib/site-data';
+import '@/components/site/sector.css';
+import '@/components/work/work.css';
+
+export function generateStaticParams() {
+  return industryPages.map((p) => ({ slug: p.slug }));
+}
+
+export const dynamicParams = false;
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = getIndustryPage((await params).slug);
+  if (!p) return {};
+  return {
+    title: `${p.headline[0]} ${p.headline[1]} | Claraverse`,
+    description: p.intro,
+    alternates: { canonical: industryHref(p.slug) },
+  };
+}
+
+const wrap = 'gutter mx-auto max-w-page';
+const gap = 'pt-[clamp(64px,8vw,104px)]';
+
+export default async function IndustryPageRoute({ params }: Props) {
+  const p = getIndustryPage((await params).slug);
+  if (!p) notFound();
+  const others = industryPages.filter((o) => o.slug !== p.slug);
+
+  return (
+    <PageShell>
+      <section className={`${wrap} id-hero pt-[clamp(48px,7vw,88px)]`}>
+        <div className="flex min-w-0 flex-col gap-[18px]">
+          <p className={eyebrow}>INDUSTRIES · {p.name.toUpperCase()}</p>
+          <h1 className="m-0 font-display text-[clamp(32px,3.2vw,42px)] leading-[1.05] font-semibold tracking-[-0.06em]">
+            {p.headline[0]} <br className="hidden lg:block" />
+            <span className="text-sage">{p.headline[1]}</span>
+          </h1>
+          <p className="m-0 max-w-[540px] text-[17px] leading-[1.65] text-muted">{p.intro}</p>
+          <HeroActions source={`industry-${p.slug}`} />
+        </div>
+        <div className="id-stage" style={{ background: 'radial-gradient(80% 80% at 50% 40%, #1E3A16, #071009 85%)' }}>
+          {PROJECT_MOCKS[p.heroMock]}
+        </div>
+      </section>
+
+      <section className={`${wrap} pt-[clamp(56px,7vw,88px)]`}>
+        <FeaturedProject slug={p.featured} />
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-7`}>
+        <SectionHead label="WHY CLARAVERSE" title={p.whyHeading[0]} muted={p.whyHeading[1]} />
+        <div className="id-stats">
+          {[
+            ['24', '+', 'Projects completed'],
+            ['6–8', '', 'Weeks to launch'],
+            ['4', '', 'Years on Shopify'],
+          ].map(([n, s, l]) => (
+            <div key={l}>
+              <p className="id-n">
+                {n}
+                {s ? <span>{s}</span> : null}
+              </p>
+              <p className="id-l">{l}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-7`}>
+        <SectionHead label="WHY IT MATTERS" title={p.needsHeading} />
+        <NumberedCards items={p.needs} />
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-[22px]`}>
+        <SectionHead label="SERVICES" title={p.servicesHeading} />
+        <LinkRows items={p.services} />
+      </section>
+
+      <section className={`px-4 ${gap}`}>
+        <div className="mx-auto flex max-w-wide flex-col gap-8 rounded-panel bg-ink p-[clamp(28px,5vw,64px)] text-paper">
+          <SectionHead label="SHOPIFY FEATURES" title={p.featuresHeading} onDark />
+          <div className="id-grid4">
+            {p.features.map((f) => (
+              <div key={f.title} className="id-ft">
+                <b className="font-display text-[18px] font-semibold tracking-[-0.04em]">{f.title}</b>
+                <span className="text-[15px] leading-relaxed text-subtle">{f.body}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-8`}>
+        <SectionHead label="HOW IT WORKS" title="From first call to launch" muted="in eight weeks." />
+        <LaunchSteps />
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-7`}>
+        <SectionHead label="WHY BRANDS CHOOSE US" title={p.chooseHeading} />
+        <Reasons />
+      </section>
+
+      <section className={`${wrap} ${gap} grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16`}>
+        <SectionHead label="FAQ" title="Questions we hear most." small />
+        <FaqList items={p.faqs} />
+      </section>
+
+      <section className={`${wrap} ${gap} flex flex-col gap-[18px]`}>
+        <p className={eyebrow}>OTHER INDUSTRIES</p>
+        <div className="id-others">
+          {others.map((o) => (
+            <Link key={o.slug} href={industryHref(o.slug)} className="id-other">
+              <b className="font-display text-[20px] font-semibold tracking-[-0.045em]">{o.name}</b>
+              <span className="id-go">
+                <ArrowIcon />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${wrap} ${gap}`}>
+        <ExpertCta title={p.ctaHeading} source={`industry-${p.slug}-cta`} />
+      </section>
+    </PageShell>
+  );
+}

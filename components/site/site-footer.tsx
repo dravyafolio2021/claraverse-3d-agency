@@ -71,7 +71,7 @@ export function SiteFooter() {
             <Link href="/about" className={link}>
               About
             </Link>
-            <Link href="/insights" className={link}>
+            <Link href="/blog" className={link}>
               Blog
             </Link>
             <Link href="/contact" className={link}>

@@ -167,7 +167,7 @@ function ChoiceStep({ title, options, value, onPick }: { title: string; options:
   );
 }
 
-function Field({
+export function Field({
   label,
   value,
   onChange,
