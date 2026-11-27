@@ -1,9 +1,13 @@
-/* Industry page scenes. Built on the shared scene engine: each pinned section sets --p from 0 to 1. */
+/* Industry page scenes. Builds on the shared scene engine (--p, and --e from .xp-portal). */
 @layer components {
-.bx-arch{scale:calc(.9 + var(--p) * .1);transform-origin:50% 100%}
-.bx-pop{--t:clamp(0,(var(--p) - var(--a)) * 4,1);opacity:var(--t);translate:0 calc((1 - var(--t)) * 16px)}
+.bx-zoom{transform:scale(calc(1.18 - var(--e,0) * .18));transform-origin:50% 60%}
+.bx-ringwrap{opacity:clamp(0,(var(--p) - .28) * 3.2,1);scale:calc(.8 + clamp(0,(var(--p) - .28) * 3.2,1) * .2)}
+.bx-ring{animation:bx-spin 48s linear infinite}
+.bx-slot{transform:rotate(var(--a0)) translateX(calc(min(62vmin,560px) / 2)) rotate(calc(var(--a0) * -1)) translate(-50%,-50%)}
+.bx-face{animation:bx-spin 48s linear infinite reverse}
+@keyframes bx-spin{to{transform:rotate(360deg)}}
 .bx-track{--cw:86vw;--g:14px;gap:var(--g);transform:translateX(calc(var(--i,0) * -1 * (var(--cw) + var(--g))));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 @media (min-width:640px){.bx-track{--cw:78vw;--g:20px}}
 @media (min-width:1024px){.bx-track{--cw:min(980px,72vw);--g:28px}}
-@media (prefers-reduced-motion:reduce){.bx-track{transition:none}}
+@media (prefers-reduced-motion:reduce){.bx-ring,.bx-face{animation:none}.bx-track{transition:none}}
 }

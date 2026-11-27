@@ -8,70 +8,101 @@ import { StartProjectButton } from '@/components/site/lead-drawer';
 import { coraBrowser } from '@/lib/cora-browser';
 import { serviceHref } from '@/lib/site-data';
 import { cn } from '@/lib/utils';
+import '@/components/about/about-exp.css';
 import './industry-exp.css';
 
 const IMG = (n: string) => `/industries/beauty/${n}.webp`;
 
 /** Illustrative skin-tone shades used across the page. */
 const TONES = ['#F3D9C4', '#E8C2A0', '#D6A47C', '#BE8A62', '#9C6A45', '#6E4A31', '#4A3020'];
-const TINTS = ['#F8F1EA', '#F6ECE2', '#F3E5D8', '#F0DFD0', '#EDD9C8', '#EAD3C0', '#E8CFBA'];
 const DEPTH = ['Fair', 'Light', 'Light-medium', 'Medium', 'Tan', 'Deep', 'Rich'];
 
 const Check = () => (
   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-/* ---------- 1. Hero: the counter, in every skin tone ---------- */
+/* ---------- 1. Hero: the beauty counter opens ---------- */
+
+const FLOATS = [
+  { k: 'shade', x: '7%', y: '24%', d: 0, kind: 'swatch' as const },
+  { k: 'routine', x: '84%', y: '18%', d: 1.2, kind: 'chip' as const, label: 'Routine', v: 'AM · 3 steps' },
+  { k: 'refill', x: '4%', y: '62%', d: 2.1, kind: 'chip' as const, label: 'Refill due', v: 'Serum · 5 days' },
+  { k: 'review', x: '79%', y: '58%', d: 0.6, kind: 'chip' as const, label: 'Review', v: '★★★★★ Combination skin' },
+  { k: 'drop', x: '13%', y: '44%', d: 1.7, kind: 'drop' as const },
+  { k: 'tone', x: '81%', y: '38%', d: 2.6, kind: 'tone' as const },
+];
+
+function Decor() {
+  return (
+    <div className="xp-decor pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+      <div className="xp-dots absolute inset-0" />
+      {FLOATS.map((f) => (
+        <div key={f.k} className="xp-float absolute" style={{ left: f.x, top: f.y, animationDelay: `${-f.d}s` }}>
+          {f.kind === 'swatch' && (
+            <span className="flex gap-1 rounded-[16px] border border-line bg-surface p-2 shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              {TONES.slice(0, 5).map((t) => <span key={t} className="size-6 rounded-full" style={{ background: t }} />)}
+            </span>
+          )}
+          {f.kind === 'chip' && (
+            <span className="flex flex-col whitespace-nowrap rounded-[14px] border border-line bg-surface px-3.5 py-2 shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              <span className="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">{f.label}</span>
+              <b className="text-[13px] text-forest">{f.v}</b>
+            </span>
+          )}
+          {f.kind === 'drop' && (
+            <span className="flex size-14 items-center justify-center rounded-[18px] border border-line bg-surface shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#E3B25B" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z" /></svg>
+            </span>
+          )}
+          {f.kind === 'tone' && (
+            <span className="flex items-center gap-2 whitespace-nowrap rounded-chip border border-line bg-surface py-1.5 pr-3.5 pl-1.5 shadow-[0_14px_40px_rgba(7,16,9,0.08)]">
+              <span className="size-7 rounded-full" style={{ background: TONES[3] }} />
+              <b className="text-[12px] text-ink">Your match · W3</b>
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const STEPS = ['Cleanse', 'Treat', 'Moisturise', 'Protect'];
 
 function Hero() {
-  const s = useScene(TONES.length);
+  const s = useScene(2);
   return (
-    <Scene scene={s} screens={2.2} label="Beauty and personal care" className="transition-[background-color] duration-700" >
-      <div className="absolute inset-0 -z-0 transition-colors duration-700" style={{ background: TINTS[s.step] }} aria-hidden="true" />
-      <div className="relative mx-auto grid h-full max-w-page grid-rows-[auto_1fr] gap-6 px-4 pt-[96px] pb-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:grid-rows-1 lg:items-center lg:gap-14 lg:pt-[84px]">
-        <div className="flex flex-col gap-5">
-          <Eyebrow>INDUSTRIES · BEAUTY & PERSONAL CARE</Eyebrow>
-          <h1 className="m-0 font-display text-[clamp(34px,5.2vw,72px)] leading-[0.98] font-semibold tracking-[-0.065em]">
-            The beauty counter, <br className="hidden sm:block" />
-            <span className="text-leaf">now online.</span>
-          </h1>
-          <p className="m-0 hidden max-w-[480px] text-[clamp(15px,1.4vw,18px)] leading-relaxed text-muted sm:block">Shopify stores for skincare, makeup and personal care brands, built around routines, shades and refills. Designed, grown and run by one team.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <StartProjectButton source="industry-beauty-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
-              Plan my beauty store <ArrowIcon className="text-lime" />
-            </StartProjectButton>
-            <a href="#beauty-audit" className="inline-flex min-h-12 items-center rounded-chip border border-ink/15 bg-surface/70 px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-              Free store audit
-            </a>
+    <Scene scene={s} screens={2.8} label="Beauty and personal care" className="bg-paper">
+      <Decor />
+      <div className="xp-intro relative z-[2] mx-auto flex h-[max(47svh,390px)] max-w-page flex-col items-center justify-end gap-5 px-4 pb-8 text-center sm:h-[56svh]">
+        <Eyebrow>INDUSTRIES · BEAUTY & PERSONAL CARE</Eyebrow>
+        <h1 className="m-0 font-display text-[clamp(36px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+          The beauty counter, <span className="text-leaf">now online.</span>
+        </h1>
+        <p className="m-0 max-w-[540px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for skincare, makeup and personal care brands, built around routines, shades and refills. Scroll to step up to the counter.</p>
+      </div>
+      <div className="xp-portal absolute inset-0 z-[1]" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={IMG('vanity')} alt="" width={1600} height={900} fetchPriority="high" className="bx-zoom absolute inset-0 h-full w-full object-cover" />
+        <span className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,transparent,rgba(7,16,9,.55)_70%,#071009)]" />
+        <div className="bx-ringwrap absolute top-[52%] left-1/2 size-[min(62vmin,560px)] -translate-x-1/2 -translate-y-1/2">
+          <div className="bx-ring absolute inset-0 rounded-full border border-lime/25">
+            {TONES.map((t, i) => (
+              <span key={t} className="bx-slot absolute top-1/2 left-1/2" style={{ '--a0': `${(360 / TONES.length) * i}deg` } as V}>
+                <span className="bx-face block size-[clamp(28px,4.4vw,50px)] rounded-full border-2 border-paper/80 shadow-[0_10px_30px_rgba(0,0,0,.45)]" style={{ background: t }} />
+              </span>
+            ))}
           </div>
-          {/* the shade rail fills as you scroll */}
-          <div className="mt-2 hidden flex-col gap-2 sm:flex" aria-hidden="true">
-            <span className="flex gap-1.5">
-              {TONES.map((t, i) => (
-                <span key={t} className={cn('h-2.5 flex-1 rounded-full transition-all duration-500', i <= s.step ? 'opacity-100' : 'opacity-25')} style={{ background: t }} />
-              ))}
-            </span>
-            <span className="text-[12px] text-muted">Built for every skin tone · <b className="text-ink">{DEPTH[s.step]}</b></span>
-          </div>
-        </div>
-        <div className="relative flex min-h-0 items-end justify-center lg:items-center">
-          <div className="bx-arch relative h-[min(40svh,340px)] overflow-hidden rounded-t-[999px] rounded-b-[28px] shadow-[0_40px_80px_rgba(7,16,9,.18)] sm:h-[min(44svh,420px)] lg:h-[min(66svh,600px)]" style={{ aspectRatio: '3 / 4' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={IMG('vanity')} alt="An amber serum bottle on a travertine stand" width={1600} height={900} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
-          </div>
-          {[
-            { t: 'AM routine', v: '3 steps · ₹2,197', x: '-4%', y: '18%', a: 0.1 },
-            { t: 'Your match', v: 'W3 · Warm sand', x: '74%', y: '34%', a: 0.3, swatch: true },
-            { t: 'Refill due', v: 'Serum · in 5 days', x: '-2%', y: '70%', a: 0.5 },
-          ].map((c) => (
-            <span key={c.t} className="bx-pop absolute hidden flex-col rounded-[14px] border border-line bg-surface/95 px-3.5 py-2 shadow-[0_14px_40px_rgba(7,16,9,0.12)] sm:flex" style={{ left: c.x, top: c.y, '--a': c.a } as V}>
-              <span className="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">{c.t}</span>
-              <b className="flex items-center gap-1.5 text-[13px] text-forest">
-                {c.swatch ? <span className="size-3 rounded-full" style={{ background: TONES[3] }} /> : null}
-                {c.v}
-              </b>
+          {STEPS.map((r, i) => (
+            <span key={r} className="absolute whitespace-nowrap rounded-chip border border-paper/20 bg-ink/70 px-3 py-1 text-[clamp(10px,1vw,12px)] font-semibold text-paper backdrop-blur" style={{ left: ['-6%', '84%', '88%', '-10%'][i], top: ['22%', '14%', '74%', '80%'][i] }}>
+              <span className="mr-1.5 text-lime">{String(i + 1).padStart(2, '0')}</span>
+              {r}
             </span>
           ))}
+        </div>
+        <div className="xp-arrive absolute inset-x-0 bottom-[5svh] flex flex-col items-center gap-4 px-6 text-center">
+          <p className="m-0 font-display text-[clamp(24px,3.4vw,46px)] leading-[1.05] font-semibold tracking-[-0.055em] text-paper">
+            Where every shopper <span className="text-lime">finds their match.</span>
+          </p>
         </div>
       </div>
     </Scene>
