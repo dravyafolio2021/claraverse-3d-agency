@@ -19,11 +19,11 @@ type Agent = {
 
 /** The order agents pick up the founder's request. */
 const AGENTS: Agent[] = [
-  { id: 'cmo', role: 'AI CMO', area: 'Marketing', photo: '/agents/cmo.jpg', working: 'Moving budget to winning ads', done: 'Ads tuned', x: 10, y: 50 },
-  { id: 'cto', role: 'AI CTO', area: 'Store tech', photo: '/agents/cto.jpg', working: 'Speeding up checkout', done: 'Checkout faster', x: 20, y: 12 },
-  { id: 'coo', role: 'AI COO', area: 'Stock', photo: '/agents/coo.jpg', working: 'Restocking bestsellers', done: 'Stock secured', x: 80, y: 12 },
-  { id: 'cxo', role: 'AI CXO', area: 'Support', photo: '/agents/cxo.jpg', working: 'Recovering carts on WhatsApp', done: 'Carts recovered', x: 90, y: 50 },
-  { id: 'cfo', role: 'AI CFO', area: 'Finance', photo: '/agents/cfo.jpg', working: 'Checking margin on every order', done: 'Margin safe', x: 50, y: 89 },
+  { id: 'cmo', role: 'AI CMO', area: 'Marketing', photo: '/agents/cmo.jpg?v=2', working: 'Moving budget to winning ads', done: 'Ads tuned', x: 10, y: 50 },
+  { id: 'cto', role: 'AI CTO', area: 'Store tech', photo: '/agents/cto.jpg?v=2', working: 'Speeding up checkout', done: 'Checkout faster', x: 20, y: 12 },
+  { id: 'coo', role: 'AI COO', area: 'Stock', photo: '/agents/coo.jpg?v=2', working: 'Restocking bestsellers', done: 'Stock secured', x: 80, y: 12 },
+  { id: 'cxo', role: 'AI CXO', area: 'Support', photo: '/agents/cxo.jpg?v=2', working: 'Recovering carts on WhatsApp', done: 'Carts recovered', x: 90, y: 50 },
+  { id: 'cfo', role: 'AI CFO', area: 'Finance', photo: '/agents/cfo.jpg?v=2', working: 'Checking margin on every order', done: 'Margin safe', x: 50, y: 89 },
 ];
 
 const ROLE_ORDER = ['cfo', 'cmo', 'coo', 'cto', 'cxo'];

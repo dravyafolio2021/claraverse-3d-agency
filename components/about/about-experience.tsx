@@ -83,7 +83,7 @@ const PLATFORMS: Node[] = [
 /** Outer ring: the AI agents and the parts of the Shopify ecosystem they work in. */
 const AGENT_PHOTO = (id: string): React.ReactNode => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={`/agents/${id}.jpg`} alt="" width={64} height={64} className="block h-full w-full rounded-full object-cover" />
+  <img src={`/agents/${id}.jpg?v=2`} alt="" width={64} height={64} className="block h-full w-full rounded-full object-cover" />
 );
 const ECOSYSTEM: (Node & { photo?: boolean })[] = [
   { key: 'cmo', node: AGENT_PHOTO('cmo'), label: 'AI CMO', photo: true },
@@ -375,7 +375,7 @@ export function LiveAgents() {
             <div key={g.id} className="xp-agent absolute flex w-[clamp(88px,15vw,180px)] flex-col items-center gap-1.5" style={{ left: `${g.x}%`, top: `${g.y}%`, '--a': 0.04 + i * 0.17, '--z': g.z } as V}>
               <span className="block size-[clamp(42px,5.6vw,72px)] overflow-hidden rounded-full p-[3px]" style={{ background: i <= s.step ? '#CBFF65' : 'rgba(247,248,244,.15)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/agents/${g.id}.jpg`} alt="" width={96} height={96} className="block h-full w-full rounded-full object-cover" />
+                <img src={`/agents/${g.id}.jpg?v=2`} alt="" width={96} height={96} className="block h-full w-full rounded-full object-cover" />
               </span>
               <b className="text-[clamp(11px,1.2vw,14px)]">{g.role}</b>
               <span className="xp-task hidden rounded-chip border border-lime/40 bg-ink/70 px-2.5 py-1 text-[11px] text-lime md:inline">{g.task}</span>
@@ -490,7 +490,7 @@ function Control() {
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/agents/${q.id}.jpg`} alt="" width={40} height={40} className="size-6 rounded-full object-cover ring-2 ring-lime" />
+                  <img src={`/agents/${q.id}.jpg?v=2`} alt="" width={40} height={40} className="size-6 rounded-full object-cover ring-2 ring-lime" />
                   <b className="text-[12px] tracking-[0.04em] text-forest">{q.who}</b>
                   <span className="text-[11px] text-muted">· just now</span>
                 </span>

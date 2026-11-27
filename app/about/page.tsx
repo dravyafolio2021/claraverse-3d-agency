@@ -50,12 +50,13 @@ export default function AboutPage() {
 
           <div className="grid gap-4">
             {/* co-founder */}
-            <article className="flex min-h-[200px] items-end justify-between gap-4 rounded-[28px] border border-line bg-surface p-[clamp(20px,2.4vw,28px)]">
-              <div className="flex flex-col gap-1.5">
-                <span className="self-start rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-forest uppercase">Co-founder</span>
+            <article className="relative flex min-h-[240px] items-end overflow-hidden rounded-[28px] p-[clamp(20px,2.4vw,28px)]" style={{ background: 'linear-gradient(135deg, #EEF5E2, #DCE6D1)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/team-shruti.webp" alt="Shruti" width={700} height={875} className="absolute right-0 bottom-0 h-[115%] w-auto max-w-none [mask-image:linear-gradient(#000_80%,transparent)]" />
+              <div className="relative flex flex-col gap-1.5">
+                <span className="self-start rounded-chip bg-ink px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-lime uppercase">Co-founder</span>
                 <b className="font-display text-[clamp(24px,2.6vw,32px)] leading-none font-semibold tracking-[-0.05em]">Shruti</b>
               </div>
-              <span className="flex size-[clamp(84px,9vw,120px)] shrink-0 items-center justify-center rounded-full bg-lime font-display text-[40px] font-semibold text-ink">S</span>
             </article>
 
             {/* AI team */}
@@ -68,7 +69,7 @@ export default function AboutPage() {
                 {[['cmo', 'CMO', 'Ads'], ['coo', 'COO', 'Stock'], ['cxo', 'CXO', 'Support'], ['cfo', 'CFO', 'Margin'], ['cto', 'CTO', 'Speed']].map(([id, role, job]) => (
                   <li key={id} className="flex flex-col items-center gap-1.5 text-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/agents/${id}.jpg`} alt="" width={96} height={96} className="aspect-square w-full max-w-[84px] rounded-[18px] object-cover" />
+                    <img src={`/agents/${id}.jpg?v=2`} alt="" width={96} height={96} className="aspect-square w-full max-w-[84px] rounded-[18px] object-cover" />
                     <b className="text-[12px]">AI {role}</b>
                     <span className="text-[11px] text-subtle">{job}</span>
                   </li>
