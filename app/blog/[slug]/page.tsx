@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowIcon } from '@/components/brand';
-import { ArticleCard, Cover } from '@/components/blog/article-card';
+import { ArticleCard } from '@/components/blog/article-card';
 import { ReadProgress } from '@/components/blog/read-progress';
 import { PageShell } from '@/components/site/page-shell';
 import { StartProjectButton } from '@/components/site/lead-drawer';
@@ -62,53 +62,32 @@ export default async function ArticlePage({ params }: Props) {
       />
       <ReadProgress target="#article-body" />
       <article>
-        <header className="gutter mx-auto grid max-w-page items-center gap-x-16 gap-y-10 pt-[clamp(40px,6vw,80px)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-6">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-sage">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-forest no-underline hover:text-ink">
-                <ArrowIcon className="rotate-180" size={13} /> Journal
-              </Link>
-              {cat ? (
-                <>
-                  <span aria-hidden="true">/</span>
-                  <span>{cat}</span>
-                </>
-              ) : null}
-            </nav>
-            <h1 className="m-0 font-display text-[clamp(30px,3.6vw,50px)] leading-[1.04] font-semibold tracking-[-0.06em] text-balance">{a.title}</h1>
-            {a.excerpt ? <p className="m-0 max-w-[640px] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-muted">{a.excerpt}</p> : null}
-            <div className="flex items-center gap-3 border-t border-line pt-6">
-              <span className="flex size-11 items-center justify-center rounded-full bg-ink font-display text-[15px] font-semibold text-lime" aria-hidden="true">
-                {author.slice(0, 1).toUpperCase()}
-              </span>
-              <span className="flex flex-col">
-                <b className="text-[15px]">{author}</b>
-                <span className="text-[13px] text-sage">{[formatDate(a.published_at), readTime(a)].filter(Boolean).join(' · ')}</span>
-              </span>
+        {/* Masthead rule, then a centred editorial header */}
+        <header className="gutter mx-auto max-w-page pt-[clamp(32px,5vw,64px)]">
+          <div className="flex items-center justify-between gap-3 border-y border-ink py-2.5 text-[11px] font-semibold tracking-[0.12em] text-forest uppercase sm:py-3 sm:text-[12px]">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-forest no-underline hover:text-ink">
+              <ArrowIcon className="rotate-180" size={12} /> The Claraverse Journal
+            </Link>
+            <span className="hidden sm:inline">{cat || 'Notes from the studio'}</span>
+            <span>{formatDate(a.published_at)}</span>
+          </div>
+          <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 pt-[clamp(36px,5vw,72px)] text-center">
+            {cat ? <span className="rounded-chip bg-mint px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-forest uppercase sm:hidden">{cat}</span> : null}
+            <h1 className="m-0 font-display text-[clamp(30px,4.4vw,62px)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">{a.title}</h1>
+            {a.excerpt ? <p className="m-0 max-w-[680px] text-[clamp(16px,1.4vw,20px)] leading-[1.6] text-pretty text-muted">{a.excerpt}</p> : null}
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14px] text-muted">
+              <b className="text-ink">By {author}</b>
+              <span aria-hidden="true" className="text-line-strong">/</span>
+              <span>{readTime(a)}</span>
             </div>
           </div>
-          {a.cover?.url || !toc.length ? (
-            <Cover a={a} label={cat || 'Claraverse notes'} size="card" className="hidden aspect-[5/4] rounded-[28px] lg:block" />
-          ) : (
-            <div className="relative isolate hidden overflow-hidden rounded-[28px] bg-ink p-[clamp(24px,2.6vw,36px)] text-paper lg:block">
-              <span aria-hidden="true" className="absolute -top-[30%] -right-[20%] -z-10 aspect-square w-[70%] rounded-full border border-lime/25" />
-              <div className="mb-5 flex items-center justify-between">
-                <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-lime">IN THIS ARTICLE</p>
-                <span className="text-[12px] text-paper/55">{readTime(a)}</span>
-              </div>
-              <ol className="m-0 flex list-none flex-col p-0">
-                {toc.slice(0, 6).map((t, i) => (
-                  <li key={t.id} className={`flex items-baseline gap-4 py-3 ${i ? 'border-t border-white/10' : ''}`}>
-                    <span className="font-display text-[13px] font-semibold text-lime">{String(i + 1).padStart(2, '0')}</span>
-                    <a href={`#${t.id}`} className="text-[15px] leading-snug font-medium text-paper no-underline hover:text-lime">{t.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
+          {a.cover?.url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={a.cover.url} srcSet={a.cover.srcset || undefined} alt={a.cover.alt || ''} width={a.cover.width || undefined} height={a.cover.height || undefined} className="mt-[clamp(36px,5vw,64px)] block aspect-[16/8] w-full rounded-panel object-cover" />
+          ) : null}
         </header>
 
-        <div className="gutter bp-wrap mx-auto max-w-page pt-[clamp(56px,7vw,96px)]">
+        <div className="gutter bp-wrap mx-auto max-w-page pt-[clamp(40px,6vw,88px)]">
           <aside className="bp-side">
             {toc.length ? (
               <>
@@ -130,7 +109,43 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </div>
           </aside>
-          <div id="article-body" className="bp-body" dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="flex min-w-0 flex-col gap-8">
+            {toc.length ? (
+              <details className="group rounded-[18px] border border-line bg-surface lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-display text-[12px] font-semibold tracking-[0.14em] text-forest [&::-webkit-details-marker]:hidden">
+                  IN THIS ARTICLE · {toc.length} PARTS
+                  <span className="text-[18px] leading-none text-ink transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ol className="m-0 list-none border-t border-line px-5 py-2">
+                  {toc.map((t, i) => (
+                    <li key={t.id}>
+                      <a href={`#${t.id}`} className="flex gap-3 py-2.5 text-[14.5px] text-ink no-underline">
+                        <span className="text-[12px] font-bold text-sage">{String(i + 1).padStart(2, '0')}</span>
+                        {t.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
+            <div id="article-body" className="bp-body bp-drop" dangerouslySetInnerHTML={{ __html: html }} />
+            <div className="flex flex-wrap items-center gap-4 border-t border-ink pt-6">
+              <span className="flex size-12 items-center justify-center rounded-full bg-ink font-display text-[15px] font-semibold text-lime" aria-hidden="true">
+                {author.slice(0, 1).toUpperCase()}
+              </span>
+              <span className="flex flex-col">
+                <b className="text-[15px]">Written by {author}</b>
+                <span className="text-[13px] text-sage">The people who build and run stores at Claraverse.</span>
+              </span>
+              <div className="ml-auto flex gap-2">
+                {SHARE.map((s) => (
+                  <a key={s.name} href={s.href(url, a.title || '')} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.name}`} className="bp-share">
+                    <svg className={icon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </article>
 
