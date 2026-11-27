@@ -86,8 +86,28 @@ export function SiteFooter() {
               {contact.email}
             </a>
           </div>
+          {/* Phones: one collapsible group per column */}
+          <div className="col-span-2 border-t border-ink/10 sm:hidden">
+            {COLUMNS.map((c) => (
+              <details key={c.title} className="group border-b border-ink/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-4 [&::-webkit-details-marker]:hidden">
+                  <span className="text-[12px] font-semibold tracking-[0.14em] text-[#6b7766] uppercase">{c.title}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" className="text-ink transition-transform duration-300 group-open:rotate-45">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <nav aria-label={c.title} className="flex flex-col gap-3 pb-5">
+                  {c.items.map(([label, href]) => (
+                    <Link key={href} href={href} className={link}>
+                      {label}
+                    </Link>
+                  ))}
+                </nav>
+              </details>
+            ))}
+          </div>
           {COLUMNS.map((c) => (
-            <nav key={c.title} aria-label={c.title} className="flex min-w-0 flex-col gap-2.5">
+            <nav key={c.title} aria-label={c.title} className="hidden min-w-0 flex-col gap-2.5 sm:flex">
               <p className={heading}>{c.title}</p>
               {c.items.map(([label, href]) => (
                 <Link key={href} href={href} className={link}>
