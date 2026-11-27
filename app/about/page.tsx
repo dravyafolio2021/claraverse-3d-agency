@@ -24,47 +24,65 @@ export default function AboutPage() {
       <AboutExperience />
 
       <section aria-label="Team" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,152px)]">
-        <div className="flex flex-col gap-4">
-          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">THE TEAM</p>
-          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
-            People who own the result. <span className="text-sage">Agents who do the busywork.</span>
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="flex flex-col gap-4">
+            <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">04 · THE TEAM</p>
+            <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+              People who own the result. <br className="hidden md:block" />
+              <span className="text-sage">Agents who do the busywork.</span>
+            </h2>
+          </div>
+          <p className="m-0 max-w-[340px] text-[15px] leading-relaxed text-muted">Designers and Shopify engineers in-house, growth specialists from trusted partners, and five AI agents for the daily running.</p>
         </div>
-        <div className="mt-[clamp(28px,4vw,48px)] grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <article className="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[24px] p-5 text-paper lg:col-span-2" style={{ background: 'radial-gradient(90% 80% at 70% 20%, #1E3A16, #071009 75%)' }}>
+
+        <div className="mt-[clamp(28px,4vw,48px)] grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          {/* founder */}
+          <article className="relative min-h-[460px] overflow-hidden rounded-[28px] text-paper lg:min-h-[560px]" style={{ background: 'radial-gradient(80% 70% at 62% 30%, #2A4A1E, #0A160C 70%)' }}>
+            <span aria-hidden="true" className="pointer-events-none absolute -top-6 left-6 font-display text-[clamp(120px,18vw,260px)] leading-none font-semibold tracking-[-0.08em] text-paper/[0.05] select-none">2023</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/team-dravya.webp" alt="Dravya Bansal" width={1000} height={1350} className="absolute right-0 bottom-0 h-[105%] w-auto max-w-none [mask-image:linear-gradient(#000_70%,transparent)]" />
-            <div className="relative flex max-w-[55%] flex-col gap-1">
-              <b className="font-display text-[24px] font-semibold tracking-[-0.05em]">Dravya Bansal</b>
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-lime uppercase">Founder</span>
-              <p className="m-0 mt-2 text-[14px] leading-relaxed text-subtle">Started Claraverse in Mumbai in 2023.</p>
+            <img src="/team-dravya-portrait.webp" alt="Dravya Bansal" width={900} height={1031} className="absolute right-[-4%] bottom-0 h-[92%] w-auto max-w-none [mask-image:linear-gradient(#000_75%,transparent)]" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-gradient-to-t from-[#071009] via-[#071009]/70 to-transparent p-[clamp(20px,3vw,36px)] pt-24">
+              <span className="self-start rounded-chip bg-lime px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-ink uppercase">Founder</span>
+              <b className="font-display text-[clamp(28px,3.4vw,44px)] leading-none font-semibold tracking-[-0.055em]">Dravya Bansal</b>
+              <p className="m-0 max-w-[340px] text-[15px] leading-relaxed text-subtle">Started Claraverse in Mumbai in 2023.</p>
             </div>
           </article>
-          <article className="flex min-h-[340px] flex-col justify-between rounded-[24px] border border-line bg-surface p-5">
-            <span className="flex size-16 items-center justify-center rounded-full bg-lime font-display text-[22px] font-semibold text-ink">S</span>
-            <div className="flex flex-col gap-1">
-              <b className="font-display text-[22px] font-semibold tracking-[-0.05em]">Shruti</b>
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-forest uppercase">Co-founder</span>
-            </div>
-          </article>
-          <article className="flex min-h-[340px] flex-col justify-between gap-6 rounded-[24px] border border-line bg-mint p-5">
-            <span className="flex -space-x-3">
-              {['cmo', 'coo', 'cxo', 'cfo', 'cto'].map((id) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={id} src={`/agents/${id}.jpg`} alt="" width={48} height={48} className="size-12 rounded-full border-2 border-mint object-cover" />
-              ))}
-            </span>
-            <div className="flex flex-col gap-1.5">
-              <b className="font-display text-[22px] font-semibold tracking-[-0.05em]">Specialists + AI agents</b>
-              <p className="m-0 text-[14px] leading-relaxed text-muted">Designers and Shopify engineers in-house, growth specialists from trusted partners, and five AI agents for the daily running.</p>
-            </div>
-          </article>
+
+          <div className="grid gap-4">
+            {/* co-founder */}
+            <article className="flex min-h-[200px] items-end justify-between gap-4 rounded-[28px] border border-line bg-surface p-[clamp(20px,2.4vw,28px)]">
+              <div className="flex flex-col gap-1.5">
+                <span className="self-start rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-forest uppercase">Co-founder</span>
+                <b className="font-display text-[clamp(24px,2.6vw,32px)] leading-none font-semibold tracking-[-0.05em]">Shruti</b>
+              </div>
+              <span className="flex size-[clamp(84px,9vw,120px)] shrink-0 items-center justify-center rounded-full bg-lime font-display text-[40px] font-semibold text-ink">S</span>
+            </article>
+
+            {/* AI team */}
+            <article className="flex flex-col gap-5 rounded-[28px] bg-ink p-[clamp(20px,2.4vw,28px)] text-paper">
+              <div className="flex items-baseline justify-between gap-3">
+                <b className="font-display text-[clamp(22px,2.4vw,28px)] leading-none font-semibold tracking-[-0.05em]">The AI team</b>
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-lime"><span className="size-1.5 rounded-full bg-lime" /> Always on</span>
+              </div>
+              <ul className="m-0 grid list-none grid-cols-5 gap-2 p-0">
+                {[['cmo', 'CMO', 'Ads'], ['coo', 'COO', 'Stock'], ['cxo', 'CXO', 'Support'], ['cfo', 'CFO', 'Margin'], ['cto', 'CTO', 'Speed']].map(([id, role, job]) => (
+                  <li key={id} className="flex flex-col items-center gap-1.5 text-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/agents/${id}.jpg`} alt="" width={96} height={96} className="aspect-square w-full max-w-[84px] rounded-[18px] object-cover" />
+                    <b className="text-[12px]">AI {role}</b>
+                    <span className="text-[11px] text-subtle">{job}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="m-0 text-[14px] leading-relaxed text-subtle">They work around the clock and ask before anything that matters.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section aria-label="Where we work" className="gutter mx-auto grid max-w-page gap-12 pt-[clamp(88px,11vw,152px)] lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-4">
-          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">04 · BUILT IN INDIA, FOR THE WORLD</p>
+          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">05 · BUILT IN INDIA, FOR THE WORLD</p>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             One studio. <span className="text-sage">Brands on three continents.</span>
           </h2>
