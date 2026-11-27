@@ -19,7 +19,18 @@
 }
 .xp-intro{opacity:calc(1 - var(--p) * 2.4);transform:translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * .12))}
 .xp-floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;background-image:linear-gradient(rgba(203,255,101,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(203,255,101,.14) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(64deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
-.xp-cube-wrap{transform:scale(calc(.7 + var(--p) * .9))}
+/* The ecosystem orbit: two tilted rings spinning around the studio core; every face turns back to the viewer. */
+.xp-orbit-wrap{transform:scale(calc(.55 + min(1,var(--p) * 1.6) * .45))}
+.xp-orbit{position:relative;width:min(96vmin,96vw);height:min(66vmin,70vw);perspective:1100px}
+.xp-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(60deg)}
+.xp-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:xp-spin var(--dur) linear infinite var(--dir)}
+.xp-ring-line{position:absolute;left:calc(var(--R) * -1);top:calc(var(--R) * -1);width:calc(var(--R) * 2);height:calc(var(--R) * 2);border-radius:50%;border:1px solid rgba(203,255,101,.22);box-shadow:0 0 40px rgba(203,255,101,.06) inset}
+.xp-slot{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateZ(var(--a0)) translateX(var(--R)) rotateZ(calc(var(--a0) * -1))}
+.xp-face{position:absolute;left:0;top:0;transform-style:preserve-3d;translate:-50% -50%;animation:xp-spin var(--dur) linear infinite var(--fdir)}
+.xp-bill{display:flex;flex-direction:column;align-items:center;gap:6px;transform:rotateX(-60deg)}
+@keyframes xp-spin{to{transform:rotateZ(360deg)}}
+.xp-core{opacity:calc(.6 + min(1,var(--p) * 2) * .4)}
+@media (prefers-reduced-motion:reduce){.xp-ring,.xp-face{animation:none}}
 .xp-arrive{--t:clamp(0,(var(--p) - .55) * 3.2,1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 30px))}
 
 /* The store being assembled */

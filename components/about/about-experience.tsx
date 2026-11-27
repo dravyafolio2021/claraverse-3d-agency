@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ART } from '@/components/home/industries-grid';
-import '@/components/site/cube.css';
+import { LOGOS } from '@/components/home/stack-logos';
+import { Wordmark } from '@/components/brand';
 import './about-exp.css';
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -56,12 +57,96 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
   <p className={`m-0 font-display text-[11px] font-semibold tracking-[0.16em] ${light ? 'text-lime' : 'text-forest'}`}>{children}</p>
 );
 
+/* ---------- The ecosystem orbit ---------- */
+
+type Node = { key: string; node: React.ReactNode; label: string };
+
+const logo = (k: keyof typeof LOGOS): React.ReactNode => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill={LOGOS[k].color} aria-hidden="true">
+    <path d={LOGOS[k].d} />
+  </svg>
+);
+const line = (d: string): React.ReactNode => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+/** Inner ring: the platforms the work runs on. */
+const PLATFORMS: Node[] = [
+  { key: 'shopify', node: logo('shopify'), label: 'Shopify' },
+  { key: 'openai', node: logo('openai'), label: 'ChatGPT' },
+  { key: 'claude', node: logo('claude'), label: 'Claude' },
+  { key: 'meta', node: logo('meta'), label: 'Meta' },
+  { key: 'googleads', node: logo('googleads'), label: 'Google Ads' },
+  { key: 'three', node: logo('threedotjs'), label: 'Three.js' },
+];
+
+/** Outer ring: the AI agents and the parts of the Shopify ecosystem they work in. */
+const AGENT_PHOTO = (id: string): React.ReactNode => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={`/agents/${id}.jpg`} alt="" width={64} height={64} className="block h-full w-full rounded-full object-cover" />
+);
+const ECOSYSTEM: (Node & { photo?: boolean })[] = [
+  { key: 'cmo', node: AGENT_PHOTO('cmo'), label: 'AI CMO', photo: true },
+  { key: 'checkout', node: line('M3 5h2l2.4 10.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2M9 20h.01M17 20h.01'), label: 'Checkout' },
+  { key: 'coo', node: AGENT_PHOTO('coo'), label: 'AI COO', photo: true },
+  { key: 'markets', node: line('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'), label: 'Markets' },
+  { key: 'cxo', node: AGENT_PHOTO('cxo'), label: 'AI CXO', photo: true },
+  { key: 'flow', node: line('M5 5h4v4H5zM15 15h4v4h-4zM9 7h4a2 2 0 0 1 2 2v6'), label: 'Flow' },
+  { key: 'cfo', node: AGENT_PHOTO('cfo'), label: 'AI CFO', photo: true },
+  { key: 'email', node: line('M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6'), label: 'Email & SMS' },
+  { key: 'cto', node: AGENT_PHOTO('cto'), label: 'AI CTO', photo: true },
+  { key: 'ar', node: line('M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9'), label: '3D & AR' },
+];
+
+function Ring({ items, radius, speed, reverse, big }: { items: (Node & { photo?: boolean })[]; radius: string; speed: number; reverse?: boolean; big?: boolean }) {
+  return (
+    <div className="xp-ring" style={{ '--R': radius, '--dur': `${speed}s`, '--dir': reverse ? 'reverse' : 'normal', '--fdir': reverse ? 'normal' : 'reverse' } as V}>
+      <div className="xp-ring-line" />
+      {items.map((it, i) => (
+        <div key={it.key} className="xp-slot" style={{ '--a0': `${(360 / items.length) * i}deg` } as V}>
+          <div className="xp-face">
+            <div className="xp-bill">
+            <span className={`flex items-center justify-center rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.45)] ${it.photo ? 'size-[clamp(34px,5.2vw,60px)] bg-lime p-[3px]' : `${big ? 'size-[clamp(32px,4.6vw,54px)]' : 'size-[clamp(34px,5vw,58px)]'} bg-surface`}`}>{it.node}</span>
+            <span className="hidden rounded-chip bg-ink/70 px-2 py-0.5 text-[clamp(9px,0.9vw,11px)] sm:inline font-semibold whitespace-nowrap text-paper/85">{it.label}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Orbit() {
+  return (
+    <div className="xp-orbit" aria-hidden="true">
+      <div className="xp-tilt">
+        <Ring items={ECOSYSTEM} radius="min(46vmin, 43vw)" speed={90} reverse big />
+        <Ring items={PLATFORMS} radius="min(28vmin, 27vw)" speed={60} />
+      </div>
+      {/* the core: the studio and the people behind it */}
+      <div className="xp-core absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 rounded-[20px] border border-lime/35 bg-[#0D1B0F]/90 px-[clamp(12px,1.8vw,20px)] py-[clamp(10px,1.4vw,16px)] text-paper shadow-[0_0_0_10px_rgba(203,255,101,0.05),0_0_80px_rgba(203,255,101,0.18)] backdrop-blur">
+        <Wordmark className="text-[clamp(13px,1.6vw,20px)] text-paper" />
+        <span className="flex -space-x-2">
+          {[['D', 'Dravya'], ['S', 'Shruti']].map(([i, n]) => (
+            <span key={n} title={n} className="flex size-[clamp(30px,3.4vw,40px)] items-center justify-center rounded-full border-2 border-[#0D1B0F] bg-lime font-display text-[13px] font-semibold text-ink">
+              {i}
+            </span>
+          ))}
+        </span>
+        <span className="text-[clamp(8px,0.95vw,11px)] font-semibold tracking-[0.08em] whitespace-nowrap text-lime uppercase sm:tracking-[0.12em]">Dravya &amp; Shruti · since 2023</span>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- 1. Enter ---------- */
 
 function Enter() {
   const s = useScene(2);
   return (
-    <Scene scene={s} screens={2.2} label="Step inside" className="bg-paper">
+    <Scene scene={s} screens={2.8} label="Step inside" className="bg-paper">
       <div className="xp-intro relative z-[2] mx-auto flex h-[56svh] max-w-page flex-col items-center justify-end gap-5 px-4 pb-8 text-center">
         <Eyebrow>ABOUT CLARAVERSE</Eyebrow>
         <h1 className="m-0 font-display text-[clamp(36px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
@@ -71,16 +156,12 @@ function Enter() {
       </div>
       <div className="xp-portal absolute inset-0 z-[1]" aria-hidden="true">
         <div className="xp-floor" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-10">
-          <div className="xp-cube-wrap" style={{ perspective: '900px' }}>
-            <div className="sx-cube">
-              <i className="f1"><b>claraverse</b></i><i className="f2" /><i className="f3"><b>3D</b></i><i className="f4" /><i className="f5" /><i className="f6" />
-            </div>
-          </div>
-          <p className="xp-arrive m-0 px-6 text-center font-display text-[clamp(26px,4vw,52px)] leading-[1.05] font-semibold tracking-[-0.055em] text-paper">
-            This is where your store <span className="text-lime">comes to life.</span>
-          </p>
+        <div className="xp-orbit-wrap absolute inset-x-0 top-[44%] flex -translate-y-1/2 justify-center">
+          <Orbit />
         </div>
+        <p className="xp-arrive absolute inset-x-0 bottom-[9svh] m-0 px-6 text-center font-display text-[clamp(26px,4vw,52px)] leading-[1.05] font-semibold tracking-[-0.055em] text-paper">
+          This is where your store <span className="text-lime">comes to life.</span>
+        </p>
       </div>
     </Scene>
   );
