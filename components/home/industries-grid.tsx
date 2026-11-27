@@ -6,7 +6,7 @@ import { ArrowIcon } from '@/components/brand';
 import { industries, industryFocus, industryHref } from '@/lib/site-data';
 
 /** Each category's illustration. Parts carry classes that home.css animates (idle motion) and moves on hover. */
-const ART: Record<string, React.ReactNode> = {
+export const ART: Record<string, React.ReactNode> = {
   fashion: (
     <>
       <defs>
