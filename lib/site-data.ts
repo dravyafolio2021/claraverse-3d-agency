@@ -72,6 +72,11 @@ export const stats = [
   { value: '4', label: 'Years of experience' },
 ];
 
+/** Social profiles shown in the footer. Add a profile here once its URL is confirmed. */
+export const socials: { label: string; href: string; icon: 'dribbble' | 'instagram' | 'x' | 'youtube' | 'behance' }[] = [
+  { label: 'Dribbble', href: 'https://dribbble.com/dravyabansal', icon: 'dribbble' },
+];
+
 export const contact = {
   email: 'hello@claraverse.in',
   replyPromise: 'A Claraverse lead replies within one working day.',

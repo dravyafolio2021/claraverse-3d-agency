@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowIcon, Wordmark } from '@/components/brand';
-import { contact, industries, industryHref, serviceHref } from '@/lib/site-data';
+import { contact, industries, industryHref, serviceHref, socials } from '@/lib/site-data';
+import { SOCIAL_ICONS } from './social-icons';
 import { StartProjectButton } from './lead-drawer';
 
 const heading = 'm-0 mb-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#6b7766] uppercase';
@@ -85,6 +86,19 @@ export function SiteFooter() {
             <a href={`mailto:${contact.email}`} className="text-[14px] font-semibold text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">
               {contact.email}
             </a>
+            {socials.length > 0 && (
+              <ul className="m-0 mt-2 flex list-none gap-2 p-0">
+                {socials.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Claraverse on ${s.label}`} className="flex size-10 items-center justify-center rounded-full border border-ink/10 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-lime">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d={SOCIAL_ICONS[s.icon]} />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {/* Phones: one collapsible group per column */}
           <div className="col-span-2 border-t border-ink/10 sm:hidden">
