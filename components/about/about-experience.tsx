@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ART } from '@/components/home/industries-grid';
 import { LOGOS } from '@/components/home/stack-logos';
-import { Wordmark } from '@/components/brand';
 import './about-exp.css';
 
 type V = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -122,20 +121,22 @@ function Orbit() {
   return (
     <div className="xp-orbit" aria-hidden="true">
       <div className="xp-tilt">
-        <Ring items={ECOSYSTEM} radius="min(46vmin, 43vw)" speed={90} reverse big />
-        <Ring items={PLATFORMS} radius="min(28vmin, 27vw)" speed={60} />
+        <Ring items={ECOSYSTEM} radius="min(46vmin, 44vw)" speed={90} reverse big />
+        <Ring items={PLATFORMS} radius="min(28vmin, 29vw)" speed={60} />
       </div>
-      {/* the core: the studio and the people behind it */}
-      <div className="xp-core absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 rounded-[20px] border border-lime/35 bg-[#0D1B0F]/90 px-[clamp(12px,1.8vw,20px)] py-[clamp(10px,1.4vw,16px)] text-paper shadow-[0_0_0_10px_rgba(203,255,101,0.05),0_0_80px_rgba(203,255,101,0.18)] backdrop-blur">
-        <Wordmark className="text-[clamp(13px,1.6vw,20px)] text-paper" />
-        <span className="flex -space-x-2">
-          {[['D', 'Dravya'], ['S', 'Shruti']].map(([i, n]) => (
-            <span key={n} title={n} className="flex size-[clamp(30px,3.4vw,40px)] items-center justify-center rounded-full border-2 border-[#0D1B0F] bg-lime font-display text-[13px] font-semibold text-ink">
-              {i}
-            </span>
-          ))}
+      {/* the core: the founder at the centre of it all */}
+      <div className="xp-core absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[clamp(6px,1vw,12px)]">
+        <span className="relative flex size-[clamp(72px,12vw,156px)] items-center justify-center">
+          <span className="xp-aura absolute inset-[-28%] rounded-full" aria-hidden="true" />
+          <span className="xp-halo absolute inset-[-12%] rounded-full border border-lime/40" aria-hidden="true" />
+          <span className="xp-halo xp-halo-2 absolute inset-[-24%] rounded-full border border-dashed border-lime/25" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/team-dravya.jpg" alt="Dravya Bansal, founder of Claraverse" width={180} height={180} className="relative block size-full rounded-full border-[3px] border-lime object-cover shadow-[0_0_60px_rgba(203,255,101,0.35)]" />
         </span>
-        <span className="text-[clamp(8px,0.95vw,11px)] font-semibold tracking-[0.08em] whitespace-nowrap text-lime uppercase sm:tracking-[0.12em]">Dravya &amp; Shruti · since 2023</span>
+        <span className="flex flex-col items-center gap-0.5 rounded-[14px] border border-lime/25 bg-[#0D1B0F]/85 px-3 py-1.5 backdrop-blur">
+          <b className="font-display text-[clamp(12px,1.3vw,16px)] font-semibold tracking-[-0.04em] whitespace-nowrap text-paper">Dravya Bansal</b>
+          <span className="text-[clamp(8px,0.85vw,10px)] font-semibold tracking-[0.12em] whitespace-nowrap text-lime uppercase">Founder · Claraverse</span>
+        </span>
       </div>
     </div>
   );
@@ -378,7 +379,7 @@ function Control() {
               <span className="shrink-0 rounded-chip bg-ink px-3 py-2 text-[12px] font-bold text-lime">Approve</span>
             </div>
           ))}
-          <div className="xp-done absolute inset-x-0 top-[150px] flex items-center justify-center gap-2.5 font-display text-[18px] font-semibold tracking-[-0.04em] text-forest">
+          <div className="xp-done absolute inset-x-0 top-[184px] sm:top-[156px] flex items-center justify-center gap-2.5 font-display text-[18px] font-semibold tracking-[-0.04em] text-forest">
             <span className="flex size-8 items-center justify-center rounded-full bg-lime text-ink">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
             </span>
