@@ -245,7 +245,7 @@ function Assemble() {
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             A store that sells <span className="text-sage">like a counter.</span>
           </h2>
-          <ol className="m-0 hidden list-none flex-col p-0 sm:flex">
+          <ol className="m-0 hidden list-none flex-col p-0 lg:flex">
             {BUILD.map((b, i) => {
               const on = i === s.step;
               return (
@@ -263,7 +263,7 @@ function Assemble() {
               );
             })}
           </ol>
-          <p className="m-0 text-[14px] text-subtle sm:hidden" aria-live="polite">
+          <p className="m-0 text-[14px] text-subtle lg:hidden" aria-live="polite">
             <b className="text-lime">{BUILD[s.step].t}.</b> {BUILD[s.step].d}
           </p>
         </div>
