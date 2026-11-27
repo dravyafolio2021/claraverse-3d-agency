@@ -13,16 +13,11 @@
 @media (prefers-reduced-motion: reduce) { .mx, .mx-c, .rv { animation: none !important; } }
 .sx-stage{position:absolute;right:clamp(-40px,2vw,40px);top:50%;width:300px;height:300px;margin-top:-150px;perspective:900px;display:flex;align-items:center;justify-content:center;pointer-events:none}
 @media (max-width:759px){.sx-stage{position:relative;right:auto;top:auto;margin:0 auto;width:220px;height:220px}}
-.sx-cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;animation:sx-spin 14s linear infinite}
-.sx-cube i{position:absolute;inset:0;border:1.5px solid #CBFF65;border-radius:14px;background:linear-gradient(150deg,rgba(203,255,101,.22),rgba(128,191,36,.08));box-shadow:inset 0 0 30px rgba(203,255,101,.15);display:flex;align-items:center;justify-content:center}
-.sx-cube b{font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:-.04em;color:#CBFF65}
-.sx-cube .f1{transform:translateZ(60px)}.sx-cube .f2{transform:rotateY(180deg) translateZ(60px)}.sx-cube .f3{transform:rotateY(90deg) translateZ(60px)}.sx-cube .f4{transform:rotateY(-90deg) translateZ(60px)}.sx-cube .f5{transform:rotateX(90deg) translateZ(60px)}.sx-cube .f6{transform:rotateX(-90deg) translateZ(60px)}
-@keyframes sx-spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 .sx-ring{position:absolute;width:260px;height:260px;border:1px solid rgba(203,255,101,.28);border-radius:50%;transform:rotateX(72deg);animation:sx-ring 9s linear infinite}
 .sx-ring2{width:200px;height:200px;border-style:dashed;animation-duration:13s;animation-direction:reverse}
 @keyframes sx-ring{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
 .sx-shadow{position:absolute;bottom:30px;width:150px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(203,255,101,.35),transparent)}
-@media (prefers-reduced-motion:reduce){.sx-cube,.sx-ring,.sx-dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.sx-ring{animation:none}}
 .ag-live{width:8px;height:8px;border-radius:50%;background:#CBFF65;box-shadow:0 0 0 0 rgba(203,255,101,.6);animation:ag-pulse 1.6s ease-out infinite}
 @keyframes ag-pulse{to{box-shadow:0 0 0 9px rgba(203,255,101,0)}}
 @media (prefers-reduced-motion:reduce){.ag-live,.ag-spin{animation:none}}

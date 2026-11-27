@@ -10,6 +10,7 @@ const publicRoutes = [
   '/services/shopify-plus',
   '/services/performance-marketing',
   '/services/ai-creative',
+  '/about',
   '/approach',
   '/insights',
   '/insights/shopify-store-health-check',

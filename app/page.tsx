@@ -11,6 +11,7 @@ import { ProcessStepper } from '@/components/home/process-stepper';
 import { StackCarousel } from '@/components/home/stack-carousel';
 import { StartSection } from '@/components/home/start-section';
 import { SITE_URL } from '@/lib/site';
+import '@/components/site/cube.css';
 import '@/components/home/home.css';
 
 export const metadata: Metadata = {
