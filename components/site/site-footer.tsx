@@ -1,46 +1,56 @@
 import Link from 'next/link';
 import { ArrowIcon, Wordmark } from '@/components/brand';
-import { contact, industries, industryHref, serviceHref, servicesIn, type ServiceGroup } from '@/lib/site-data';
+import { contact, industries, industryHref, serviceHref } from '@/lib/site-data';
 import { StartProjectButton } from './lead-drawer';
 
-const heading = 'm-0 mb-1 text-[11px] font-semibold tracking-[0.14em] text-[#6b7766] uppercase';
+const heading = 'm-0 mb-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#6b7766] uppercase';
 const link = 'text-[14px] leading-snug text-muted no-underline transition-colors hover:text-ink';
 
-type Item = { label: string; href: string };
-const svc = (g: ServiceGroup): Item[] => servicesIn(g).map((s) => ({ label: s.name, href: serviceHref(s.slug) }));
-
-/** Footer link columns. Each column stacks one or more groups. */
-const COLUMNS: { title: string; items: Item[] }[][] = [
-  [
-    { title: 'Build', items: svc('Build') },
-    { title: 'Migrate', items: svc('Migrate') },
-  ],
-  [
-    { title: 'AI & automation', items: svc('Automate') },
-    { title: 'Integrations', items: svc('Integrate') },
-  ],
-  [{ title: 'Grow & care', items: svc('Grow & care') }],
-  [
-    { title: 'Industries', items: industries.map((i) => ({ label: i.name, href: industryHref(i.slug) })) },
-    {
-      title: 'Company',
-      items: [
-        { label: 'About', href: '/about' },
-        { label: 'Work', href: '/work' },
-        { label: 'Contact', href: '/contact' },
-      ],
-    },
-    {
-      title: 'Resources',
-      items: [
-        { label: 'Blog', href: '/blog' },
-        { label: 'Shopify plan calculator', href: '/tools/shopify-plan-calculator' },
-      ],
-    },
-  ],
+/** Footer link columns: one heading each, short labels, five links or so. */
+const COLUMNS: { title: string; items: [string, string][] }[] = [
+  {
+    title: 'Build',
+    items: [
+      ['3D Shopify stores', serviceHref('3d-shopify-stores')],
+      ['Shopify Plus', serviceHref('shopify-plus')],
+      ['Custom theme', serviceHref('store-design')],
+      ['Custom apps', serviceHref('custom-apps')],
+      ['Headless', serviceHref('headless-hydrogen')],
+      ['Migrate to Shopify', serviceHref('migrate-to-shopify')],
+    ],
+  },
+  {
+    title: 'AI & systems',
+    items: [
+      ['AI agent team', serviceHref('ai-agents')],
+      ['AI commerce', serviceHref('ai-commerce')],
+      ['ERP integration', serviceHref('erp-integration')],
+      ['CRM integration', serviceHref('crm-integration')],
+    ],
+  },
+  {
+    title: 'Grow',
+    items: [
+      ['Conversion', serviceHref('conversion-optimisation')],
+      ['Shopify SEO', serviceHref('shopify-seo')],
+      ['Performance ads', serviceHref('performance-marketing')],
+      ['Speed', serviceHref('speed-optimisation')],
+      ['Consulting', serviceHref('shopify-consulting')],
+      ['Maintenance', serviceHref('store-maintenance')],
+    ],
+  },
+  { title: 'Industries', items: industries.map((i) => [i.name, industryHref(i.slug)] as [string, string]) },
+  {
+    title: 'Company',
+    items: [
+      ['About', '/about'],
+      ['Work', '/work'],
+      ['Blog', '/blog'],
+      ['Plan calculator', '/tools/shopify-plan-calculator'],
+      ['Contact', '/contact'],
+    ],
+  },
 ];
-
-const EXPERTISE = ['3D & WebGL', 'Agentic commerce', 'Shopify Plus', 'Headless', 'CRO', 'Performance ads'];
 
 export function SiteFooter() {
   return (
@@ -68,45 +78,24 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:gap-16">
-          <div className="flex min-w-0 flex-col gap-4">
-            <Wordmark className="text-[26px]" />
-            <p className="m-0 max-w-[340px] text-[15px] leading-relaxed text-muted">A 3D, agentic Shopify studio. We build immersive stores and the AI team that runs them.</p>
-            <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center self-start rounded-chip border border-line bg-surface px-4 text-sm font-semibold no-underline">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(5,minmax(0,1fr))]">
+          <div className="col-span-2 flex min-w-0 flex-col items-start gap-4 sm:col-span-3 lg:col-span-1">
+            <Wordmark className="text-[24px]" />
+            <p className="m-0 max-w-[280px] text-[14px] leading-relaxed text-muted">3D Shopify stores and the AI team that runs them.</p>
+            <a href={`mailto:${contact.email}`} className="text-[14px] font-semibold text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">
               {contact.email}
             </a>
-            <div className="mt-3 flex flex-col gap-2">
-              <p className={heading}>Expertise</p>
-              <ul className="m-0 flex max-w-[340px] list-none flex-wrap gap-1.5 p-0">
-                {EXPERTISE.map((e) => (
-                  <li key={e} className="rounded-chip border border-ink/10 px-2.5 py-1 text-[12px] font-semibold text-forest">
-                    {e}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-1 flex flex-col gap-1.5">
-              <p className={heading}>Where we work</p>
-              <p className="m-0 text-[14px] text-muted">India · United States · Europe</p>
-            </div>
           </div>
-
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            {COLUMNS.map((col, i) => (
-              <div key={i} className="flex min-w-0 flex-col gap-8">
-                {col.map((g) => (
-                  <div key={g.title} className="flex flex-col gap-2">
-                    <p className={heading}>{g.title}</p>
-                    {g.items.map((it) => (
-                      <Link key={it.href} href={it.href} className={link}>
-                        {it.label}
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </nav>
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title} className="flex min-w-0 flex-col gap-2.5">
+              <p className={heading}>{c.title}</p>
+              {c.items.map(([label, href]) => (
+                <Link key={href} href={href} className={link}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          ))}
         </div>
 
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-ink/10 pt-5.5 text-sm text-[#6b7766]">
