@@ -400,7 +400,7 @@ function Story() {
   const s = useScene(STORY.length);
   const cur = STORY[s.step];
   return (
-    <Scene scene={s} screens={4} label="Our story" className="bg-paper text-ink">
+    <Scene scene={s} screens={6.5} label="Our story" className="bg-paper text-ink">
       <div className="mx-auto grid h-full max-w-page content-center gap-8 px-4 pt-[90px] pb-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-4">
           <Eyebrow>01 · OUR STORY</Eyebrow>
@@ -410,7 +410,7 @@ function Story() {
                 key={st.big}
                 aria-hidden={i !== s.step}
                 className="absolute inset-0 font-display text-[clamp(64px,13vw,180px)] leading-[0.95] font-semibold tracking-[-0.07em] whitespace-nowrap text-ink transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
-                style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -40 : 40}px)`, filter: i === s.step ? 'none' : 'blur(6px)' }}
+                style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -40 : 40}px)`, filter: i === s.step ? 'none' : 'blur(6px)', transition: i === s.step ? 'opacity .9s .3s, transform .9s .3s cubic-bezier(.2,.7,.2,1), filter .9s .3s' : 'opacity .35s, transform .35s, filter .35s' }}
               >
                 {st.big}
               </span>
@@ -419,7 +419,7 @@ function Story() {
           <div className="flex gap-2" aria-hidden="true">
             {STORY.map((st, i) => (
               <span key={st.big} className="h-1 flex-1 overflow-hidden rounded-full bg-line">
-                <span className="block h-full rounded-full bg-ink transition-[width] duration-500" style={{ width: i <= s.step ? '100%' : '0%' }} />
+                <span className="block h-full rounded-full bg-ink transition-[width] duration-[900ms]" style={{ width: i <= s.step ? '100%' : '0%' }} />
               </span>
             ))}
           </div>
@@ -429,7 +429,7 @@ function Story() {
             <div
               key={st.title}
               className="absolute inset-0 flex flex-col gap-3 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
-              style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -24 : 24}px)`, pointerEvents: i === s.step ? 'auto' : 'none' }}
+              style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -24 : 24}px)`, pointerEvents: i === s.step ? 'auto' : 'none', transition: i === s.step ? 'opacity .9s .35s, transform .9s .35s cubic-bezier(.2,.7,.2,1)' : 'opacity .3s, transform .3s' }}
             >
               <p className="m-0 text-[12px] font-semibold tracking-[0.14em] text-forest uppercase">{st.label}</p>
               <h2 className="m-0 font-display text-[clamp(26px,3.4vw,44px)] leading-[1.04] font-semibold tracking-[-0.055em] text-balance">{st.title}</h2>
