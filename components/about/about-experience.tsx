@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { LOGOS } from '@/components/home/stack-logos';
 import './about-exp.css';
 
-type V = React.CSSProperties & Record<`--${string}`, string | number>;
+export type V = React.CSSProperties & Record<`--${string}`, string | number>;
 
 /**
  * One pinned scene. While its section scrolls past, the sticky stage stays on screen and the section's
  * --p goes from 0 to 1; children animate from that in CSS. `step` is the same progress cut into `steps` parts.
  */
-function useScene(steps: number) {
+export function useScene(steps: number) {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const [still, setStill] = useState(false);
@@ -43,7 +43,7 @@ function useScene(steps: number) {
   return { ref, step, still };
 }
 
-function Scene({ scene, screens, className, children, label }: { scene: ReturnType<typeof useScene>; screens: number; className?: string; children: React.ReactNode; label: string }) {
+export function Scene({ scene, screens, className, children, label }: { scene: ReturnType<typeof useScene>; screens: number; className?: string; children: React.ReactNode; label: string }) {
   return (
     <section ref={scene.ref} aria-label={label} className="relative" style={{ height: scene.still ? undefined : `${screens * 100}svh`, '--p': 0 } as V}>
       <div className={`${scene.still ? 'relative min-h-svh' : 'sticky top-0 h-svh'} overflow-hidden ${className ?? ''}`}>{children}</div>
@@ -51,7 +51,7 @@ function Scene({ scene, screens, className, children, label }: { scene: ReturnTy
   );
 }
 
-const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
+export const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
   <p className={`m-0 font-display text-[11px] font-semibold tracking-[0.16em] ${light ? 'text-lime' : 'text-forest'}`}>{children}</p>
 );
 
@@ -219,7 +219,7 @@ const BUILD = [
   { t: '3D & AR', d: 'Products shoppers can spin, zoom and place in their room.' },
 ];
 
-const part = (a: number, b: number, x: string, y: string, r: string, s = 0.2): V => ({ '--a': a, '--b': b, '--x': x, '--y': y, '--r': r, '--s': s });
+export const part = (a: number, b: number, x: string, y: string, r: string, s = 0.2): V => ({ '--a': a, '--b': b, '--x': x, '--y': y, '--r': r, '--s': s });
 
 function Store({ live }: { live?: boolean }) {
   return (

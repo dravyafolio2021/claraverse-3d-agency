@@ -1,0 +1,10 @@
+/* Industry page scenes. Builds on the About scene engine (--p, --e from .xp-portal). */
+@layer components {
+.bx-zoom{transform:scale(calc(1.18 - var(--e,0) * .18));transform-origin:50% 60%}
+.bx-ringwrap{opacity:clamp(0,(var(--p) - .28) * 3.2,1);scale:calc(.8 + clamp(0,(var(--p) - .28) * 3.2,1) * .2)}
+.bx-ring{animation:bx-spin 48s linear infinite}
+.bx-slot{transform:rotate(var(--a0)) translateX(calc(min(62vmin,560px) / 2)) rotate(calc(var(--a0) * -1)) translate(-50%,-50%)}
+.bx-face{animation:bx-spin 48s linear infinite reverse}
+@keyframes bx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bx-ring,.bx-face{animation:none}}
+}
