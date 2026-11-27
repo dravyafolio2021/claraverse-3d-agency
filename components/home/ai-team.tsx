@@ -4,34 +4,54 @@ import Link from 'next/link';
 import { ArrowIcon } from '@/components/brand';
 import { useTick } from './use-tick';
 
-const ROLES = [
-  { id: 'cfo', role: 'AI CFO' },
-  { id: 'cmo', role: 'AI CMO' },
-  { id: 'coo', role: 'AI COO' },
-  { id: 'cto', role: 'AI CTO' },
-  { id: 'cxo', role: 'AI CXO' },
-] as const;
+type Agent = {
+  id: string;
+  role: string;
+  area: string;
+  photo: string;
+  working: string;
+  done: string;
+  /** Position of the avatar centre inside the square stage, in %. */
+  x: number;
+  y: number;
+};
 
-const EVENTS: [string, string, string][] = [
-  ['cmo', 'Paused the Delhi ad set. Cost per order was 40% over target.', 'Saved ₹6,200 today'],
-  ['coo', 'Glow Serum runs out in 6 days. Drafted a reorder of 400 units.', 'Waiting for your OK'],
-  ['cto', 'Traffic spike from an Instagram reel. Scaled the store and cached pages.', 'Page load held at 1.6 s'],
-  ['cfo', 'COD returns are eating 9% of margin in Tier-3 pin codes.', 'Suggested a prepaid discount'],
-  ['cxo', 'Answered 41 “where is my order” chats on WhatsApp.', 'Median reply: 8 s'],
-  ['cmo', 'Moved ₹15,000 from Meta to Google Shopping, where ROAS is 4.2x.', '+₹38,000 forecast revenue'],
-  ['cfo', 'Revenue is 18% ahead of last Friday. Margin steady at 61%.', 'Daily brief sent to you'],
-  ['coo', 'Delhivery delays in Pune. Switched new Pune orders to Blue Dart.', 'On-time rate back to 97%'],
-  ['cxo', 'Three reviews mention a loose cap. Flagged it to your supplier.', 'Quality ticket opened'],
-  ['cto', 'Checkout script slowed mobile by 0.4 s. Rolled it back.', 'Conversion protected'],
+/** The order agents pick up the founder's request. */
+const AGENTS: Agent[] = [
+  { id: 'cmo', role: 'AI CMO', area: 'Marketing', photo: '/agents/cmo.jpg', working: 'Moving budget to winning ads', done: 'Ads tuned', x: 10, y: 50 },
+  { id: 'cto', role: 'AI CTO', area: 'Store tech', photo: '/agents/cto.jpg', working: 'Speeding up checkout', done: 'Checkout faster', x: 20, y: 12 },
+  { id: 'coo', role: 'AI COO', area: 'Stock', photo: '/agents/coo.jpg', working: 'Restocking bestsellers', done: 'Stock secured', x: 80, y: 12 },
+  { id: 'cxo', role: 'AI CXO', area: 'Support', photo: '/agents/cxo.jpg', working: 'Recovering carts on WhatsApp', done: 'Carts recovered', x: 90, y: 50 },
+  { id: 'cfo', role: 'AI CFO', area: 'Finance', photo: '/agents/cfo.jpg', working: 'Checking margin on every order', done: 'Margin safe', x: 50, y: 89 },
 ];
 
-const WHEN = ['now', '4 min ago', '12 min ago'];
-const at = (i: number) => EVENTS[((i % EVENTS.length) + EVENTS.length) % EVENTS.length];
+const ROLE_ORDER = ['cfo', 'cmo', 'coo', 'cto', 'cxo'];
 
-/** Agentic commerce band: role chips and a live-feeling notification feed from the AI team. */
+function Clock() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+function Check() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+/** Agentic commerce band: the founder asks once, and each AI agent picks up its part of the job in turn. */
 export function AiTeam() {
-  const t = useTick(2600);
-  const current = at(t)[0];
+  const t = useTick(2200);
+  const step = t % (AGENTS.length + 1); // one extra beat to show everything done
+  const active = step < AGENTS.length ? step : -1;
+  const allDone = active === -1;
+  const progress = allDone ? 100 : Math.round(((active + 0.5) / AGENTS.length) * 100);
+  const current = allDone ? null : AGENTS[active];
 
   return (
     <section id="agents" className="mx-auto max-w-page px-4 pt-[clamp(64px,9vw,112px)]">
@@ -48,15 +68,13 @@ export function AiTeam() {
             Finance, marketing, stock, tech and support agents watch your business all day, fix what they can, and send you only the decisions that need you.
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {ROLES.map((r) => {
-              const on = r.id === current;
+            {ROLE_ORDER.map((id) => {
+              const a = AGENTS.find((x) => x.id === id)!;
+              const on = current?.id === id;
               return (
-                <span
-                  key={r.id}
-                  className={`inline-flex items-center gap-1.5 rounded-chip border px-[11px] py-[7px] text-[12px] font-semibold transition-all duration-300 ${on ? 'border-lime bg-lime text-ink' : 'border-paper/20 text-[#C9D4C3]'}`}
-                >
+                <span key={id} className={`inline-flex items-center gap-1.5 rounded-chip border px-[11px] py-[7px] text-[12px] font-semibold transition-all duration-300 ${on ? 'border-lime bg-lime text-ink' : 'border-paper/20 text-[#C9D4C3]'}`}>
                   <span className={`size-1.5 rounded-full ${on ? 'bg-ink' : 'bg-leaf'}`} />
-                  {r.role}
+                  {a.role}
                 </span>
               );
             })}
@@ -66,35 +84,75 @@ export function AiTeam() {
           </Link>
         </div>
 
-        <div className="ag4-phone" aria-label="Sample notifications from your AI team">
-          <div className="flex items-center justify-between px-1.5 pt-1 pb-2.5 text-[12px] text-sage">
-            <b className="font-semibold text-paper">Today</b>
-            <span>{128 + t} things handled</span>
-          </div>
-          <ol className="m-0 flex list-none flex-col gap-2 p-0" aria-live="off">
-            {[0, 1, 2].map((k) => {
-              const [id, text, impact] = at(t - k);
-              const role = id.toUpperCase();
+        {/* Visual: the request in the middle, the agents around it */}
+        <div className="relative mx-auto aspect-[1/1.4] w-full max-w-[540px] sm:aspect-[1/1.08] [container-type:inline-size]" aria-label="Your AI team working on a request">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {AGENTS.map((a, i) => {
+              const on = i === active;
+              const done = allDone || i < active;
               return (
-                <li
-                  key={`${t - k}`}
-                  className="grid grid-cols-[34px_minmax(0,1fr)] gap-2.5 rounded-[16px] p-3 transition-[background,opacity] duration-400"
-                  style={{ background: k === 0 ? 'rgba(203,255,101,0.12)' : 'rgba(247,248,244,0.04)', opacity: 1 - k * 0.22 }}
-                >
-                  <span className={`flex size-[34px] items-center justify-center rounded-[10px] font-display text-[10px] font-bold text-ink ${k === 0 ? 'bg-lime' : 'bg-leaf'}`}>{role}</span>
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="flex justify-between gap-2 text-[11px] text-sage">
-                      <b className="font-semibold text-paper">AI {role}</b>
-                      <span>{WHEN[k]}</span>
-                    </span>
-                    <span className="text-[13.5px] leading-[1.4] text-[#E4EADF]">{text}</span>
-                    <span className="text-[12px] font-semibold text-lime">{impact}</span>
-                  </span>
-                </li>
+                <line
+                  key={a.id}
+                  x1={a.x}
+                  y1={a.y}
+                  x2={50}
+                  y2={50}
+                  stroke={on ? '#CBFF65' : done ? 'rgba(128,191,36,.55)' : 'rgba(247,248,244,.16)'}
+                  strokeWidth={on ? 0.5 : 0.35}
+                  strokeDasharray="1.2 1.6"
+                  vectorEffect="non-scaling-stroke"
+                  className="transition-[stroke] duration-500"
+                />
               );
             })}
-          </ol>
-          <p className="mx-1.5 mt-1.5 mb-0 text-[11px] text-[#6E7B69]">Sample notifications from a demo store.</p>
+          </svg>
+
+          {/* centre card */}
+          <div className="absolute top-1/2 left-1/2 z-[2] w-[60%] sm:w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-[22px] border border-lime/25 bg-[#0D1B0F]/95 p-[clamp(12px,4cqw,20px)] shadow-[0_0_0_6px_rgba(203,255,101,0.05),0_30px_70px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-[clamp(12px,3.6cqw,18px)] font-semibold tracking-[-0.05em]">claraverse</span>
+              <span className="rounded-chip bg-lime px-2.5 py-1 whitespace-nowrap text-[clamp(9px,2.3cqw,12px)] font-bold text-ink">AI team</span>
+            </div>
+            <div className="mt-[3cqw] flex justify-between text-[clamp(9px,2.4cqw,12px)] text-subtle">
+              <span>You asked</span>
+              <span className="tabular-nums">{allDone ? 'Done' : `Task ${active + 1} of ${AGENTS.length}`}</span>
+            </div>
+            <p className="mt-[1.6cqw] mb-0 rounded-[12px] bg-paper px-[3cqw] py-[2.2cqw] text-[clamp(11px,3cqw,15px)] font-medium text-ink">Get me 20% more sales this month.</p>
+            <p className="mt-[2.6cqw] mb-0 flex min-h-[2.6em] items-start gap-2 text-[clamp(10px,2.7cqw,13.5px)] leading-snug text-[#E4EADF]" aria-live="polite">
+              <span className={`mt-[0.45em] size-[7px] shrink-0 rounded-full ${allDone ? 'bg-lime' : 'bg-lime ag-dot'}`} />
+              {allDone ? 'All five agents finished. Your weekly report is ready.' : `${current!.area}: ${current!.working}…`}
+            </p>
+            <div className="mt-[2.4cqw] flex items-center gap-3">
+              <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-paper/10">
+                <span className="block h-full rounded-full bg-gradient-to-r from-leaf to-lime transition-[width] duration-700" style={{ width: `${progress}%` }} />
+              </span>
+              <span className="text-[clamp(10px,2.6cqw,13px)] font-semibold text-lime tabular-nums">{progress}%</span>
+            </div>
+          </div>
+
+          {/* agents */}
+          {AGENTS.map((a, i) => {
+            const on = i === active;
+            const done = allDone || i < active;
+            return (
+              <div key={a.id} className="absolute z-[3] flex w-[24%] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[1.2cqw]" style={{ left: `${a.x}%`, top: `${a.y}%` }}>
+                <span className={`relative block aspect-square w-[64%] rounded-full p-[3px] transition-all duration-500 ${on ? 'scale-110 bg-lime shadow-[0_0_0_8px_rgba(203,255,101,0.12),0_0_40px_rgba(203,255,101,0.35)]' : done ? 'bg-leaf/70' : 'bg-paper/15'}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.photo} alt="" width={128} height={128} loading="lazy" className={`block h-full w-full rounded-full object-cover transition-[filter] duration-500 ${on || done ? '' : 'grayscale-[40%] brightness-90'}`} />
+                  <span className={`absolute right-[4%] bottom-[4%] size-[18%] rounded-full border-2 border-ink ${on ? 'bg-lime' : done ? 'bg-leaf' : 'bg-sage'}`} />
+                </span>
+                <span className={`text-center text-[clamp(10px,2.8cqw,14px)] font-semibold leading-tight ${on ? 'text-lime' : 'text-paper'}`}>{a.role}</span>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-chip border px-[1.8cqw] py-[0.7cqw] text-[clamp(8.5px,2.2cqw,11.5px)] font-semibold whitespace-nowrap transition-all duration-500 ${
+                    on ? 'border-lime bg-lime text-ink' : done ? 'border-leaf/50 text-lime' : 'border-paper/15 text-subtle'
+                  }`}
+                >
+                  {on ? <span className="ag-spin" /> : done ? <Check /> : <Clock />}
+                  {on ? 'Working' : done ? a.done : 'Up next'}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

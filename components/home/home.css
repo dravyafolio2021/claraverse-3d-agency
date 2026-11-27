@@ -1,5 +1,9 @@
 /* Homepage section styles, ported from the approved design canvas. Scroll-driven effects sit behind @supports and reduced-motion guards. */
 @layer components {
+.ag-spin{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid rgba(7,16,9,.25);border-top-color:#071009;animation:ag-rot .8s linear infinite}
+@keyframes ag-rot{to{transform:rotate(360deg)}}
+.ag-dot{animation:ag-pulse 1.6s ease-out infinite;box-shadow:0 0 0 0 rgba(203,255,101,.6)}
+@media (prefers-reduced-motion:reduce){.ag-spin,.ag-dot{animation:none}}
 @supports (animation-timeline: view()) {
 @keyframes mx-expand { 0% { transform: scale(0.84); opacity: 0.35; } 30% { transform: scale(1); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.84); opacity: 0.35; } }
 @keyframes rv-asm { 0% { opacity: 0; transform: translateY(70px) scale(0.93); } 28% { opacity: 1; transform: none; } 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-70px) scale(0.93); } }
