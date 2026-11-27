@@ -44,7 +44,6 @@
 /* The store being assembled */
 .xp-store{width:min(560px,88vw);aspect-ratio:1/0.82;position:relative}
 .xp-store .xp-frame{position:absolute;inset:0;border-radius:20px;border:1px dashed rgba(203,255,101,.25)}
-.xp-hero-art{position:absolute;right:0;bottom:0;width:58%;height:110%}
 
 /* Scene 3: agents */
 .xp-line{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--p) - var(--a)) / .08,1))}

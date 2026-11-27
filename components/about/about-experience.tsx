@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ART } from '@/components/home/industries-grid';
 import { LOGOS } from '@/components/home/stack-logos';
 import './about-exp.css';
 
@@ -197,12 +196,14 @@ function Store({ live }: { live?: boolean }) {
         </span>
       </div>
       {/* hero */}
-      <div className="xp-part absolute inset-x-0 top-[13%] h-[45%] overflow-hidden bg-[linear-gradient(160deg,#d3e0c4,#aac391_60%,#8fb078)]" style={part(0.06, 0.24, '36vw', '-26svh', '12deg')}>
-        <div className="relative z-[1] flex h-full w-[55%] flex-col justify-center gap-[6%] pl-[6%]">
+      <div className="xp-part absolute inset-x-0 top-[13%] h-[45%] overflow-hidden bg-[#ECE6DA]" style={part(0.06, 0.24, '36vw', '-26svh', '12deg')}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-right" />
+        <div className="relative z-[1] flex h-full w-[50%] flex-col justify-center gap-[6%] pl-[6%]">
+          <span className="text-[clamp(8px,0.9vw,10px)] font-semibold tracking-[0.14em] text-forest uppercase">New · Greens</span>
           <b className="font-display text-[clamp(15px,2.4vw,26px)] leading-[1] tracking-[-0.06em] text-ink">Daily greens, done right.</b>
           <span className="self-start rounded-chip bg-ink px-3 py-1.5 text-[clamp(9px,1.1vw,12px)] font-bold text-lime">Shop now</span>
         </div>
-        <svg className="xp-hero-art" viewBox="0 0 300 300" preserveAspectRatio="xMaxYMax meet">{ART.supplements}</svg>
         {/* 3D badge */}
         <span className="xp-part absolute top-[10%] right-[5%] z-[2] inline-flex items-center gap-1.5 rounded-chip bg-ink px-2.5 py-1 text-[clamp(9px,1.1vw,11px)] font-bold text-lime" style={part(0.76, 0.9, '0px', '0px', '0deg', 1)}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg>
@@ -210,14 +211,15 @@ function Store({ live }: { live?: boolean }) {
         </span>
       </div>
       {/* products */}
-      <div className="xp-part absolute inset-x-0 top-[58%] grid h-[42%] grid-cols-3 gap-[3%] rounded-b-[20px] bg-surface p-[4%]" style={part(0.18, 0.28, '0px', '8svh', '0deg', 0)}>
+      <div className="xp-part absolute inset-x-0 top-[58%] grid h-[42%] grid-cols-3 gap-[3%] rounded-b-[20px] bg-surface px-[4%] pt-[3%] pb-[5%]" style={part(0.18, 0.28, '0px', '8svh', '0deg', 0)}>
         {[
-          { n: 'Greens', p: '₹1,499', c: '#DCE6D1', x: '-20vw', r: '-10deg' },
-          { n: 'Protein', p: '₹2,199', c: '#F1E3C8', x: '0vw', r: '6deg' },
-          { n: 'Sleep', p: '₹1,299', c: '#E3DDF0', x: '22vw', r: '12deg' },
+          { n: 'Greens', p: '₹1,499', img: 'greens', x: '-20vw', r: '-10deg' },
+          { n: 'Protein', p: '₹2,199', img: 'protein', x: '0vw', r: '6deg' },
+          { n: 'Sleep', p: '₹1,299', img: 'sleep', x: '22vw', r: '12deg' },
         ].map((c, i) => (
           <div key={c.n} className="xp-part flex flex-col gap-[6%]" style={part(0.26 + i * 0.07, 0.42 + i * 0.07, c.x, '34svh', c.r)}>
-            <span className="block flex-1 rounded-[10px]" style={{ background: c.c }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/store/${c.img}.webp`} alt="" width={480} height={480} className="block min-h-0 w-full flex-1 rounded-[10px] object-cover" />
             <span className="flex items-baseline justify-between text-[clamp(9px,1.1vw,12px)] text-ink">
               <b>{c.n}</b>
               <span className="text-muted">{c.p}</span>
@@ -312,8 +314,9 @@ function Agents() {
                 <span className="ag-dot size-1.5 rounded-full bg-leaf" /> Live
               </span>
             </div>
-            <div className="relative h-[clamp(70px,12vw,120px)] bg-[linear-gradient(160deg,#d3e0c4,#aac391_60%,#8fb078)]">
-              <svg className="absolute right-0 bottom-0 h-full w-1/2" viewBox="0 0 300 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{ART.supplements}</svg>
+            <div className="relative h-[clamp(70px,12vw,120px)] bg-[#ECE6DA]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-right" />
             </div>
             <div className="grid grid-cols-3 gap-px bg-line text-center text-[10px]">
               {[['Orders', '128'], ['Chats', '41'], ['Stock', 'OK']].map(([k, v]) => (
