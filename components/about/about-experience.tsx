@@ -539,15 +539,15 @@ export function MarketSplit() {
   }, []);
   const time = (tz: string) => (now ? now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }) : '--:--');
   return (
-    <div ref={ref} className={`flex flex-col gap-4 ${inView ? 'xp-in' : ''}`}>
-      <div className="flex h-3 w-full gap-1 overflow-hidden rounded-full" aria-hidden="true">
+    <div ref={ref} className={`flex flex-col gap-6 ${inView ? 'xp-in' : ''}`}>
+      <div className="flex h-2 w-full gap-1.5 overflow-hidden rounded-full" aria-hidden="true">
         {MARKETS.map((m, i) => (
           <span key={m.n} className="xp-bar block h-full rounded-full" style={{ width: `${m.v}%`, background: m.c, transitionDelay: `${i * 160}ms` }} />
         ))}
       </div>
-      <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:gap-3">
+      <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:gap-5">
         {MARKETS.map((m, i) => (
-          <li key={m.n} className={`flex flex-col gap-3 rounded-[18px] p-3 sm:gap-4 sm:rounded-[22px] sm:p-5 ${i === 0 ? 'bg-ink text-paper' : 'border border-line bg-surface text-ink'}`}>
+          <li key={m.n} className={`flex flex-col gap-3 rounded-[18px] p-3 sm:gap-7 sm:rounded-[24px] sm:p-7 ${i === 0 ? 'bg-ink text-paper' : 'border border-line bg-surface text-ink'}`}>
             <span className="flex flex-wrap items-center justify-between gap-x-2 text-[11px] font-semibold sm:text-[12px]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full" style={{ background: m.c }} />

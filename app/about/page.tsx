@@ -81,18 +81,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Where we work" className="gutter mx-auto grid max-w-page items-end gap-10 pt-[clamp(88px,11vw,152px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14">
-        <div className="flex flex-col gap-4">
-          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">05 · BUILT IN INDIA, FOR THE WORLD</p>
-          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
-            One studio. <br className="hidden lg:block" /><span className="text-sage">Clients on three continents.</span>
-          </h2>
-          <p className="m-0 max-w-[460px] text-[16px] leading-relaxed text-muted">Design, engineering, growth and AI under one roof.</p>
+      <section aria-label="Where we work" className="gutter mx-auto flex max-w-page flex-col gap-[clamp(36px,5vw,64px)] pt-[clamp(96px,12vw,168px)]">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+          <div className="flex flex-col gap-4">
+            <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">05 · BUILT IN INDIA, FOR THE WORLD</p>
+            <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.04] font-semibold tracking-[-0.055em]">
+              One studio. <span className="text-sage">Clients on three continents.</span>
+            </h2>
+          </div>
+          <p className="m-0 max-w-[320px] text-[15px] leading-relaxed text-muted">Design, engineering, growth and AI under one roof.</p>
         </div>
         <MarketSplit />
       </section>
 
-      <section aria-label="Clients" className="gutter mx-auto max-w-page pt-[clamp(72px,9vw,120px)]">
+      <section aria-label="Clients" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,144px)]">
         <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">THEY TRUSTED US</p>
         <ul className="m-0 mt-6 grid list-none grid-cols-2 p-0 lg:grid-cols-4">
           {clients.map((c) => (
