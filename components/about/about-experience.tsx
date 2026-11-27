@@ -188,10 +188,10 @@ function Store({ live }: { live?: boolean }) {
           <i className="size-2 rounded-full bg-[#E5E9E1]" />
           <i className="size-2 rounded-full bg-[#E5E9E1]" />
         </span>
-        <b className="font-display text-[clamp(11px,1.6vw,15px)] tracking-[-0.05em]">greenleaf</b>
+        <b className="font-display text-[clamp(11px,1.6vw,15px)] tracking-[-0.05em]">loomiya</b>
         <span className="flex items-center gap-3 text-[clamp(9px,1.1vw,11px)] font-semibold text-muted">
           <span className="hidden sm:inline">Shop</span>
-          <span className="hidden sm:inline">Bundles</span>
+          <span className="hidden sm:inline">Festive</span>
           <span className="rounded-chip bg-ink px-2 py-1 text-lime">Cart 1</span>
         </span>
       </div>
@@ -200,8 +200,8 @@ function Store({ live }: { live?: boolean }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-right" />
         <div className="relative z-[1] flex h-full w-[50%] flex-col justify-center gap-[6%] pl-[6%]">
-          <span className="text-[clamp(8px,0.9vw,10px)] font-semibold tracking-[0.14em] text-forest uppercase">New · Greens</span>
-          <b className="font-display text-[clamp(15px,2.4vw,26px)] leading-[1] tracking-[-0.06em] text-ink">Daily greens, done right.</b>
+          <span className="text-[clamp(8px,0.9vw,10px)] font-semibold tracking-[0.14em] text-forest uppercase">New · Festive edit</span>
+          <b className="font-display text-[clamp(13px,2.1vw,23px)] leading-[1.02] tracking-[-0.06em] text-ink">Handwoven for every celebration.</b>
           <span className="self-start rounded-chip bg-ink px-3 py-1.5 text-[clamp(9px,1.1vw,12px)] font-bold text-lime">Shop now</span>
         </div>
         {/* 3D badge */}
@@ -213,9 +213,9 @@ function Store({ live }: { live?: boolean }) {
       {/* products */}
       <div className="xp-part absolute inset-x-0 top-[58%] grid h-[42%] grid-cols-3 gap-[3%] rounded-b-[20px] bg-surface px-[4%] pt-[3%] pb-[5%]" style={part(0.18, 0.28, '0px', '8svh', '0deg', 0)}>
         {[
-          { n: 'Greens', p: '₹1,499', img: 'greens', x: '-20vw', r: '-10deg' },
-          { n: 'Protein', p: '₹2,199', img: 'protein', x: '0vw', r: '6deg' },
-          { n: 'Sleep', p: '₹1,299', img: 'sleep', x: '22vw', r: '12deg' },
+          { n: 'Kurta set', p: '₹4,299', img: 'kurta', x: '-20vw', r: '-10deg' },
+          { n: 'Saree', p: '₹8,999', img: 'saree', x: '0vw', r: '6deg' },
+          { n: 'Co-ord', p: '₹2,799', img: 'coord', x: '22vw', r: '12deg' },
         ].map((c, i) => (
           <div key={c.n} className="xp-part flex flex-col gap-[6%]" style={part(0.26 + i * 0.07, 0.42 + i * 0.07, c.x, '34svh', c.r)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -231,7 +231,7 @@ function Store({ live }: { live?: boolean }) {
       <div className="xp-part absolute right-[-4%] bottom-[-6%] z-[3] flex w-[44%] flex-col gap-2 rounded-[14px] bg-surface p-[3%] text-ink shadow-[0_24px_60px_rgba(0,0,0,0.4)]" style={part(0.52, 0.7, '30vw', '10svh', '8deg')}>
         <span className="flex justify-between text-[clamp(9px,1.1vw,12px)]">
           <span className="text-muted">Order total</span>
-          <b>₹1,499</b>
+          <b>₹4,299</b>
         </span>
         <span className="rounded-[8px] bg-lime py-1.5 text-center text-[clamp(9px,1.2vw,12px)] font-bold">{live ? 'Order placed' : 'Checkout'}</span>
       </div>
@@ -309,7 +309,7 @@ function Agents() {
           {/* the store in the middle */}
           <div className="absolute top-[56%] left-1/2 w-[min(300px,46vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[18px] border border-lime/30 bg-surface text-ink shadow-[0_0_0_8px_rgba(203,255,101,0.06),0_30px_80px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between px-3 py-2 text-[11px]">
-              <b className="font-display tracking-[-0.05em]">greenleaf</b>
+              <b className="font-display tracking-[-0.05em]">loomiya</b>
               <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
                 <span className="ag-dot size-1.5 rounded-full bg-leaf" /> Live
               </span>
@@ -347,9 +347,9 @@ function Agents() {
 
 const PROMISES = ['Fixed scope. Fixed price.', 'One project lead.', 'A demo every week.', 'You own everything.'];
 const ASKS = [
-  { who: 'AI COO', what: 'Reorder 400 units of Greens before the weekend?' },
+  { who: 'AI COO', what: 'Reorder 120 Chanderi kurta sets before Diwali?' },
   { who: 'AI CMO', what: 'Move ₹20,000 to the ad that is converting best?' },
-  { who: 'AI CFO', what: 'Pause the discount on two low-margin products?' },
+  { who: 'AI CFO', what: 'Pause the discount on two low-margin sarees?' },
 ];
 
 function Control() {
