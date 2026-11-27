@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowIcon } from '@/components/brand';
+import { ArrowIcon, Wordmark } from '@/components/brand';
 import { useEffect, useRef, useState } from 'react';
 import { useTick } from './use-tick';
 
@@ -146,7 +146,7 @@ export function AiTeam() {
           {/* centre card */}
           <div className="absolute top-1/2 left-1/2 z-[2] w-[60%] sm:w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-[22px] border border-lime/25 bg-[#0D1B0F]/95 p-[clamp(12px,4cqw,20px)] shadow-[0_0_0_6px_rgba(203,255,101,0.05),0_30px_70px_rgba(0,0,0,0.45)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-[clamp(12px,3.6cqw,18px)] font-semibold tracking-[-0.05em]">claraverse</span>
+              <Wordmark className="text-[clamp(12px,3.6cqw,18px)]" />
               <span className="rounded-chip bg-lime px-2.5 py-1 whitespace-nowrap text-[clamp(9px,2.3cqw,12px)] font-bold text-ink">AI team</span>
             </div>
             <div className="mt-[3cqw] flex justify-between text-[clamp(9px,2.4cqw,12px)] text-subtle">

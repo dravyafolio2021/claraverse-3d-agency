@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { WORDMARK } from './wordmark-path';
 
 /** White rounded card with a hairline border. */
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -31,5 +32,12 @@ export function Stat({ value, suffix, label, onDark, className }: { value: strin
 
 /** The claraverse wordmark, set in Unbounded. */
 export function Wordmark({ className }: { className?: string }) {
-  return <span className={cn('font-display text-[19px] font-semibold tracking-[-0.045em] text-current', className)}>claraverse</span>;
+  // Outlined SVG so the logo never depends on a font loading. Sized by font-size like the text it replaces.
+  return (
+    <span className={cn('inline-flex items-center text-[19px] leading-none text-current', className)}>
+      <svg viewBox={`0 0 ${WORDMARK.w} ${WORDMARK.h}`} role="img" aria-label="claraverse" style={{ height: `${WORDMARK.h / 1000}em`, width: 'auto' }} fill="currentColor">
+        <path d={WORDMARK.d} />
+      </svg>
+    </span>
+  );
 }
