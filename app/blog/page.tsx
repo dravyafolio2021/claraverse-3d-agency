@@ -31,30 +31,30 @@ export default async function BlogPage() {
     <PageShell footerCta={false}>
       {/* Masthead */}
       <section aria-label="The Claraverse Journal" className="gutter mx-auto max-w-page pt-[clamp(40px,6vw,88px)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-ink py-3 text-[12px] font-semibold tracking-[0.12em] text-forest uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-ink py-2.5 text-[11px] font-semibold tracking-[0.12em] sm:py-3 sm:text-[12px] text-forest uppercase">
           <span>Notes from the studio</span>
           <span className="hidden sm:inline">Mumbai, India</span>
           <span>{today}</span>
         </div>
-        <h1 className="m-0 py-[clamp(20px,3vw,40px)] text-center font-display text-[clamp(44px,7.6vw,116px)] leading-[0.92] font-semibold tracking-[-0.07em]">
+        <h1 className="m-0 py-[clamp(18px,3vw,40px)] text-center font-display text-[clamp(40px,7.6vw,116px)] leading-[1] sm:leading-[0.92] font-semibold tracking-[-0.07em]">
           The Claraverse <span className="text-sage">Journal.</span>
         </h1>
-        <div className="grid gap-4 border-y border-line py-4 text-[14px] text-muted sm:grid-cols-3 sm:gap-6">
+        <div className="grid border-y border-line py-3 text-center text-[13px] text-muted sm:grid-cols-3 sm:gap-6 sm:py-4 sm:text-left sm:text-[14px]">
           <span>Written by the people who build and run the stores.</span>
-          <span className="sm:text-center">Shopify, conversion, growth and AI agents.</span>
-          <span className="sm:text-right">A new note every couple of weeks.</span>
+          <span className="hidden sm:block sm:text-center">Shopify, conversion, growth and AI agents.</span>
+          <span className="hidden sm:block sm:text-right">A new note every couple of weeks.</span>
         </div>
       </section>
 
       {lead ? (
         <>
           {/* Lead story and a numbered side list */}
-          <section aria-label="Latest notes" className="gutter mx-auto grid max-w-page gap-x-14 gap-y-12 pt-[clamp(40px,5vw,64px)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <section aria-label="Latest notes" className="gutter mx-auto grid max-w-page gap-x-14 gap-y-12 pt-[clamp(28px,5vw,64px)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <Link href={blogHref(lead.slug)} className="group flex flex-col gap-5 text-ink no-underline">
-              <Cover a={lead} label={categoryLabel(lead.category, categories) || 'Lead story'} size="feature" className="aspect-[16/10] rounded-[24px]" />
+              <Cover a={lead} label={categoryLabel(lead.category, categories) || 'Lead story'} size="feature" className="aspect-[4/3] rounded-[22px] sm:aspect-[16/10] sm:rounded-[24px]" />
               <span className="flex flex-col gap-3">
                 {lead.cover?.url ? <span className="font-display text-[clamp(26px,3vw,40px)] leading-[1.06] font-semibold tracking-[-0.055em] group-hover:text-forest">{lead.title}</span> : null}
-                {lead.excerpt ? <span className="max-w-[680px] text-[17px] leading-relaxed text-muted">{lead.excerpt}</span> : null}
+                {lead.excerpt ? <span className="max-w-[680px] text-[15px] leading-relaxed text-muted sm:text-[17px]">{lead.excerpt}</span> : null}
                 <span className="text-[13px] text-sage">{[lead.author || 'Claraverse team', formatDate(lead.published_at), readTime(lead)].filter(Boolean).join(' · ')}</span>
               </span>
             </Link>

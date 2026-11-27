@@ -28,7 +28,7 @@ export function ArticleList({ articles, categories }: { articles: Article[]; cat
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">MORE FROM THE JOURNAL</p>
           <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">Earlier notes.</h2>
         </div>
-        {cats.length > 1 ? (
+        {cats.length > 1 && articles.length >= 6 ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
             {[null, ...cats].map((c) => (
               <button

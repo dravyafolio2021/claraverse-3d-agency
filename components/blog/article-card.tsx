@@ -6,7 +6,7 @@ import type { Article } from '@heycora/sdk';
 /** The article's cover image, or a typographic cover built from its title when it has none. */
 export function Cover({ a, label, size = 'card', className = '' }: { a: Article; label?: string; size?: 'card' | 'feature' | 'hero'; className?: string }) {
   const t = articleTile(a);
-  const fs = size === 'card' ? 'text-[clamp(20px,1.9vw,26px)]' : size === 'feature' ? 'text-[clamp(26px,3vw,42px)]' : 'text-[clamp(22px,2.4vw,32px)]';
+  const fs = size === 'card' ? 'text-[clamp(20px,1.9vw,26px)]' : size === 'feature' ? 'text-[clamp(24px,3vw,42px)]' : 'text-[clamp(22px,2.4vw,32px)]';
   return (
     <div className={`relative isolate overflow-hidden ${className}`} style={{ background: t.bg }}>
       {a.cover?.url ? (
