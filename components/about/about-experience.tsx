@@ -143,7 +143,7 @@ function Enter() {
   const s = useScene(2);
   return (
     <Scene scene={s} screens={2.8} label="Step inside" className="bg-paper">
-      <div className="xp-intro relative z-[2] mx-auto flex h-[56svh] max-w-page flex-col items-center justify-end gap-5 px-4 pb-8 text-center">
+      <div className="xp-intro relative z-[2] mx-auto flex h-[max(47svh,390px)] sm:h-[56svh] max-w-page flex-col items-center justify-end gap-5 px-4 pb-8 text-center">
         <Eyebrow>ABOUT CLARAVERSE</Eyebrow>
         <h1 className="m-0 font-display text-[clamp(36px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
           Step inside <span className="text-leaf">agentic commerce.</span>
@@ -155,7 +155,7 @@ function Enter() {
         <div className="xp-orbit-wrap absolute inset-x-0 top-[60%] flex justify-center">
           <Orbit />
         </div>
-        <span className="xp-name absolute inset-x-0 top-[51%] z-[3] flex flex-col items-center gap-1 sm:inset-x-auto sm:top-[36%] sm:left-[calc(50%+clamp(150px,15vw,260px))] sm:items-start">
+        <span className="xp-name absolute inset-x-0 top-[79%] z-[3] flex flex-col items-center gap-1 sm:inset-x-auto sm:top-[36%] sm:left-[calc(50%+clamp(150px,15vw,260px))] sm:items-start">
           <b className="font-display text-[clamp(18px,2.2vw,30px)] font-semibold tracking-[-0.045em] whitespace-nowrap text-paper">Dravya Bansal</b>
           <span className="text-[clamp(9px,0.9vw,11px)] font-semibold tracking-[0.18em] whitespace-nowrap text-lime uppercase">Founder, Claraverse</span>
         </span>
