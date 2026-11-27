@@ -17,11 +17,69 @@ function Cube() {
   );
 }
 
+const card = 'w-[248px] rounded-[18px] bg-surface p-4 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)]';
+const head = 'flex items-center justify-between text-[13px] font-bold';
+const row = 'flex items-center justify-between gap-3 border-t border-[#EEF1EA] py-2 text-[12.5px]';
+
+function Toggle() {
+  return (
+    <span className="relative h-5 w-9 shrink-0 rounded-full bg-leaf">
+      <span className="absolute top-0.5 right-0.5 size-4 rounded-full bg-white" />
+    </span>
+  );
+}
+
+/** One visual per phase, all on the same 248 px card so spacing matches across the row. */
 const STAGES = [
-  <><div className="pc-card" style={{ width: "min(320px, 100%)" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontSize: "13px" }}>Store audit</b><span style={{ fontSize: "11px", color: "#4F5B4B" }}>Week 1</span></div><div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "14px 0" }}><span style={{ width: "64px", height: "64px", borderRadius: "50%", background: "conic-gradient(#80BF24 0 62%, #E6E9E2 62% 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: "48px", height: "48px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "15px" }}>62</span></span><span style={{ fontSize: "13px", lineHeight: "1.4", color: "#4F5B4B" }}>Store health score.<br />14 fixes found.</span></div><div className="pc-li"><span style={{ background: "#E5484D" }}></span>Mobile page load 4.8 s</div><div className="pc-li"><span style={{ background: "#E7A51C" }}></span>Checkout drops 38%</div><div className="pc-li"><span style={{ background: "#80BF24" }}></span>Plan and fixed price ready</div></div></>,
-  <><div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}><div style={{ transform: "scale(.9)" }}><Cube /></div><div className="pc-card" style={{ display: "flex", gap: "10px", alignItems: "center", padding: "10px 14px" }}><span style={{ fontSize: "12px", fontWeight: "600" }}>Design</span><span className="pc-pill">Done</span><span style={{ fontSize: "12px", fontWeight: "600" }}>3D</span><span className="pc-pill">Done</span><span style={{ fontSize: "12px", fontWeight: "600" }}>Shopify build</span><span className="pc-pill" style={{ background: "#CBFF65" }}>Live</span></div></div></>,
-  <><div className="pc-card" style={{ width: "min(300px, 100%)" }}><b style={{ fontSize: "13px" }}>Agents switched on</b><div style={{ marginTop: "8px" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #EEF1EA", fontSize: "13px" }}><span>AI CFO · finance</span><span style={{ width: "36px", height: "20px", borderRadius: "99px", background: "#80BF24", position: "relative" }}><span style={{ position: "absolute", top: "2px", left: "18px", width: "16px", height: "16px", borderRadius: "50%", background: "#FFFFFF" }}></span></span></div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #EEF1EA", fontSize: "13px" }}><span>AI CMO · marketing</span><span style={{ width: "36px", height: "20px", borderRadius: "99px", background: "#80BF24", position: "relative" }}><span style={{ position: "absolute", top: "2px", left: "18px", width: "16px", height: "16px", borderRadius: "50%", background: "#FFFFFF" }}></span></span></div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #EEF1EA", fontSize: "13px" }}><span>AI COO · stock</span><span style={{ width: "36px", height: "20px", borderRadius: "99px", background: "#80BF24", position: "relative" }}><span style={{ position: "absolute", top: "2px", left: "18px", width: "16px", height: "16px", borderRadius: "50%", background: "#FFFFFF" }}></span></span></div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #EEF1EA", fontSize: "13px" }}><span>AI CXO · support</span><span style={{ width: "36px", height: "20px", borderRadius: "99px", background: "#80BF24", position: "relative" }}><span style={{ position: "absolute", top: "2px", left: "18px", width: "16px", height: "16px", borderRadius: "50%", background: "#FFFFFF" }}></span></span></div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #EEF1EA", fontSize: "13px" }}><span>Big calls need your OK</span><span style={{ width: "36px", height: "20px", borderRadius: "99px", background: "#80BF24", position: "relative" }}><span style={{ position: "absolute", top: "2px", left: "18px", width: "16px", height: "16px", borderRadius: "50%", background: "#FFFFFF" }}></span></span></div></div></div></>,
-  <><div className="pc-card" style={{ width: "min(320px, 100%)" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><b style={{ fontSize: "13px" }}>Monthly revenue</b><span style={{ fontFamily: "var(--font-display)", fontWeight: "600", color: "#244A1A" }}>+2.2x</span></div><div style={{ display: "flex", alignItems: "flex-end", gap: "8px", height: "130px", marginTop: "14px" }}><span className="sv-bar" style={{ height: "30%" }}></span><span className="sv-bar" style={{ height: "38%" }}></span><span className="sv-bar" style={{ height: "47%" }}></span><span className="sv-bar" style={{ height: "58%" }}></span><span className="sv-bar" style={{ height: "72%", background: "#80BF24" }}></span><span className="sv-bar" style={{ height: "92%", background: "#CBFF65", border: "1.5px solid #071009" }}></span></div><div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#8E9A88", marginTop: "6px" }}><span>Launch</span><span>Month 6</span></div></div></>
+  <div key="audit" className={card}>
+    <div className={head}>Store audit<span className="text-[11px] font-medium text-muted">Week 1</span></div>
+    <div className="my-3 flex items-center gap-3">
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-full" style={{ background: 'conic-gradient(#80BF24 0 62%, #E6E9E2 62% 100%)' }}>
+        <span className="flex size-[42px] items-center justify-center rounded-full bg-white font-display text-[14px] font-semibold">62</span>
+      </span>
+      <span className="text-[12.5px] leading-snug text-muted">Store health score. 14 fixes found.</span>
+    </div>
+    {[['#E5484D', 'Mobile page load 4.8 s'], ['#E7A51C', 'Checkout drops 38%'], ['#80BF24', 'Plan and fixed price ready']].map(([c, t]) => (
+      <div key={t} className={row} style={{ justifyContent: 'flex-start' }}>
+        <span className="size-2 shrink-0 rounded-full" style={{ background: c }} />
+        {t}
+      </div>
+    ))}
+  </div>,
+  <div key="build" className="flex flex-col items-center gap-5">
+    <div className="scale-[.8]"><Cube /></div>
+    <div className={card}>
+      {[['Store design', 'Done'], ['3D product views', 'Done'], ['Shopify build', 'Live']].map(([t, st], i) => (
+        <div key={t} className={row} style={i === 0 ? { borderTop: 0, paddingTop: 0 } : undefined}>
+          <span className="font-semibold">{t}</span>
+          <span className={`rounded-chip px-2 py-0.5 text-[11px] font-bold ${st === 'Live' ? 'bg-lime text-ink' : 'bg-mint text-forest'}`}>{st}</span>
+        </div>
+      ))}
+    </div>
+  </div>,
+  <div key="agents" className={card}>
+    <div className={`${head} mb-1`}>Agents switched on</div>
+    {['AI CFO · finance', 'AI CMO · marketing', 'AI COO · stock', 'AI CXO · support', 'Big calls need your OK'].map((t) => (
+      <div key={t} className={row}>
+        {t}
+        <Toggle />
+      </div>
+    ))}
+  </div>,
+  <div key="grow" className={card}>
+    <div className={head}>
+      Monthly revenue<span className="font-display text-[15px] font-semibold text-forest">+2.2x</span>
+    </div>
+    <div className="mt-4 flex h-[120px] items-end gap-2">
+      {[30, 38, 47, 58, 72, 92].map((h, i) => (
+        <span key={h} className="flex-1 rounded-t-[8px] rounded-b-[4px]" style={{ height: `${h}%`, background: i === 5 ? '#CBFF65' : i === 4 ? '#80BF24' : '#DCE6D1', border: i === 5 ? '1.5px solid #071009' : undefined }} />
+      ))}
+    </div>
+    <div className="mt-2 flex justify-between text-[11px] text-sage">
+      <span>Launch</span>
+      <span>Month 6</span>
+    </div>
+  </div>,
 ];
 
 /**
@@ -68,21 +126,21 @@ export function ProcessStepper() {
 
       <div className="relative mt-[clamp(28px,4vw,48px)]">
         {/* rail */}
-        <div aria-hidden="true" className="absolute top-[7px] right-0 left-0 hidden h-[2px] rounded-full bg-line md:block">
+        <div aria-hidden="true" className="absolute top-[7px] right-0 left-0 hidden h-[2px] rounded-full bg-line xl:block">
           <div className="h-full rounded-full bg-ink" style={{ width: `${p * 100}%` }} />
         </div>
         <div aria-hidden="true" className="absolute top-0 bottom-0 left-[7px] w-[2px] rounded-full bg-line md:hidden">
           <div className="w-full rounded-full bg-ink" style={{ height: `${p * 100}%` }} />
         </div>
 
-        <ol className="m-0 grid list-none gap-8 p-0 md:grid-cols-4 md:gap-5">
+        <ol className="m-0 grid list-none gap-x-5 gap-y-10 p-0 md:grid-cols-2 xl:grid-cols-4">
           {PHASES.map((ph, k) => {
             const on = clampLit(lit - k);
             return (
-              <li key={ph.n} className="relative flex flex-col gap-3 pl-8 md:pt-8 md:pl-0">
+              <li key={ph.n} className="relative flex flex-col gap-3 pl-8 md:pl-0 xl:pt-8">
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-0 size-4 rounded-full border-2 transition-colors duration-500"
+                  className="absolute top-0 left-0 size-4 rounded-full border-2 transition-colors duration-500 md:hidden xl:block"
                   style={{ borderColor: on > 0.5 ? '#071009' : '#C9D2C1', background: on > 0.5 ? '#CBFF65' : '#F7F8F4' }}
                 />
                 <div className="flex items-baseline justify-between gap-3 transition-opacity duration-500" style={{ opacity: 0.4 + on * 0.6 }}>
@@ -96,14 +154,14 @@ export function ProcessStepper() {
                   {ph.d}
                 </p>
                 <div
-                  className="relative mt-1 flex h-[230px] items-center justify-center overflow-hidden rounded-[22px] transition-[filter,transform] duration-700"
+                  className="relative mt-1 flex h-[300px] items-center justify-center overflow-hidden rounded-[22px] p-4 transition-[filter,transform] duration-700"
                   style={{
                     background: 'radial-gradient(80% 80% at 50% 40%,#1E3A16,#071009 80%)',
                     filter: on > 0.5 ? 'none' : 'grayscale(1) brightness(1.25) opacity(.55)',
                     transform: on > 0.5 ? 'none' : 'translateY(10px) scale(.98)',
                   }}
                 >
-                  <div className="origin-center scale-[.72]">{STAGES[k]}</div>
+                  {STAGES[k]}
                 </div>
               </li>
             );

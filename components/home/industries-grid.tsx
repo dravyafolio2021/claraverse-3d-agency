@@ -152,7 +152,7 @@ export function IndustriesGrid() {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pb-[clamp(28px,4vw,44px)]">
         <div className="flex flex-col gap-3">
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">INDUSTRIES WE SERVE</p>
-          <h2 data-speed="-0.2" className="m-0 font-display text-[clamp(30px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.055em]">
+          <h2 className="m-0 font-display text-[clamp(30px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.055em]">
             Shopify, built for your category.
           </h2>
         </div>
