@@ -23,8 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const eyebrow = 'm-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest';
-const h2 = 'm-0 font-display text-[clamp(26px,3.2vw,42px)] leading-[1.05] font-semibold tracking-[-0.055em] text-balance';
-const body = 'm-0 text-[17px] leading-[1.7] text-muted';
+const h2 = 'm-0 font-display text-[clamp(26px,2.8vw,38px)] leading-[1.06] font-semibold tracking-[-0.055em] text-balance';
 const section = 'gutter mx-auto max-w-page pt-[clamp(80px,10vw,136px)]';
 
 function Photo({ src, className = '' }: { src: string; className?: string }) {
@@ -80,59 +79,63 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 01 What we do */}
-      <section aria-label="What we do" className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16`}>
-        <div className="flex flex-col gap-4">
-          <p className={eyebrow}>{n(1, concept ? 'WHAT IT EXPLORES' : 'WHAT WE DO')}</p>
-          <h2 className={h2}>{concept ? 'What the concept explores.' : 'What we do for them.'}</h2>
-        </div>
-        <ul className="m-0 flex list-none flex-wrap content-start gap-2.5 p-0 lg:pt-10">
-          {p.services.map((s) => (
-            <li key={s} className="rounded-chip border border-line bg-surface px-4 py-2.5 text-[14px] font-medium md:px-5 md:py-3 md:text-[15px]">{s}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 02 Challenge */}
-      <section aria-label="The challenge" className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16`}>
-        <div className="flex flex-col gap-4">
-          <p className={eyebrow}>{n(2, concept ? 'THE GAP' : 'THE CHALLENGE')}</p>
-          <h2 className={h2}>{p.challenge.title}</h2>
-        </div>
-        <div className="flex flex-col gap-5 lg:pt-10">
-          {p.challenge.body.map((t) => (
-            <p key={t} className={body}>{t}</p>
-          ))}
+      {/* 01 Scope */}
+      <section aria-label="Scope" className={section}>
+        <div className="grid gap-8 rounded-panel border border-line bg-surface p-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <p className={eyebrow}>{n(1, 'SCOPE')}</p>
+            <h2 className={h2}>{concept ? 'What the concept explores.' : 'What we do for them.'}</h2>
+          </div>
+          <ul className="m-0 grid list-none content-center gap-x-8 gap-y-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
+            {p.services.map((s) => (
+              <li key={s} className="flex items-start gap-3 text-[15px] leading-snug font-medium">
+                <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                </span>
+                {s}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 03 Solution */}
-      <section aria-label="The solution" className={section}>
-        <div className="flex max-w-[720px] flex-col gap-4">
-          <p className={eyebrow}>{n(3, concept ? 'THE IDEA' : 'THE SOLUTION')}</p>
+      {/* 02 How we did it: sticky heading, numbered timeline */}
+      <section aria-label="How we did it" className={`${section} grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-20`}>
+        <div className="flex flex-col gap-4 self-start lg:sticky lg:top-32">
+          <p className={eyebrow}>{n(2, concept ? 'THE IDEA' : 'HOW WE DID IT')}</p>
           <h2 className={h2}>{p.solution.title}</h2>
         </div>
-        <ol className="m-0 mt-[clamp(32px,4vw,56px)] grid list-none gap-4 p-0 md:grid-cols-2">
+        <ol className="m-0 list-none border-b border-line p-0">
           {p.solution.steps.map((s, k) => (
-            <li key={s.title} className={`flex flex-col gap-4 rounded-[24px] p-[clamp(24px,3vw,36px)] ${k === 0 ? 'bg-ink text-paper' : 'border border-line bg-surface'}`} data-reveal>
-              <span className={`font-display text-[13px] font-semibold tracking-[0.1em] ${k === 0 ? 'text-lime' : 'text-sage'}`}>{String(k + 1).padStart(2, '0')}</span>
-              <b className="font-display text-[clamp(19px,1.7vw,23px)] leading-tight font-semibold tracking-[-0.04em]">{s.title}</b>
-              <p className={`m-0 text-[15px] leading-relaxed ${k === 0 ? 'text-paper/70' : 'text-muted'}`}>{s.body}</p>
+            <li key={s.title} className="grid grid-cols-[clamp(48px,5vw,84px)_minmax(0,1fr)] gap-x-[clamp(12px,2vw,28px)] gap-y-2 border-t border-line py-[clamp(22px,3vw,36px)]" data-reveal>
+              <span className="row-span-2 font-display text-[clamp(30px,3.4vw,46px)] leading-none font-semibold tracking-[-0.06em] text-[#C9D6BE]">{String(k + 1).padStart(2, '0')}</span>
+              <b className="font-display text-[clamp(19px,1.8vw,24px)] leading-tight font-semibold tracking-[-0.04em]">{s.title}</b>
+              <p className="m-0 max-w-[560px] text-[16px] leading-relaxed text-muted">{s.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* 04 Result */}
-      <section aria-label="The result" className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16`}>
-        <div className="flex flex-col gap-4">
-          <p className={eyebrow}>{n(4, concept ? 'WHERE IT GOES' : 'THE RESULT')}</p>
-          <h2 className={h2}>{p.result.title}</h2>
+      {/* 03 Before and after */}
+      <section aria-label="Before and after" className={section}>
+        <div className="mb-[clamp(28px,4vw,48px)] flex flex-col gap-4">
+          <p className={eyebrow}>{n(3, concept ? 'THE GAP AND THE FIX' : 'BEFORE AND AFTER')}</p>
         </div>
-        <div className="flex flex-col gap-5 lg:pt-10">
-          {p.result.body.map((t) => (
-            <p key={t} className={body}>{t}</p>
-          ))}
+        <div className="grid gap-4 md:grid-cols-2">
+          <article className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-[clamp(26px,4vw,52px)]" data-reveal>
+            <span className="self-start rounded-chip bg-[#EEF1EA] px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-muted uppercase">{concept ? 'The gap' : 'Before'}</span>
+            <h3 className="m-0 font-display text-[clamp(22px,2.3vw,30px)] leading-[1.1] font-semibold tracking-[-0.05em] text-balance">{p.challenge.title}</h3>
+            {p.challenge.body.map((t) => (
+              <p key={t} className="m-0 text-[15.5px] leading-relaxed text-muted">{t}</p>
+            ))}
+          </article>
+          <article className="flex flex-col gap-5 rounded-panel bg-ink p-[clamp(26px,4vw,52px)] text-paper" data-reveal>
+            <span className="self-start rounded-chip bg-lime px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-ink uppercase">{concept ? 'Where it goes' : 'After'}</span>
+            <h3 className="m-0 font-display text-[clamp(22px,2.3vw,30px)] leading-[1.1] font-semibold tracking-[-0.05em] text-balance">{p.result.title}</h3>
+            {p.result.body.map((t) => (
+              <p key={t} className="m-0 text-[15.5px] leading-relaxed text-paper/70">{t}</p>
+            ))}
+          </article>
         </div>
       </section>
 
