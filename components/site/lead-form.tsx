@@ -91,22 +91,24 @@ export function LeadForm({ source = 'website', onDone, className }: { source?: s
   }
 
   return (
-    <div className={cn('flex flex-col gap-5', className)}>
-      <div className="flex flex-col gap-2.5">
-        <div className="flex justify-between text-[13px] text-muted">
-          <span>Step {step + 1} of 3</span>
-          {step > 0 ? (
-            <button type="button" onClick={() => setStep(step - 1)} className="font-semibold text-forest hover:text-ink">
-              Back
-            </button>
-          ) : null}
-        </div>
-        <div className="h-1 rounded-chip bg-[#e1e7da]" aria-hidden="true">
-          <div className="h-full rounded-chip bg-leaf transition-[width] duration-400 ease-brand" style={{ width: `${((step + 1) / 3) * 100}%` }} />
-        </div>
+    <div className={cn('flex flex-col gap-6', className)}>
+      <div className="flex items-center gap-2">
+        <ol className="m-0 flex flex-1 list-none items-center gap-1.5 p-0" aria-label={`Step ${step + 1} of 3`}>
+          {['Need', 'Store', 'Contact'].map((l, i) => (
+            <li key={l} className="flex flex-1 flex-col gap-1.5">
+              <span className={cn('h-1 rounded-full transition-colors duration-300', i <= step ? 'bg-leaf' : 'bg-[#e1e7da]')} />
+              <span className={cn('text-[11px] font-semibold tracking-[0.04em]', i === step ? 'text-ink' : 'text-sage')}>{l}</span>
+            </li>
+          ))}
+        </ol>
+        {step > 0 ? (
+          <button type="button" onClick={() => setStep(step - 1)} className="-mt-4 ml-2 text-[13px] font-semibold text-forest hover:text-ink">
+            Back
+          </button>
+        ) : null}
       </div>
 
-      {step === 0 ? <ChoiceStep title="What do you need help with?" options={LEAD_NEEDS} value={need} onPick={(i) => (setNeed(i), setStep(1))} /> : null}
+      {step === 0 ? <ChoiceStep title="What do you need help with?" options={LEAD_NEEDS} icons={NEED_ICONS} value={need} onPick={(i) => (setNeed(i), setStep(1))} /> : null}
 
       {step === 1 ? (
         <div className="flex flex-col gap-3.5">
@@ -116,7 +118,7 @@ export function LeadForm({ source = 'website', onDone, className }: { source?: s
 
       {step === 2 ? (
         <form onSubmit={submit} noValidate className="flex flex-col gap-3.5">
-          <p className="m-0 font-display text-[22px] font-semibold tracking-[-0.045em]">Where should we send the plan?</p>
+          <p className="m-0 font-display text-[clamp(19px,2.2vw,22px)] font-semibold tracking-[-0.045em]">Where should we send your plan?</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Your name" value={values.name} error={tried ? errors.name : ''} autoComplete="name" onChange={(v) => setValues({ ...values, name: v })} />
             <Field label="Work email" type="email" value={values.email} error={tried ? errors.email : ''} autoComplete="email" placeholder="you@brand.com" onChange={(v) => setValues({ ...values, email: v })} />
@@ -137,11 +139,18 @@ export function LeadForm({ source = 'website', onDone, className }: { source?: s
   );
 }
 
-function ChoiceStep({ title, options, value, onPick }: { title: string; options: readonly string[]; value: number | null; onPick: (i: number) => void }) {
+const NEED_ICONS = [
+  <path key="a" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" />,
+  <path key="b" d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />,
+  <path key="c" d="M4 18l6-6 4 4 6-8M14 8h6v6" />,
+  <path key="d" d="M4 8h13l-3-3M20 16H7l3 3" />,
+];
+
+function ChoiceStep({ title, options, value, onPick, icons }: { title: string; options: readonly string[]; value: number | null; onPick: (i: number) => void; icons?: React.ReactNode[] }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-3.5 border-0 p-0">
-      <legend className="mb-3.5 p-0 font-display text-[22px] font-semibold tracking-[-0.045em]">{title}</legend>
-      <div className="grid gap-2.5 sm:grid-cols-2">
+    <fieldset className="m-0 flex flex-col border-0 p-0">
+      <legend className="mb-3.5 p-0 font-display text-[clamp(19px,2.2vw,22px)] font-semibold tracking-[-0.045em]">{title}</legend>
+      <div className="grid gap-2 sm:grid-cols-2">
         {options.map((label, i) => {
           const on = value === i;
           return (
@@ -151,13 +160,18 @@ function ChoiceStep({ title, options, value, onPick }: { title: string; options:
               aria-pressed={on}
               onClick={() => onPick(i)}
               className={cn(
-                'flex min-h-15 items-center justify-between gap-3 rounded-tile border-[1.5px] px-5 text-left text-[15px] font-semibold transition-colors duration-200',
-                on ? 'border-ink bg-lime' : 'border-line bg-surface hover:border-line-strong',
+                'group flex min-h-14 items-center gap-3 rounded-[16px] border px-3.5 py-2.5 text-left text-[14.5px] leading-snug font-semibold transition-[border-color,background-color,transform] duration-200 active:scale-[0.99]',
+                on ? 'border-ink bg-lime' : 'border-line bg-surface hover:border-ink',
               )}
             >
-              {label}
-              <span className={cn('flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px]', on ? 'border-ink bg-ink text-lime' : 'border-line-strong')}>
-                {on ? <ArrowIcon size={12} /> : null}
+              {icons ? (
+                <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-[11px] transition-colors', on ? 'bg-ink text-lime' : 'bg-mint text-forest group-hover:bg-ink group-hover:text-lime')}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[i]}</svg>
+                </span>
+              ) : null}
+              <span className="flex-1">{label}</span>
+              <span className={cn('shrink-0 transition-[opacity,transform] duration-200', on ? 'opacity-100' : 'opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100')}>
+                <ArrowIcon size={14} />
               </span>
             </button>
           );
@@ -201,7 +215,7 @@ export function Field({
         autoComplete={autoComplete}
         aria-invalid={!!error}
         onChange={(e) => onChange(e.target.value)}
-        className={cn('h-13 rounded-field border-[1.5px] bg-surface px-4 text-[15px] font-normal outline-none transition-colors focus:border-leaf', error ? 'border-error' : 'border-line-strong')}
+        className={cn('h-12 rounded-[14px] border-[1.5px] bg-surface px-4 text-[15px] font-normal outline-none transition-colors focus:border-leaf', error ? 'border-error' : 'border-line-strong')}
       />
       {error ? <span className="text-[12px] font-medium text-error">{error}</span> : null}
     </label>

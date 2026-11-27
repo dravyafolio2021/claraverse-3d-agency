@@ -16,13 +16,13 @@ const COLS = ['#C9D2C1', '#80BF24', '#244A1A', '#071009'];
 
 function Segmented<T extends string | boolean>({ label, options, value, onChange, disabled }: { label: string; options: [string, T][]; value: T; onChange: (v: T) => void; disabled?: (v: T) => boolean }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-[13px] font-semibold">{label}</span>
-      <div className="inline-flex self-start rounded-chip border border-line bg-paper p-1" role="group" aria-label={label}>
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <span className="text-[12px] font-semibold text-muted">{label}</span>
+      <div className="flex rounded-chip border border-line bg-paper p-[3px]" role="group" aria-label={label}>
         {options.map(([l, v]) => {
           const off = disabled?.(v);
           return (
-            <button key={l} type="button" aria-pressed={value === v} disabled={off} onClick={() => onChange(v)} className={cn('min-h-10 cursor-pointer rounded-chip px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40', value === v ? 'bg-ink text-paper' : 'text-ink')}>
+            <button key={l} type="button" aria-pressed={value === v} disabled={off} onClick={() => onChange(v)} className={cn('h-8 flex-1 cursor-pointer rounded-chip px-3 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-35', value === v ? 'bg-ink text-paper' : 'text-ink hover:bg-surface')}>
               {l}
             </button>
           );
@@ -32,13 +32,16 @@ function Segmented<T extends string | boolean>({ label, options, value, onChange
   );
 }
 
-function NumberField({ label, prefix, value, onChange, children }: { label: string; prefix: string; value: number; onChange: (v: number) => void; children?: React.ReactNode }) {
+function NumberField({ label, prefix, value, onChange, hint, children }: { label: string; prefix: string; value: number; onChange: (v: number) => void; hint?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <label className="flex flex-col gap-2 text-[13px] font-semibold">
-      <span>{label}</span>
-      <span className="flex h-[52px] items-center gap-2 rounded-field border-[1.5px] border-line-strong bg-paper px-4 focus-within:border-leaf">
-        <span className="text-muted">{prefix}</span>
-        <input type="number" min={0} value={Number.isFinite(value) ? value : ''} onChange={(e) => onChange(Math.max(0, +e.target.value || 0))} className="min-w-0 flex-1 border-0 bg-transparent text-base font-semibold text-ink outline-none" />
+    <label className="flex min-w-0 flex-col gap-1.5">
+      <span className="flex items-baseline justify-between gap-2 text-[12px] font-semibold text-muted">
+        {label}
+        {hint ? <span className="font-normal">{hint}</span> : null}
+      </span>
+      <span className="flex h-11 items-center gap-2 rounded-[12px] border border-line-strong bg-paper px-3.5 focus-within:border-leaf">
+        <span className="text-[14px] text-sage">{prefix}</span>
+        <input type="number" inputMode="decimal" min={0} value={Number.isFinite(value) ? value : ''} onChange={(e) => onChange(Math.max(0, +e.target.value || 0))} className="min-w-0 flex-1 [appearance:textfield] border-0 bg-transparent text-[15px] font-semibold text-ink outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
       </span>
       {children}
     </label>
@@ -112,87 +115,90 @@ export function PlanCalculator() {
   const pct = (t: number) => (rev ? `${((t / rev) * 100).toFixed(2)}%` : '—');
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:gap-7">
-      <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6">
-        <Segmented label="Currency" options={[['INR', 'INR'], ['USD', 'USD'], ['EUR', 'EUR']]} value={cur} onChange={setCur} />
-        <NumberField label="Monthly store revenue" prefix={C.sym} value={rev} onChange={set('rev')}>
-          <input type="range" aria-label="Monthly store revenue" min={0} max={C.max} step={C.step} value={Math.min(rev, C.max)} onChange={(e) => set('rev')(+e.target.value)} className="w-full accent-leaf" />
+    <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-6">
+      {/* Inputs */}
+      <div className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 lg:sticky lg:top-28">
+        <p className="m-0 flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.14em] text-forest"><span className="flex size-5 items-center justify-center rounded-full bg-lime text-[10px] text-ink">1</span>YOUR STORE</p>
+        <div className="grid grid-cols-2 gap-3">
+          <Segmented label="Currency" options={[['INR', 'INR'], ['USD', 'USD'], ['EUR', 'EUR']]} value={cur} onChange={setCur} />
+          <Segmented label="Billing" options={[['Yearly', 'y'], ['Monthly', 'm']]} value={monthly ? 'm' : 'y'} onChange={setBill} disabled={(x) => x === 'm' && C.plans[0][2] === null} />
+        </div>
+        <NumberField label="Monthly revenue" prefix={C.sym} value={rev} onChange={set('rev')}>
+          <input type="range" aria-label="Monthly revenue" min={0} max={C.max} step={C.step} value={Math.min(rev, C.max)} onChange={(e) => set('rev')(+e.target.value)} className="mt-1 w-full accent-leaf" />
         </NumberField>
-        <NumberField label="Average order value" prefix={C.sym} value={v.aov} onChange={set('aov')} />
-        <span className="text-sm text-muted">
-          About <b className="text-ink">{Math.round(rev / aov).toLocaleString(C.loc)}</b> orders a month
-        </span>
-        <div className="flex flex-col gap-2">
-          <Segmented label="Do you use Shopify Payments?" options={[['Yes', true], ['No', false]]} value={useSP} onChange={setSp} disabled={(x) => x === true && !C.sp} />
-          {!C.sp ? <span className="text-[13px] leading-normal text-muted">Shopify Payments isn’t available in India, so stores use a provider such as Razorpay or PayU.</span> : null}
+        <NumberField label="Average order value" prefix={C.sym} value={v.aov} onChange={set('aov')} hint={<>≈ <b className="text-ink">{Math.round(rev / aov).toLocaleString(C.loc)}</b> orders/mo</>} />
+        <p className="m-0 flex items-center gap-2 border-t border-line pt-4 font-display text-[11px] font-semibold tracking-[0.14em] text-forest"><span className="flex size-5 items-center justify-center rounded-full bg-lime text-[10px] text-ink">2</span>HOW YOU GET PAID</p>
+        <div className="flex flex-col gap-1.5">
+          <Segmented label="Shopify Payments" options={[['Yes', true], ['No', false]]} value={useSP} onChange={setSp} disabled={(x) => x === true && !C.sp} />
+          {!C.sp ? <span className="text-[12px] leading-snug text-sage">Not available in India. Stores use Razorpay, PayU or similar.</span> : null}
         </div>
         {!useSP ? (
           <div className="grid grid-cols-2 gap-3">
-            <NumberField label="Provider fee (%)" prefix="%" value={v.pp} onChange={set('pp')} />
-            <NumberField label="Fixed fee per order" prefix={C.sym} value={v.pf} onChange={set('pf')} />
+            <NumberField label="Gateway fee" prefix="%" value={v.pp} onChange={set('pp')} />
+            <NumberField label="Per order" prefix={C.sym} value={v.pf} onChange={set('pf')} />
           </div>
         ) : null}
-        <div className="flex flex-col gap-2">
-          <Segmented label="Billing" options={[['Yearly', 'y'], ['Monthly', 'm']]} value={monthly ? 'm' : 'y'} onChange={setBill} disabled={(x) => x === 'm' && C.plans[0][2] === null} />
-          {C.plans[0][2] === null ? <span className="text-[13px] text-muted">EUR prices are shown on yearly billing.</span> : null}
-        </div>
+        {C.plans[0][2] === null ? <span className="text-[12px] text-sage">EUR prices use yearly billing.</span> : null}
       </div>
 
+      {/* Results */}
       <div className="flex min-w-0 flex-col gap-4">
-        <div className="flex flex-col gap-4 rounded-card bg-ink p-[clamp(22px,3vw,32px)] text-paper" aria-live="polite">
-          <span className="font-display text-[11px] font-semibold tracking-[0.16em] text-lime">YOUR MOST COST-EFFECTIVE PLAN</span>
-          <p className="m-0 font-display text-[clamp(36px,4.4vw,56px)] leading-none font-semibold tracking-[-0.06em]">{C.plans[best][0]}</p>
-          <div className="grid grid-cols-3 gap-4 border-t border-paper/15 pt-4">
+        <div className="grid gap-x-8 gap-y-4 rounded-card bg-ink p-5 text-paper sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:p-6" aria-live="polite">
+          <div className="flex flex-col gap-1">
+            <span className="flex items-center gap-2 font-display text-[10.5px] font-semibold tracking-[0.16em] text-lime"><span className="flex size-5 items-center justify-center rounded-full bg-lime text-[10px] text-ink">3</span>BEST PLAN FOR YOU</span>
+            <p className="m-0 font-display text-[clamp(34px,4vw,48px)] leading-none font-semibold tracking-[-0.06em]">{C.plans[best][0]}</p>
+          </div>
+          <div className="grid grid-cols-3 gap-4 border-t border-paper/15 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
             {[
-              [fmt(costs[best].total), 'per month, all in'],
-              [pct(costs[best].total), 'of your revenue'],
-              [best === 0 ? '—' : fmt(saving * 12), best === 0 ? 'Basic is already your cheapest' : 'saved a year vs Basic'],
-            ].map(([a, b]) => (
-              <div key={b}>
-                <p className="m-0 font-display text-[clamp(18px,2vw,24px)] font-semibold tracking-[-0.04em]">{a}</p>
-                <p className="m-0 mt-1 text-[13px] text-subtle">{b}</p>
+              [fmt(costs[best].total), 'a month, all in'],
+              [pct(costs[best].total), 'of revenue'],
+              [best === 0 ? '—' : fmt(saving * 12), best === 0 ? 'already cheapest' : 'saved a year'],
+            ].map(([x, y]) => (
+              <div key={y} className="min-w-0">
+                <p className="m-0 truncate font-display text-[clamp(17px,1.8vw,22px)] font-semibold tracking-[-0.04em]">{x}</p>
+                <p className="m-0 mt-0.5 text-[12px] text-subtle">{y}</p>
               </div>
             ))}
           </div>
-          <p className="m-0 text-sm text-[#E4EADF]">{cross}</p>
+          <p className="m-0 border-t border-paper/15 pt-3 text-[13px] text-[#C9D6BE] sm:col-span-2">{cross}</p>
         </div>
 
-        <div className="overflow-x-auto rounded-card border border-line bg-surface">
-          <table className="w-full min-w-[640px] border-collapse text-sm">
-            <thead>
-              <tr>
-                {['Plan', 'Subscription', 'Shopify fees', 'Provider fees', 'Total / month', '% revenue', 'Per year'].map((h) => (
-                  <th key={h} scope="col" className="border-b border-line px-4 py-3.5 text-left text-[12px] font-semibold tracking-[0.06em] text-sage">
-                    {h}
-                  </th>
+        {/* One compact card per plan */}
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          {C.plans.map((p, i) => (
+            <div key={p[0]} className={cn('flex min-w-0 flex-col gap-3 rounded-[18px] border p-4', i === best ? 'border-ink bg-[#F3FADF]' : 'border-line bg-surface')}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-[14px] font-semibold">
+                  <span className="size-2.5 rounded-full" style={{ background: COLS[i] }} />
+                  {p[0]}
+                </span>
+                {i === best ? <span className="rounded-chip bg-lime px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] uppercase">Best</span> : null}
+              </div>
+              <div>
+                <p className="m-0 font-display text-[clamp(18px,1.7vw,22px)] font-semibold tracking-[-0.04em]">{fmt(costs[i].total)}</p>
+                <p className="m-0 text-[12px] text-sage">a month · {pct(costs[i].total)}</p>
+              </div>
+              <dl className="m-0 flex flex-col gap-1 border-t border-line pt-3 text-[12px]">
+                {[
+                  ['Plan', fmt(costs[i].sub)],
+                  ['Shopify fees', fmt(costs[i].fees)],
+                  ['Gateway', useSP ? '—' : fmt(costs[i].prov)],
+                  ['Per year', fmt(costs[i].total * 12)],
+                ].map(([k, val]) => (
+                  <div key={k} className="flex justify-between gap-2">
+                    <dt className="text-muted">{k}</dt>
+                    <dd className="m-0 font-semibold">{val}</dd>
+                  </div>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {C.plans.map((p, i) => (
-                <tr key={p[0]} style={{ background: i === best ? '#F3FADF' : undefined }}>
-                  <th scope="row" className="border-b border-[#EEF1EA] px-4 py-3.5 text-left font-semibold whitespace-nowrap">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="size-2.5 rounded-full" style={{ background: COLS[i] }} />
-                      {p[0]}
-                    </span>
-                  </th>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 whitespace-nowrap">{fmt(costs[i].sub)}</td>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 whitespace-nowrap">{fmt(costs[i].fees)}</td>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 whitespace-nowrap">{useSP ? '—' : fmt(costs[i].prov)}</td>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 font-bold whitespace-nowrap">{fmt(costs[i].total)}</td>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 whitespace-nowrap">{pct(costs[i].total)}</td>
-                  <td className="border-b border-[#EEF1EA] px-4 py-3.5 whitespace-nowrap">{fmt(costs[i].total * 12)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+              </dl>
+            </div>
+          ))}
         </div>
 
-        <div className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6">
+        <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <b className="text-[15px]">Plan cost as revenue grows</b>
-            <div className="flex flex-wrap gap-3 text-[13px] text-muted">
+            <b className="text-[14px]">Cost as revenue grows</b>
+            <div className="flex flex-wrap gap-3 text-[12px] text-muted">
               {C.plans.map((p, i) => (
                 <span key={p[0]} className="inline-flex items-center gap-1.5">
                   <span className="h-[3px] w-4 rounded-full" style={{ background: COLS[i] }} />
@@ -201,26 +207,18 @@ export function PlanCalculator() {
               ))}
             </div>
           </div>
-          <svg viewBox="0 0 600 260" className="h-auto w-full" role="img" aria-label="Monthly cost of each plan as revenue grows">
-            <line x1="40" y1="230" x2="590" y2="230" stroke="#DFE5D9" />
-            <line x1="40" y1="10" x2="40" y2="230" stroke="#DFE5D9" />
-            {series.map((s, i) => (
-              <polyline key={i} points={s.map(([r, t]) => `${X(r).toFixed(1)},${Y(t).toFixed(1)}`).join(' ')} fill="none" stroke={COLS[i]} strokeWidth={i === best ? 4 : 2.5} strokeLinejoin="round" strokeLinecap="round" />
+          <svg viewBox="0 0 600 200" className="h-auto w-full" role="img" aria-label="Monthly cost of each plan as revenue grows">
+            <line x1="40" y1="170" x2="590" y2="170" stroke="#DFE5D9" />
+            {series.map((ser, i) => (
+              <polyline key={i} points={ser.map(([r, t]) => `${X(r).toFixed(1)},${(Y(t) * 160 / 230 + 2).toFixed(1)}`).join(' ')} fill="none" stroke={COLS[i]} strokeWidth={i === best ? 3.5 : 2} strokeLinejoin="round" strokeLinecap="round" />
             ))}
-            <line x1={markX} y1="10" x2={markX} y2="230" stroke="#071009" strokeDasharray="4 4" />
-            <text x={markX} y="250" textAnchor="middle" fontSize="11" fill="#071009">
-              you
-            </text>
-            <text x="40" y="250" fontSize="11" fill="#8E9A88">
-              0
-            </text>
-            <text x="590" y="250" textAnchor="end" fontSize="11" fill="#8E9A88">
-              {fmt(maxR)}
-            </text>
+            <line x1={markX} y1="6" x2={markX} y2="170" stroke="#071009" strokeDasharray="4 4" />
+            <text x={markX} y="188" textAnchor="middle" fontSize="11" fontWeight="600" fill="#071009">you</text>
+            <text x="40" y="188" fontSize="11" fill="#8E9A88">0</text>
+            <text x="590" y="188" textAnchor="end" fontSize="11" fill="#8E9A88">{fmt(maxR)}</text>
           </svg>
-          <span className="text-[13px] text-muted">The lowest line at your revenue is the cheapest plan.</span>
         </div>
-        <p className="m-0 text-[13px] leading-relaxed text-sage">Plan prices and rates from shopify.com/pricing, November 2026. Shopify Payments rates are standard online card rates; premium and international cards cost more. Excludes taxes, apps and themes. Shopify Plus pricing is custom above the starting price.</p>
+        <p className="m-0 text-[12px] leading-relaxed text-sage">Prices and rates from shopify.com/pricing, November 2026. Shopify Payments uses standard online card rates. Excludes taxes, apps and themes. Plus is custom-priced above the starting price.</p>
       </div>
     </div>
   );

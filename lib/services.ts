@@ -56,7 +56,7 @@ export const services: ServiceContent[] = [
       { question: 'How are urgent issues handled?', answer: 'We agree how to report issues, what counts as urgent and the support coverage in scope. A review request does not create a response-time guarantee or a 24/7 support agreement.' },
       { question: 'Can you work alongside our agency or internal team?', answer: 'Yes. We define who owns the backlog, code, approvals and release coordination so work can fit an existing team.' },
     ],
-    article: { title: 'A practical Shopify store health check', href: '/insights/shopify-store-health-check', copy: 'Start with the buying journey, release history and recurring operational friction.' },
+    article: { title: 'A practical Shopify store health check', href: '/blog/shopify-store-health-check', copy: 'Start with the buying journey, release history and recurring operational friction.' },
   },
   {
     slug: 'storefront-conversion', href: '/services/storefront-conversion', index: '02', label: 'Storefront & conversion',
@@ -95,7 +95,7 @@ export const services: ServiceContent[] = [
       { question: 'What if our traffic is too low for an A/B test?', answer: 'We use usability evidence, customer feedback and carefully defined before-and-after observation. We do not present those methods as controlled experiments or promise statistical certainty.' },
       { question: 'Does checkout work require Plus?', answer: 'It depends on the change. Cart and storefront improvements do not automatically require Plus. UI extensions inside the information, shipping and payment steps require Plus; other surfaces have different eligibility.' },
     ],
-    article: { title: 'A practical Shopify store health check', href: '/insights/shopify-store-health-check', copy: 'Use five questions to find friction worth investigating before commissioning a redesign.' },
+    article: { title: 'A practical Shopify store health check', href: '/blog/shopify-store-health-check', copy: 'Use five questions to find friction worth investigating before commissioning a redesign.' },
     sources: [{ title: 'Shopify checkout customization options', href: 'https://shopify.dev/docs/apps/build/checkout/technologies' }],
   },
   {
@@ -134,7 +134,7 @@ export const services: ServiceContent[] = [
       { question: 'Can you connect our ERP, CRM or fulfillment platform?', answer: 'We first review that system’s available interfaces, permissions and data model. The achievable scope depends on what both platforms support and the quality of the existing data.' },
       { question: 'Who supports the integration after launch?', answer: 'The proposal defines which parts we maintain, the vendor responsibilities, where failures are reported and how changes are handled. We avoid leaving ownership implicit.' },
     ],
-    article: { title: 'How to review your Shopify app stack', href: '/insights/shopify-app-stack-review', copy: 'Understand which tools earn their place before adding another layer of automation.' },
+    article: { title: 'How to review your Shopify app stack', href: '/blog/shopify-app-stack-review', copy: 'Understand which tools earn their place before adding another layer of automation.' },
     sources: [{ title: 'Shopify Flow features by plan', href: 'https://help.shopify.com/en/manual/shopify-flow' }],
   },
   {
@@ -173,7 +173,7 @@ export const services: ServiceContent[] = [
       { question: 'What checkout changes need Plus?', answer: 'UI extensions inside the information, shipping and payment steps require Plus. Thank you and Order status extensions are available on other eligible plans. The exact target and feature determine the boundary.' },
       { question: 'Are custom Shopify Functions available on every plan?', answer: 'Public App Store apps containing Functions can serve stores across plans. Custom apps containing Shopify Function APIs require Plus, and individual Function capabilities may have additional restrictions.' },
     ],
-    article: { title: 'A practical Shopify store health check', href: '/insights/shopify-store-health-check', copy: 'Understand the current constraint before making a platform or plan decision.' },
+    article: { title: 'A practical Shopify store health check', href: '/blog/shopify-store-health-check', copy: 'Understand the current constraint before making a platform or plan decision.' },
     sources: [
       { title: 'Shopify B2B features by plan', href: 'https://help.shopify.com/en/manual/b2b/getting-started/plan-features' },
       { title: 'Shopify checkout customization', href: 'https://shopify.dev/docs/apps/build/checkout/technologies' },

@@ -12,29 +12,28 @@ export const metadata: Metadata = {
 
 export default function CalculatorPage() {
   return (
-    <PageShell>
-      <section className="gutter mx-auto grid max-w-page items-end gap-x-14 gap-y-5 pt-[clamp(56px,8vw,96px)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-[18px]">
+    <PageShell footerCta={false}>
+      <section className="gutter mx-auto flex max-w-page flex-wrap items-end justify-between gap-x-12 gap-y-3 pt-[clamp(32px,5vw,64px)]">
+        <div className="flex flex-col gap-3">
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">FREE TOOL</p>
-          <h1 className="m-0 font-display text-[clamp(40px,5vw,64px)] leading-[0.98] font-semibold tracking-[-0.065em]">
-            Shopify plan <br className="hidden sm:block" />
-            <span className="text-sage">calculator.</span>
+          <h1 className="m-0 font-display text-[clamp(30px,3.6vw,48px)] leading-[1] font-semibold tracking-[-0.06em]">
+            Shopify plan <span className="text-sage">calculator.</span>
           </h1>
         </div>
-        <p className="m-0 mb-2 text-[17px] leading-relaxed text-muted">Which plan pays off at your revenue: Basic, Grow, Advanced or Plus? Enter your numbers and see the real monthly cost, fees included.</p>
+        <p className="m-0 max-w-[440px] text-[15px] leading-relaxed text-muted">Basic, Grow, Advanced or Plus? See the real monthly cost at your revenue, fees included.</p>
       </section>
 
-      <section className="gutter mx-auto max-w-page pt-[clamp(36px,5vw,56px)]">
+      <section className="gutter mx-auto max-w-page pt-[clamp(24px,3vw,40px)]">
         <PlanCalculator />
       </section>
 
-      <section className="gutter mx-auto max-w-page pt-[clamp(72px,9vw,112px)]">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-panel bg-mint p-[clamp(28px,5vw,56px)]">
-          <div className="flex max-w-[640px] flex-col gap-3">
-            <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">NEED A SECOND OPINION?</p>
-            <h2 className="m-0 font-display text-[clamp(26px,3.4vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">We’ll pick the right plan and set it up properly.</h2>
+      <section className="gutter mx-auto max-w-page pt-[clamp(56px,7vw,96px)]">
+        <div className="flex flex-wrap items-center justify-between gap-5 rounded-card bg-mint px-[clamp(20px,3vw,36px)] py-[clamp(20px,2.5vw,28px)]">
+          <div className="flex flex-col gap-1">
+            <p className="m-0 font-display text-[clamp(19px,2vw,24px)] leading-tight font-semibold tracking-[-0.045em]">Not sure which plan fits?</p>
+            <p className="m-0 text-[14px] text-muted">We’ll pick the right one and set it up properly.</p>
           </div>
-          <StartProjectButton source="plan-calculator" className="inline-flex min-h-14 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-7 text-[15px] font-semibold text-paper">
+          <StartProjectButton source="plan-calculator" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
             Talk to us <ArrowIcon className="text-lime" />
           </StartProjectButton>
         </div>
