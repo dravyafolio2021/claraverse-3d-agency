@@ -118,6 +118,21 @@ export function SiteHeader() {
   const [menu, setMenu] = useState<Menu>(null);
   const [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const pointer = useRef<string>('mouse');
+
+  // Desktop menus open on hover; a short delay lets the pointer cross the gap between the bar and the panel.
+  const cancelClose = () => window.clearTimeout(closeTimer.current);
+  const hoverOpen = (m: Menu, e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    cancelClose();
+    setMenu(m);
+  };
+  const hoverClose = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setMenu(null), 160);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (setMenu(null), setMobile(false));
@@ -127,6 +142,7 @@ export function SiteHeader() {
     window.addEventListener('keydown', onKey);
     document.addEventListener('click', onClick);
     return () => {
+      window.clearTimeout(closeTimer.current);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('click', onClick);
     };
@@ -134,9 +150,9 @@ export function SiteHeader() {
 
   return (
     <header ref={ref} className="sticky top-0 z-50 gutter pt-3.5" onClickCapture={(e) => (e.target as HTMLElement).closest('a') && (setMenu(null), setMobile(false))}>
-      <div className="relative mx-auto max-w-(--container-page)">
+      <div className="relative mx-auto max-w-(--container-page)" onPointerEnter={(e) => e.pointerType === 'mouse' && cancelClose()} onPointerLeave={hoverClose}>
         <div className="flex items-center justify-between gap-4 rounded-chip border border-line bg-surface/85 py-2 pr-2 pl-5 backdrop-blur-md">
-          <Link href="/" aria-label="Claraverse home" className="text-ink">
+          <Link href="/" aria-label="Claraverse home" className="text-ink" onPointerEnter={hoverClose}>
             <Wordmark />
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-6.5 text-sm font-medium lg:flex">
@@ -146,19 +162,26 @@ export function SiteHeader() {
                   key={n.label}
                   type="button"
                   aria-expanded={menu === n.menu}
-                  onClick={() => setMenu(menu === n.menu ? null : n.menu!)}
+                  onPointerEnter={(e) => hoverOpen(n.menu!, e)}
+                  onPointerDown={(e) => (pointer.current = e.pointerType)}
+                  onClick={() => {
+                    // With a mouse, hover already opened it, so a click keeps it open; touch and keyboard toggle.
+                    if (pointer.current === 'mouse' && menu === n.menu) return;
+                    setMenu(menu === n.menu ? null : n.menu!);
+                  }}
+                  onKeyDown={() => (pointer.current = 'keyboard')}
                   className={cn('inline-flex items-center gap-1.5 transition-colors', menu === n.menu ? 'text-ink' : 'text-muted hover:text-ink')}
                 >
                   {n.label} <Plus open={menu === n.menu} />
                 </button>
               ) : (
-                <Link key={n.label} href={n.href!} className="text-muted transition-colors hover:text-ink">
+                <Link key={n.label} href={n.href!} onPointerEnter={hoverClose} className="text-muted transition-colors hover:text-ink">
                   {n.label}
                 </Link>
               ),
             )}
           </nav>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5" onPointerEnter={hoverClose}>
             <Button href="/contact" arrow>
               Let’s talk
             </Button>
@@ -172,9 +195,12 @@ export function SiteHeader() {
 
         {menu ? (
           <>
-            <div className="fixed inset-x-0 top-[84px] bottom-0 -z-10 hidden animate-in bg-ink/15 fade-in lg:block" onClick={() => setMenu(null)} aria-hidden="true" />
-            <div className="absolute inset-x-0 top-[calc(100%+8px)] hidden max-h-[calc(100vh-110px)] animate-in overflow-auto rounded-panel border border-line bg-surface p-9 shadow-float duration-300 fade-in slide-in-from-top-2 lg:block">
-              <MenuPanel menu={menu} />
+            <div className="fixed inset-x-0 top-[84px] bottom-0 -z-10 hidden animate-in bg-ink/15 fade-in lg:block" onClick={() => setMenu(null)} onPointerEnter={hoverClose} aria-hidden="true" />
+            {/* pt-2 bridges the gap under the bar so the pointer never leaves the menu on its way down. */}
+            <div className="absolute inset-x-0 top-full hidden pt-2 lg:block" onPointerEnter={(e) => e.pointerType === 'mouse' && cancelClose()}>
+              <div className="max-h-[calc(100vh-110px)] animate-in overflow-auto rounded-panel border border-line bg-surface p-9 shadow-float duration-300 fade-in slide-in-from-top-2">
+                <MenuPanel menu={menu} />
+              </div>
             </div>
           </>
         ) : null}
