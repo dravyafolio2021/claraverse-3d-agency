@@ -1,6 +1,7 @@
 export const dynamic = 'force-static';
 import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/site';
+import { projectHref, projects } from '@/lib/projects';
 
 const publicRoutes = [
   '/',
@@ -11,6 +12,7 @@ const publicRoutes = [
   '/services/performance-marketing',
   '/services/ai-creative',
   '/about',
+  '/work',
   '/approach',
   '/insights',
   '/insights/shopify-store-health-check',
@@ -20,5 +22,5 @@ const publicRoutes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicRoutes.map((path) => ({ url: absoluteUrl(path) }));
+  return [...publicRoutes, ...projects.map((p) => projectHref(p.slug))].map((path) => ({ url: absoluteUrl(path) }));
 }
