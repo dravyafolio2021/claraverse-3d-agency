@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowIcon } from '@/components/brand';
 import { FaqList } from '@/components/site/faq-list';
 import { PageShell } from '@/components/site/page-shell';
 import { ExpertCta, FeaturedProject, HeroActions, LaunchSteps, LinkRows, NumberedCards, Reasons, SectionHead, eyebrow } from '@/components/site/sector-blocks';
 import { PROJECT_MOCKS } from '@/components/work/project-mocks';
 import { BeautyExperience } from '@/components/industries/beauty-experience';
+import { OtherIndustries } from '@/components/industries/other-industries';
 import { getIndustryPage, industryPages } from '@/lib/industry-pages';
 import { industryHref } from '@/lib/site-data';
 import '@/components/site/sector.css';
@@ -118,19 +117,7 @@ export default async function IndustryPageRoute({ params }: Props) {
         <FaqList items={p.faqs} />
       </section>
 
-      <section className={`${wrap} ${gap} flex flex-col gap-[18px]`}>
-        <p className={eyebrow}>OTHER INDUSTRIES</p>
-        <div className="id-others">
-          {others.map((o) => (
-            <Link key={o.slug} href={industryHref(o.slug)} className="id-other">
-              <b className="font-display text-[20px] font-semibold tracking-[-0.045em]">{o.name}</b>
-              <span className="id-go">
-                <ArrowIcon />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <OtherIndustries current={p.name} others={others} />
 
       <section className={`${wrap} ${gap}`}>
         <ExpertCta title={p.ctaHeading} source={`industry-${p.slug}-cta`} />
@@ -147,19 +134,7 @@ function BeautyPage({ p, others }: { p: NonNullable<ReturnType<typeof getIndustr
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <BeautyExperience faqs={p.faqs} />
 
-      <section aria-label="Other industries" className={`${wrap} pt-[clamp(88px,11vw,144px)] flex flex-col gap-[18px]`}>
-        <p className={eyebrow}>OTHER INDUSTRIES</p>
-        <div className="id-others">
-          {others.map((o) => (
-            <Link key={o.slug} href={industryHref(o.slug)} className="id-other">
-              <b className="font-display text-[20px] font-semibold tracking-[-0.045em]">{o.name}</b>
-              <span className="id-go">
-                <ArrowIcon />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <OtherIndustries current={p.name} others={others} />
     </PageShell>
   );
 }

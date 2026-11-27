@@ -113,7 +113,7 @@ function Hero() {
 
 function ReelVisual() {
   return (
-    <div className="relative mx-auto aspect-[9/16] h-full max-h-full overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink shadow-[0_30px_70px_rgba(7,16,9,.25)]">
+    <div data-fit style={{ '--r': 9 / 16 } as V} className="relative overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink shadow-[0_30px_70px_rgba(7,16,9,.25)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('model')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover object-[35%_50%]" />
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
@@ -162,7 +162,7 @@ function QuizVisual() {
 
 function TrustVisual() {
   return (
-    <div className="relative mx-auto aspect-square h-full max-h-full overflow-hidden rounded-[28px]">
+    <div data-fit style={{ '--r': 1 } as V} className="relative overflow-hidden rounded-[28px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('cream')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover" />
       <span className="absolute top-4 left-4 flex flex-col gap-1.5">
@@ -180,7 +180,7 @@ function TrustVisual() {
 
 function RepeatVisual() {
   return (
-    <div className="relative mx-auto aspect-[4/5] h-full max-h-full overflow-hidden rounded-[28px]">
+    <div data-fit style={{ '--r': 4 / 5 } as V} className="relative overflow-hidden rounded-[28px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={IMG('refill')} alt="" width={445} height={900} className="absolute inset-0 h-full w-full object-cover" />
       <span className="absolute top-4 right-4 left-4 flex items-center gap-3 rounded-[18px] bg-surface/95 p-3 text-ink shadow-[0_14px_40px_rgba(7,16,9,.2)]">
@@ -243,7 +243,7 @@ function Path() {
                   <h3 className="m-0 font-display text-[clamp(19px,2.1vw,28px)] leading-[1.08] font-semibold tracking-[-0.05em] text-balance">{p.title}</h3>
                   <p className="m-0 max-w-[400px] text-[14px] leading-relaxed text-muted lg:text-[15px]">{p.body}</p>
                 </div>
-                <div className="order-1 flex h-full min-h-0 items-center justify-center lg:order-2">{p.visual}</div>
+                <div className="bx-fit order-1 min-h-0 lg:order-2">{p.visual}</div>
               </article>
             ))}
           </div>
@@ -270,8 +270,8 @@ function Routine() {
   const cur = Math.min(s.step, ROUTINE.length - 1);
   return (
     <Scene scene={s} screens={3.4} label="What we build for beauty brands" className="bg-ink text-paper">
-      <div className="mx-auto grid h-full max-w-page content-center gap-6 px-4 pt-[84px] pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <div className="flex flex-col gap-5 lg:gap-7">
+      <div className="mx-auto grid h-full max-w-page content-start gap-4 px-4 pt-[84px] pb-6 sm:content-center sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        <div className="flex flex-col gap-3 sm:gap-5 lg:gap-7">
           <div className="flex flex-col gap-3">
             <Eyebrow light>02 · WHAT WE BUILD</Eyebrow>
             <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
@@ -294,8 +294,8 @@ function Routine() {
               );
             })}
           </ol>
-          <p className="m-0 text-[14px] text-subtle sm:hidden" aria-live="polite">{ROUTINE[cur].feature}: {ROUTINE[cur].d}</p>
-          <Link href="/work/ritual" className="inline-flex items-center gap-2 self-start text-[13.5px] font-semibold text-lime no-underline hover:text-paper">
+          <span className="flex items-center gap-2 text-[13px] font-semibold text-lime sm:hidden" aria-live="polite"><span className="flex size-5 items-center justify-center rounded-full bg-lime text-[10px] text-ink">{cur + 1}</span>{ROUTINE[cur].feature}</span>
+          <Link href="/work/ritual" className="hidden items-center gap-2 self-start text-[13.5px] font-semibold text-lime no-underline hover:text-paper sm:inline-flex">
             See it working in ritual, our concept store <ArrowIcon size={14} />
           </Link>
         </div>
@@ -308,10 +308,10 @@ function Routine() {
                 <span className="rounded-chip border border-line px-2.5 py-1 text-[11px] font-semibold text-muted">PM</span>
               </span>
             </div>
-            <div className="flex flex-col gap-2 px-4 py-3">
+            <div className="flex flex-col gap-1.5 px-3.5 py-2.5 sm:gap-2 sm:px-4 sm:py-3">
               <span className="px-1 text-[11px] font-semibold tracking-[0.1em] text-sage uppercase">Your morning routine</span>
               {ROUTINE.map((r, i) => (
-                <div key={r.name} className="relative h-[60px] rounded-[14px] border border-dashed border-line-strong sm:h-[64px]">
+                <div key={r.name} className="relative h-[54px] rounded-[14px] border border-dashed border-line-strong sm:h-[64px]">
                   <span className="absolute inset-0 flex items-center gap-3 px-3 text-[12px] font-semibold text-sage">
                     <span className="flex size-9 items-center justify-center rounded-[10px] bg-paper text-[13px]">+</span>Step {i + 1} · {r.step}
                   </span>
@@ -427,15 +427,15 @@ function Day() {
   const s = useScene(DAY.length);
   return (
     <Scene scene={s} screens={4} label="A day run by your AI team" className="bg-[#0C170D] text-paper">
-      <div className="mx-auto grid h-full max-w-page content-center gap-8 px-4 pt-[90px] pb-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
+      <div className="mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[88px] pb-6 sm:content-center sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
         <div className="flex flex-col gap-4">
           <Eyebrow light>04 · RUN BY AN AI TEAM</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.4vw,46px)] leading-[1.03] font-semibold tracking-[-0.055em]">
             A day in your store, <span className="text-sage">handled.</span>
           </h2>
-          <div className="relative h-[clamp(64px,9vw,120px)]" aria-hidden="true">
+          <div className="relative h-[clamp(48px,9vw,120px)]" aria-hidden="true">
             {DAY.map((d, i) => (
-              <span key={d.time} className="absolute inset-0 font-display text-[clamp(56px,8.6vw,120px)] leading-none font-semibold tracking-[-0.07em] tabular-nums transition-[opacity,transform] duration-500" style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -20 : 20}px)`, color: DAY[s.step].kind === 'ask' ? '#CBFF65' : '#F7F8F4' }}>
+              <span key={d.time} className="absolute inset-0 font-display text-[clamp(46px,8.6vw,120px)] leading-none font-semibold tracking-[-0.07em] tabular-nums transition-[opacity,transform] duration-500" style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -20 : 20}px)`, color: DAY[s.step].kind === 'ask' ? '#CBFF65' : '#F7F8F4' }}>
                 {d.time}
               </span>
             ))}
@@ -446,7 +446,7 @@ function Day() {
           {DAY.map((d, i) => {
             const on = i <= s.step;
             return (
-              <li key={d.time} className={cn('grid grid-cols-[52px_minmax(0,1fr)] gap-3 border-l-2 py-3 pl-4 transition-[opacity,border-color] duration-500 sm:grid-cols-[64px_minmax(0,1fr)]', on ? 'border-lime opacity-100' : 'border-white/10 opacity-30')}>
+              <li key={d.time} className={cn('grid grid-cols-[46px_minmax(0,1fr)] gap-2.5 border-l-2 py-2 pl-3.5 sm:gap-3 sm:py-3 sm:pl-4 transition-[opacity,border-color] duration-500 sm:grid-cols-[64px_minmax(0,1fr)]', on ? 'border-lime opacity-100' : 'border-white/10 opacity-30')}>
                 <span className="pt-0.5 text-[13px] font-semibold tabular-nums text-subtle">{d.time}</span>
                 <span className="flex flex-col gap-2">
                   <span className="flex items-center gap-2">
@@ -455,7 +455,7 @@ function Day() {
                     <b className="text-[12.5px] text-lime">{d.who}</b>
                     <span className={cn('rounded-chip px-2 py-0.5 text-[10.5px] font-bold', d.kind === 'ask' ? 'bg-lime text-ink' : 'bg-white/10 text-paper/70')}>{d.kind === 'ask' ? 'Needs your OK' : 'Done'}</span>
                   </span>
-                  <span className="text-[14px] leading-snug text-paper/90">{d.what}</span>
+                  <span className="text-[13.5px] leading-snug text-paper/90 sm:text-[14px]">{d.what}</span>
                   {d.kind === 'ask' && i < s.step ? (
                     <span className="flex items-center gap-1.5 text-[12px] font-semibold text-lime"><Check /> Approved by you</span>
                   ) : null}
