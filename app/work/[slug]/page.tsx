@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const eyebrow = 'm-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest';
 const h2 = 'm-0 font-display text-[clamp(26px,3.2vw,42px)] leading-[1.05] font-semibold tracking-[-0.055em] text-balance';
 const body = 'm-0 text-[17px] leading-[1.7] text-muted';
-const section = 'gutter mx-auto max-w-page pt-[clamp(88px,11vw,152px)]';
+const section = 'gutter mx-auto max-w-page pt-[clamp(80px,10vw,136px)]';
 
 function Photo({ src, className = '' }: { src: string; className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[28px] bg-mint ${className}`} data-reveal>
+    <div className={`relative overflow-hidden rounded-[24px] bg-mint md:rounded-[28px] ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" width={900} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
     </div>
@@ -46,22 +46,22 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <PageShell footerCta={false}>
-      {/* Hero: text on the left, the project photo framed on the right */}
-      <section aria-label={p.cardTitle} className="gutter mx-auto grid max-w-page items-center gap-[clamp(32px,5vw,72px)] pt-[clamp(32px,5vw,72px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <div className="flex flex-col gap-[clamp(28px,3.5vw,44px)]">
-          <div className="flex flex-col gap-5">
-            <Link href="/work" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-forest no-underline hover:text-ink">
-              <ArrowIcon className="rotate-180" size={14} /> All work
-            </Link>
-            <p className={eyebrow}>
-              {concept ? 'CONCEPT STORE' : 'CASE STUDY'} · {p.category.toUpperCase()}
-            </p>
-            <h1 className="m-0 font-display text-[clamp(32px,3.8vw,54px)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">
-              {p.headline[0]} <span className="text-sage">{p.headline[1]}</span>
-            </h1>
-            <p className="m-0 max-w-[540px] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-muted">{p.intro}</p>
-          </div>
-          <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 lg:grid-cols-4">
+      {/* Hero: full-width headline and facts, then a strip of three photos */}
+      <section aria-label={p.cardTitle} className="gutter mx-auto flex max-w-page flex-col gap-[clamp(28px,3.5vw,44px)] pt-[clamp(40px,6vw,88px)]">
+        <div className="flex flex-col gap-5">
+          <Link href="/work" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-forest no-underline hover:text-ink">
+            <ArrowIcon className="rotate-180" size={14} /> All work
+          </Link>
+          <p className={eyebrow}>
+            {concept ? 'CONCEPT STORE' : 'CASE STUDY'} · {p.category.toUpperCase()}
+          </p>
+          <h1 className="m-0 max-w-[1100px] font-display text-[clamp(30px,4.8vw,66px)] leading-[1] font-semibold tracking-[-0.06em] text-balance">
+            {p.headline[0]} <span className="text-sage">{p.headline[1]}</span>
+          </h1>
+        </div>
+        <div className="grid gap-x-16 gap-y-8 border-t border-line pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <p className="m-0 max-w-[560px] text-[clamp(16px,1.3vw,18px)] leading-relaxed text-muted">{p.intro}</p>
+          <dl className="m-0 grid grid-cols-2 content-start gap-x-6 gap-y-5 sm:grid-cols-4">
             {p.meta.map((m) => (
               <div key={m.label} className="flex flex-col gap-1.5">
                 <dt className="text-[11px] font-semibold tracking-[0.12em] text-sage">{m.label}</dt>
@@ -70,10 +70,13 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </dl>
         </div>
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[32px] bg-mint md:max-h-[620px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={PROJECT_PHOTOS[p.slug]} alt="" width={800} height={800} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-          <span className={`absolute top-5 left-5 rounded-chip px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] uppercase ${concept ? 'bg-surface/90 text-forest' : 'bg-lime text-ink'}`}>{concept ? 'Concept store' : 'Client'}</span>
+      </section>
+
+      <section aria-label="Project photos" className="gutter mx-auto max-w-page pt-[clamp(36px,4.5vw,64px)]">
+        <div className="grid grid-cols-2 gap-3 md:h-[clamp(320px,36vw,500px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] md:gap-4">
+          <Photo src={`/work/photos/${p.slug}-1.webp`} className="aspect-[4/5] md:aspect-auto" />
+          <Photo src={PROJECT_PHOTOS[p.slug]} className="order-first col-span-2 aspect-[4/3] md:order-none md:col-span-1 md:aspect-auto" />
+          <Photo src={`/work/photos/${p.slug}-2.webp`} className="aspect-[4/5] md:aspect-auto" />
         </div>
       </section>
 
@@ -91,15 +94,16 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {/* 02 Challenge */}
-      <section aria-label="The challenge" className={`${section} grid items-center gap-10 md:grid-cols-2 lg:gap-20`}>
-        <div className="flex flex-col gap-6">
+      <section aria-label="The challenge" className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16`}>
+        <div className="flex flex-col gap-4">
           <p className={eyebrow}>{n(2, concept ? 'THE GAP' : 'THE CHALLENGE')}</p>
           <h2 className={h2}>{p.challenge.title}</h2>
+        </div>
+        <div className="flex flex-col gap-5 lg:pt-10">
           {p.challenge.body.map((t) => (
             <p key={t} className={body}>{t}</p>
           ))}
         </div>
-        <Photo src={`/work/photos/${p.slug}-1.webp`} className="aspect-[4/5] md:max-h-[640px]" />
       </section>
 
       {/* 03 Solution */}
@@ -120,11 +124,12 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       {/* 04 Result */}
-      <section aria-label="The result" className={`${section} grid items-center gap-10 md:grid-cols-2 lg:gap-20`}>
-        <Photo src={`/work/photos/${p.slug}-2.webp`} className="order-2 aspect-[4/5] md:order-1 md:max-h-[640px]" />
-        <div className="order-1 flex flex-col gap-6 md:order-2">
+      <section aria-label="The result" className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16`}>
+        <div className="flex flex-col gap-4">
           <p className={eyebrow}>{n(4, concept ? 'WHERE IT GOES' : 'THE RESULT')}</p>
           <h2 className={h2}>{p.result.title}</h2>
+        </div>
+        <div className="flex flex-col gap-5 lg:pt-10">
           {p.result.body.map((t) => (
             <p key={t} className={body}>{t}</p>
           ))}
