@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowIcon } from '@/components/brand';
 import { PageShell } from '@/components/site/page-shell';
 import { StartProjectButton } from '@/components/site/lead-drawer';
+import { STEP_VISUALS } from '@/components/work/step-visuals';
 import { PROJECT_PHOTOS, WorkCard } from '@/components/work/work-grid';
 import { getProject, projectHref, projects } from '@/lib/projects';
 import '@/components/work/work.css';
@@ -99,18 +100,21 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 02 How we did it: sticky heading, numbered timeline */}
-      <section aria-label="How we did it" className={`${section} grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-20`}>
-        <div className="flex flex-col gap-4 self-start lg:sticky lg:top-32">
+      {/* 02 How we did it: one visual per step */}
+      <section aria-label="How we did it" className={section}>
+        <div className="flex max-w-[760px] flex-col gap-4">
           <p className={eyebrow}>{n(2, concept ? 'THE IDEA' : 'HOW WE DID IT')}</p>
           <h2 className={h2}>{p.solution.title}</h2>
         </div>
-        <ol className="m-0 list-none border-b border-line p-0">
+        <ol className="m-0 mt-[clamp(32px,4vw,56px)] grid list-none gap-4 p-0 md:grid-cols-2">
           {p.solution.steps.map((s, k) => (
-            <li key={s.title} className="grid grid-cols-[clamp(48px,5vw,84px)_minmax(0,1fr)] gap-x-[clamp(12px,2vw,28px)] gap-y-2 border-t border-line py-[clamp(22px,3vw,36px)]" data-reveal>
-              <span className="row-span-2 font-display text-[clamp(30px,3.4vw,46px)] leading-none font-semibold tracking-[-0.06em] text-[#C9D6BE]">{String(k + 1).padStart(2, '0')}</span>
-              <b className="font-display text-[clamp(19px,1.8vw,24px)] leading-tight font-semibold tracking-[-0.04em]">{s.title}</b>
-              <p className="m-0 max-w-[560px] text-[16px] leading-relaxed text-muted">{s.body}</p>
+            <li key={s.title} className="flex flex-col overflow-hidden rounded-[28px] border border-line bg-surface" data-reveal>
+              <div className="flex h-[260px] items-center justify-center bg-[radial-gradient(120%_100%_at_50%_0%,#EEF4E6,#E3EBD9)] px-6">{STEP_VISUALS[p.slug]?.[k]}</div>
+              <div className="flex flex-col gap-2 p-[clamp(22px,2.6vw,32px)]">
+                <span className="font-display text-[12px] font-semibold tracking-[0.12em] text-sage">STEP {String(k + 1).padStart(2, '0')}</span>
+                <b className="font-display text-[clamp(19px,1.7vw,23px)] leading-tight font-semibold tracking-[-0.04em]">{s.title}</b>
+                <p className="m-0 text-[15px] leading-relaxed text-muted">{s.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -125,16 +129,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <article className="flex flex-col gap-5 rounded-panel border border-line bg-surface p-[clamp(26px,4vw,52px)]" data-reveal>
             <span className="self-start rounded-chip bg-[#EEF1EA] px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-muted uppercase">{concept ? 'The gap' : 'Before'}</span>
             <h3 className="m-0 font-display text-[clamp(22px,2.3vw,30px)] leading-[1.1] font-semibold tracking-[-0.05em] text-balance">{p.challenge.title}</h3>
-            {p.challenge.body.map((t) => (
-              <p key={t} className="m-0 text-[15.5px] leading-relaxed text-muted">{t}</p>
-            ))}
+            <p className="m-0 text-[15.5px] leading-relaxed text-muted">{p.challenge.body[0]}</p>
           </article>
           <article className="flex flex-col gap-5 rounded-panel bg-ink p-[clamp(26px,4vw,52px)] text-paper" data-reveal>
             <span className="self-start rounded-chip bg-lime px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-ink uppercase">{concept ? 'Where it goes' : 'After'}</span>
             <h3 className="m-0 font-display text-[clamp(22px,2.3vw,30px)] leading-[1.1] font-semibold tracking-[-0.05em] text-balance">{p.result.title}</h3>
-            {p.result.body.map((t) => (
-              <p key={t} className="m-0 text-[15.5px] leading-relaxed text-paper/70">{t}</p>
-            ))}
+            <p className="m-0 text-[15.5px] leading-relaxed text-paper/70">{p.result.body[0]}</p>
           </article>
         </div>
       </section>
