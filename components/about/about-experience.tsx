@@ -445,11 +445,16 @@ function Story() {
 
 /* ---------- 4. Control ---------- */
 
-const PROMISES = ['Fixed scope. Fixed price.', 'One project lead.', 'A demo every week.', 'You own everything.'];
+const PROMISES = [
+  { t: 'Fixed scope, fixed price', d: 'Agreed in writing before any work starts.', icon: 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z' },
+  { t: 'One project lead', d: 'One person who knows your store, start to finish.', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
+  { t: 'A demo every week', d: 'You see real progress, not status reports.', icon: 'M3 5h18v12H3zM8 21h8M12 17v4' },
+  { t: 'You own everything', d: 'Code, designs, data and accounts stay yours.', icon: 'M5 12.5l4.5 4.5L19 7.5' },
+];
 const ASKS = [
-  { who: 'AI COO', what: 'Reorder 120 Chanderi kurta sets before Diwali?' },
-  { who: 'AI CMO', what: 'Move ₹20,000 to the ad that is converting best?' },
-  { who: 'AI CFO', what: 'Pause the discount on two low-margin sarees?' },
+  { who: 'AI COO', id: 'coo', img: 'kurta', what: 'Reorder 120 Chanderi kurta sets before Diwali?', why: '14 left · selling 9 a day · 5-day restock' },
+  { who: 'AI CMO', id: 'cmo', img: 'hero', what: 'Move ₹20,000 to the reel that is selling best?', why: '4.1× return vs 1.6× on the other ad' },
+  { who: 'AI CFO', id: 'cfo', img: 'saree', what: 'Pause the discount on two low-margin sarees?', why: 'Margin 11% after discount, target 30%' },
 ];
 
 function Control() {
@@ -462,26 +467,43 @@ function Control() {
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Agents do the work. <span className="text-sage">You make the calls.</span>
           </h2>
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {PROMISES.map((t, i) => (
-              <li key={t} className="xp-line-text font-display text-[clamp(20px,2.6vw,34px)] leading-[1.2] font-semibold tracking-[-0.05em]" style={{ '--a': 0.06 + i * 0.16 } as V}>
-                {t}
+          <p className="m-0 hidden max-w-[460px] text-[16px] leading-relaxed text-muted sm:block">Your AI team handles the daily running and asks before anything that matters. Our people own the result.</p>
+          <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-x-4 gap-y-3 p-0 sm:gap-x-6 sm:gap-y-5">
+            {PROMISES.map((p, i) => (
+              <li key={p.t} className="xp-line-text flex gap-3 border-t border-line pt-4" style={{ '--a': 0.06 + i * 0.16 } as V}>
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-mint text-forest">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
+                </span>
+                <span className="flex flex-col gap-0.5">
+                  <b className="text-[13px] leading-snug font-semibold text-ink sm:text-[15px]">{p.t}</b>
+                  <span className="hidden text-[14px] leading-snug text-muted sm:block">{p.d}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="relative mx-auto h-[330px] w-full max-w-[440px]">
+        <div className="relative mx-auto h-[360px] w-full max-w-[460px] sm:h-[440px]">
           {ASKS.map((q, i) => (
-            <div key={q.who} className="xp-card absolute inset-x-0 top-0 flex items-center gap-3 rounded-[18px] border border-line bg-surface p-4 shadow-[0_18px_50px_rgba(7,16,9,0.12)]" style={{ '--a': 0.08 + i * 0.18, '--i': i, zIndex: 3 - i } as V}>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-mint font-display text-[11px] font-semibold text-forest">{q.who.split(' ')[1]}</span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <b className="text-[12px] tracking-[0.06em] text-forest">{q.who}</b>
-                <span className="text-[14px] leading-snug">{q.what}</span>
+            <div key={q.who} className="xp-card absolute inset-x-0 top-0 flex gap-3.5 rounded-[20px] border border-line bg-surface p-3.5 shadow-[0_18px_50px_rgba(7,16,9,0.12)]" style={{ '--a': 0.08 + i * 0.18, '--i': i, zIndex: 3 - i } as V}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/store/${q.img}.webp`} alt="" width={96} height={96} className="size-[64px] shrink-0 rounded-[14px] object-cover object-[70%_25%] sm:size-[88px]" />
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="flex items-center gap-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/agents/${q.id}.jpg`} alt="" width={40} height={40} className="size-6 rounded-full object-cover ring-2 ring-lime" />
+                  <b className="text-[12px] tracking-[0.04em] text-forest">{q.who}</b>
+                  <span className="text-[11px] text-muted">· just now</span>
+                </span>
+                <span className="text-[14px] leading-snug font-medium">{q.what}</span>
+                <span className="hidden text-[12px] text-muted sm:block">{q.why}</span>
+                <span className="mt-1 flex gap-1.5">
+                  <span className="rounded-chip bg-ink px-3 py-1.5 text-[12px] font-bold text-lime">Approve</span>
+                  <span className="rounded-chip border border-line px-3 py-1.5 text-[12px] font-semibold text-ink">Change</span>
+                </span>
               </span>
-              <span className="shrink-0 rounded-chip bg-ink px-3 py-2 text-[12px] font-bold text-lime">Approve</span>
             </div>
           ))}
-          <div className="xp-done absolute inset-x-0 top-[184px] sm:top-[156px] flex items-center justify-center gap-2.5 font-display text-[18px] font-semibold tracking-[-0.04em] text-forest">
+          <div className="xp-done absolute inset-x-0 top-[170px] sm:top-[196px] flex items-center justify-center gap-2.5 font-display text-[18px] font-semibold tracking-[-0.04em] text-forest">
             <span className="flex size-8 items-center justify-center rounded-full bg-lime text-ink">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
             </span>

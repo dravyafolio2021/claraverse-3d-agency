@@ -62,8 +62,9 @@
   --t:clamp(0,(var(--p) - var(--a)) / .12,1);
   --c:clamp(0,(var(--p) - .74) * 5,1);
   opacity:calc(var(--t) * (1 - var(--c) * var(--fade,0)));
-  transform:translateY(calc((1 - var(--t)) * 40px + var(--i) * 104px * (1 - var(--c)) + var(--i) * 12px * var(--c))) scale(calc(1 - var(--i) * .04 * var(--c)));
+  transform:translateY(calc((1 - var(--t)) * 40px + var(--i) * var(--gap,148px) * (1 - var(--c)) + var(--i) * 12px * var(--c))) scale(calc(1 - var(--i) * .04 * var(--c)));
 }
+@media (max-width:640px){.xp-card{--gap:118px}}
 .xp-done{--c:clamp(0,(var(--p) - .8) * 5,1);opacity:var(--c);transform:translateY(calc((1 - var(--c)) * 20px))}
 .xp-line-text{--t:clamp(0,(var(--p) - var(--a)) * 6,1);opacity:calc(.18 + var(--t) * .82)}
 

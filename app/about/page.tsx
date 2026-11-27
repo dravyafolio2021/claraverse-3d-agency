@@ -20,7 +20,7 @@ const MODELS = [
 
 export default function AboutPage() {
   return (
-    <PageShell>
+    <PageShell footerCta={false}>
       <AboutExperience />
 
       <section aria-label="Team" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,152px)]">

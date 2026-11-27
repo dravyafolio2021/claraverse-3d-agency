@@ -53,11 +53,12 @@ const COLUMNS: { title: string; items: [string, string][] }[] = [
   },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ cta = true }: { cta?: boolean }) {
   return (
     <footer className="relative mt-24 overflow-hidden bg-[linear-gradient(180deg,#f7f8f4_0%,#f2f6ea_55%,#e6f0d4_100%)] md:mt-40">
       <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[10%] -bottom-40 h-90 bg-[radial-gradient(60%_100%_at_30%_100%,rgba(128,191,36,0.22),transparent_70%),radial-gradient(50%_90%_at_85%_100%,rgba(203,255,101,0.35),transparent_70%)]" />
       <div className="relative mx-auto flex max-w-(--container-page) flex-col gap-16 gutter pt-[clamp(56px,7vw,104px)] pb-7 md:gap-24">
+        {cta && (
         <div className="flex flex-col items-center gap-4.5 text-center">
           <h2 className="m-0 font-display text-[clamp(32px,5vw,60px)] leading-[1.02] font-semibold tracking-[-0.06em]">
             Built in 3D.
@@ -78,6 +79,7 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        )}
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.5fr)_repeat(5,minmax(0,1fr))]">
           <div className="col-span-2 flex min-w-0 flex-col items-start gap-4 sm:col-span-3 lg:col-span-1">
