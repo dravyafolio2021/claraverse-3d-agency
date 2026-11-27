@@ -111,6 +111,8 @@ export function ProcessStepper() {
   }, []);
 
   const lit = p * PHASES.length;
+  // A phase appears once the scroll reaches it, one after another.
+  const shown = (k: number) => lit > k + 0.15;
 
   return (
     <section ref={secRef} aria-label="How we work" className="mx-auto max-w-page px-4 pt-[clamp(64px,9vw,112px)]">
@@ -137,7 +139,11 @@ export function ProcessStepper() {
           {PHASES.map((ph, k) => {
             const on = clampLit(lit - k);
             return (
-              <li key={ph.n} className="relative flex flex-col gap-3 pl-8 md:pl-0 xl:pt-8">
+              <li
+                key={ph.n}
+                className="relative flex flex-col gap-3 pl-8 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:pl-0 xl:pt-8"
+                style={{ opacity: shown(k) ? 1 : 0, transform: shown(k) ? 'none' : 'translateY(48px)' }}
+              >
                 <span
                   aria-hidden="true"
                   className="absolute top-0 left-0 size-4 rounded-full border-2 transition-colors duration-500 md:hidden xl:block"
