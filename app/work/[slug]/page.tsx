@@ -46,36 +46,34 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <PageShell footerCta={false}>
-      {/* Hero: dark panel, project photo on the right */}
-      <section aria-label={p.cardTitle} className="gutter mx-auto max-w-page pt-[clamp(12px,2vw,24px)]">
-        <div className="grid overflow-hidden rounded-panel bg-[#071208] text-paper md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div className="relative order-1 aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[560px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PROJECT_PHOTOS[p.slug]} alt="" width={800} height={800} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-            <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,#071208,transparent_45%)] md:bg-[linear-gradient(to_right,#071208,rgba(7,18,8,.35)_30%,transparent_55%)]" />
+      {/* Hero: text on the left, the project photo framed on the right */}
+      <section aria-label={p.cardTitle} className="gutter mx-auto grid max-w-page items-center gap-[clamp(32px,5vw,72px)] pt-[clamp(32px,5vw,72px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="flex flex-col gap-[clamp(28px,3.5vw,44px)]">
+          <div className="flex flex-col gap-5">
+            <Link href="/work" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-forest no-underline hover:text-ink">
+              <ArrowIcon className="rotate-180" size={14} /> All work
+            </Link>
+            <p className={eyebrow}>
+              {concept ? 'CONCEPT STORE' : 'CASE STUDY'} · {p.category.toUpperCase()}
+            </p>
+            <h1 className="m-0 font-display text-[clamp(32px,3.8vw,54px)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">
+              {p.headline[0]} <span className="text-sage">{p.headline[1]}</span>
+            </h1>
+            <p className="m-0 max-w-[540px] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-muted">{p.intro}</p>
           </div>
-          <div className="order-2 flex flex-col justify-center gap-[clamp(28px,4vw,44px)] p-[clamp(22px,4.5vw,64px)] md:order-1">
-            <div className="flex flex-col gap-5">
-              <Link href="/work" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-paper/70 no-underline hover:text-lime">
-                <ArrowIcon className="rotate-180" size={14} /> All work
-              </Link>
-              <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-lime">
-                {concept ? 'CONCEPT STORE' : 'CASE STUDY'} · {p.category.toUpperCase()}
-              </p>
-              <h1 className="m-0 font-display text-[clamp(32px,3.3vw,48px)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">
-                {p.headline[0]} <span className="text-[#A8C79A]">{p.headline[1]}</span>
-              </h1>
-              <p className="m-0 max-w-[560px] text-[clamp(15px,1.25vw,17px)] leading-relaxed text-paper/75">{p.intro}</p>
-            </div>
-            <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 lg:grid-cols-4">
-              {p.meta.map((m) => (
-                <div key={m.label} className="flex flex-col gap-1.5">
-                  <dt className="text-[11px] font-semibold tracking-[0.12em] text-paper/50">{m.label}</dt>
-                  <dd className="m-0 text-[15px] font-semibold">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 lg:grid-cols-4">
+            {p.meta.map((m) => (
+              <div key={m.label} className="flex flex-col gap-1.5">
+                <dt className="text-[11px] font-semibold tracking-[0.12em] text-sage">{m.label}</dt>
+                <dd className="m-0 text-[15px] font-semibold">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[32px] bg-mint md:max-h-[620px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={PROJECT_PHOTOS[p.slug]} alt="" width={800} height={800} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+          <span className={`absolute top-5 left-5 rounded-chip px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] uppercase ${concept ? 'bg-surface/90 text-forest' : 'bg-lime text-ink'}`}>{concept ? 'Concept store' : 'Client'}</span>
         </div>
       </section>
 
