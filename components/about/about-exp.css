@@ -38,7 +38,7 @@
 .xp-name{will-change:transform;transform:translateZ(0);opacity:clamp(0,(var(--p) - .32) * 3.2,1);text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .xp-glow{position:absolute;left:50%;top:0;z-index:0;width:min(80vmin,90vw);aspect-ratio:2.6;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(203,255,101,.22),rgba(203,255,101,.07) 55%,transparent)}
 .xp-founder{z-index:1;position:absolute;left:50%;bottom:-15svh;height:clamp(280px,57svh,660px);width:auto;max-width:none;translate:-50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.15) 86%,transparent 96%);mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.15) 86%,transparent 96%)}
-@media (prefers-reduced-motion:reduce){.xp-ring,.xp-face{animation:none}}
+@media (prefers-reduced-motion:reduce){.xp-ring,.xp-face,.xp-agent,.xp-pulse,.xp-feed{animation:none}}
 .xp-arrive{--t:clamp(0,(var(--p) - .55) * 3.2,1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 30px))}
 
 /* The store being assembled */
@@ -47,7 +47,13 @@
 
 /* Scene 3: agents */
 .xp-line{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--p) - var(--a)) / .08,1))}
-.xp-agent{--t:clamp(0,(var(--p) - var(--a)) / .08,1);opacity:calc(.12 + var(--t) * .88);transform:translate(-50%,-50%) scale(calc(.8 + var(--t) * .2))}
+.xp-agent{--t:clamp(0,(var(--p) - var(--a)) / .08,1);opacity:calc(.12 + var(--t) * .88);transform:translate(-50%,-50%) scale(calc((.8 + var(--t) * .2) * var(--z,1)));animation:xp-drift 7s ease-in-out infinite;animation-delay:calc(var(--a) * -40s)}
+@keyframes xp-drift{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.xp-live-glow{position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(203,255,101,.16),transparent);pointer-events:none}
+.xp-pulse{box-shadow:0 0 0 0 rgba(128,191,36,.6);animation:xp-ping 1.8s ease-out infinite}
+@keyframes xp-ping{to{box-shadow:0 0 0 8px rgba(128,191,36,0)}}
+.xp-feed{animation:xp-in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes xp-in{from{transform:translateY(-8px);opacity:0}}
 .xp-agent .xp-task{opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 6px))}
 .xp-agent img{filter:grayscale(calc(1 - var(--t)))}
 

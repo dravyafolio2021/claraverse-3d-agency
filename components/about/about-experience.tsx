@@ -279,62 +279,106 @@ function Assemble() {
 
 /* ---------- 3. Agents ---------- */
 
+/** Agents sit at uneven distances and sizes around the store, like a real team, not a diagram. */
 const AGENTS = [
-  { id: 'cmo', role: 'AI CMO', task: 'Moved budget to the winning ad', x: 12, y: 30 },
-  { id: 'coo', role: 'AI COO', task: 'Restocked the bestsellers', x: 88, y: 30 },
-  { id: 'cxo', role: 'AI CXO', task: 'Answered 41 chats in seconds', x: 10, y: 78 },
-  { id: 'cfo', role: 'AI CFO', task: 'Kept every order in margin', x: 90, y: 78 },
-  { id: 'cto', role: 'AI CTO', task: 'Made checkout faster', x: 50, y: 7 },
+  { id: 'cmo', role: 'AI CMO', task: 'Moved ₹8,000 to the reel that sells', x: 13, y: 22, z: 1.08, cx: 30, cy: 20 },
+  { id: 'coo', role: 'AI COO', task: 'Restocked the rose kurta set', x: 86, y: 30, z: 0.94, cx: 70, cy: 18 },
+  { id: 'cxo', role: 'AI CXO', task: 'Sorted 41 size exchanges', x: 9, y: 74, z: 0.98, cx: 26, cy: 84 },
+  { id: 'cfo', role: 'AI CFO', task: 'Kept festive discounts in margin', x: 91, y: 80, z: 1.04, cx: 76, cy: 92 },
+  { id: 'cto', role: 'AI CTO', task: 'Cut checkout to 1.2 s', x: 61, y: 4, z: 0.86, cx: 58, cy: 26 },
 ];
+
+/** What the store is doing right now. Events arrive at irregular moments, like real traffic. */
+const EVENTS = [
+  { k: 'Order', t: 'Chanderi kurta set · Pune', v: '₹4,299', tone: 'lime' },
+  { k: 'Chat', t: 'Size swap sorted by AI CXO', v: '9 s', tone: 'mint' },
+  { k: 'Order', t: 'Banarasi saree · Jaipur', v: '₹8,999', tone: 'lime' },
+  { k: 'Stock', t: 'Mulmul co-ord · 6 left, reorder sent', v: 'COO', tone: 'sand' },
+  { k: 'Order', t: 'Mulmul co-ord · Bengaluru', v: '₹2,799', tone: 'lime' },
+  { k: 'Ads', t: 'Paused a weak ad in Delhi', v: '+₹1,800', tone: 'mint' },
+  { k: 'Order', t: 'Kurta set ×2 · Mumbai', v: '₹8,598', tone: 'lime' },
+  { k: 'Review', t: '“Fabric is even better in person”', v: '5★', tone: 'sand' },
+];
+
+function useLiveFeed() {
+  const [i, setI] = useState(0);
+  const [orders, setOrders] = useState(128);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t = 0;
+    const tick = () => {
+      setI((n) => n + 1);
+      if (Math.random() > 0.45) setOrders((o) => o + 1 + Math.floor(Math.random() * 2));
+      t = window.setTimeout(tick, 1100 + Math.random() * 2600);
+    };
+    t = window.setTimeout(tick, 1600);
+    return () => window.clearTimeout(t);
+  }, []);
+  const feed = [0, 1, 2].map((d) => ({ ...EVENTS[(i + d) % EVENTS.length], key: i + d }));
+  return { feed, orders };
+}
+
+const TONE: Record<string, string> = { lime: 'bg-lime text-ink', mint: 'bg-mint text-forest', sand: 'bg-[#F1E3C8] text-[#6b4a1f]' };
+
+function LiveStore() {
+  const { feed, orders } = useLiveFeed();
+  return (
+    <div className="xp-live absolute top-[56%] left-1/2 w-[min(440px,66vw,60svh)] -translate-x-1/2 -translate-y-1/2">
+      <div className="xp-live-glow" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[22px] border border-lime/30 bg-surface text-ink shadow-[0_40px_100px_rgba(0,0,0,0.55)]">
+        <div className="flex items-center justify-between px-4 py-2.5 text-[12px]">
+          <b className="font-display text-[14px] tracking-[-0.05em]">loomiya</b>
+          <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
+            <span className="xp-pulse size-2 rounded-full bg-leaf" /> Live · {orders} orders today
+          </span>
+        </div>
+        <div className="relative aspect-[16/8] bg-[#ECE6DA]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-[72%_35%]" />
+          <span className="absolute bottom-3 left-3 rounded-chip bg-surface/90 px-2.5 py-1 text-[11px] font-semibold backdrop-blur">Festive edit · 312 viewing</span>
+        </div>
+        <ul className="m-0 flex list-none flex-col gap-1.5 p-3" aria-live="polite">
+          {feed.map((e, n) => (
+            <li key={e.key} className="xp-feed flex items-center gap-2.5 rounded-[12px] bg-paper px-2.5 py-2 text-[12px]" style={{ opacity: 1 - n * 0.28 }}>
+              <span className={`shrink-0 rounded-chip px-2 py-0.5 text-[10px] font-bold ${TONE[e.tone]}`}>{e.k}</span>
+              <span className="min-w-0 flex-1 truncate text-left">{e.t}</span>
+              <b className="shrink-0 tabular-nums">{e.v}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 function Agents() {
   const s = useScene(AGENTS.length);
   const a = AGENTS[s.step];
   return (
     <Scene scene={s} screens={4} label="Then we give it a team" className="bg-ink text-paper">
-      <div className="mx-auto flex h-full max-w-page flex-col items-center gap-4 px-4 pt-[100px] pb-6 text-center lg:pt-[96px]">
+      <div className="mx-auto flex h-full max-w-page flex-col items-center gap-3 px-4 pt-[96px] pb-4 text-center">
         <Eyebrow light>02 · THEN WE GIVE IT A TEAM</Eyebrow>
-        <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+        <h2 className="m-0 font-display text-[clamp(24px,3.4vw,46px)] leading-[1.02] font-semibold tracking-[-0.055em]">
           Five AI agents. <span className="text-sage">One store that never sleeps.</span>
         </h2>
         <p className="m-0 min-h-[1.6em] text-[15px] text-subtle" aria-live="polite">
           <b className="text-lime">{a.role}</b> · {a.task}
         </p>
-        <div className="relative w-full max-w-[980px] flex-1">
+        <div className="relative w-full max-w-[1100px] flex-1">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {AGENTS.map((g, i) => (
-              <line key={g.id} className="xp-line" pathLength={1} x1={g.x} y1={g.y} x2={50} y2={56} stroke="#CBFF65" strokeOpacity=".55" strokeWidth="1.4" vectorEffect="non-scaling-stroke" style={{ '--a': 0.04 + i * 0.17 } as V} />
+              <path key={g.id} className="xp-line" pathLength={1} d={`M${g.x} ${g.y} Q${g.cx} ${g.cy} 50 54`} fill="none" stroke="#CBFF65" strokeOpacity=".5" strokeWidth="1.3" vectorEffect="non-scaling-stroke" style={{ '--a': 0.04 + i * 0.17 } as V} />
             ))}
           </svg>
-          {/* the store in the middle */}
-          <div className="absolute top-[56%] left-1/2 w-[min(300px,46vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[18px] border border-lime/30 bg-surface text-ink shadow-[0_0_0_8px_rgba(203,255,101,0.06),0_30px_80px_rgba(0,0,0,0.5)]">
-            <div className="flex items-center justify-between px-3 py-2 text-[11px]">
-              <b className="font-display tracking-[-0.05em]">loomiya</b>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
-                <span className="ag-dot size-1.5 rounded-full bg-leaf" /> Live
-              </span>
-            </div>
-            <div className="relative h-[clamp(70px,12vw,120px)] bg-[#ECE6DA]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-right" />
-            </div>
-            <div className="grid grid-cols-3 gap-px bg-line text-center text-[10px]">
-              {[['Orders', '128'], ['Chats', '41'], ['Stock', 'OK']].map(([k, v]) => (
-                <span key={k} className="flex flex-col bg-surface py-2">
-                  <b className="text-[13px]">{v}</b>
-                  <span className="text-muted">{k}</span>
-                </span>
-              ))}
-            </div>
-          </div>
+          <LiveStore />
           {AGENTS.map((g, i) => (
-            <div key={g.id} className="xp-agent absolute flex w-[clamp(90px,16vw,170px)] flex-col items-center gap-1.5" style={{ left: `${g.x}%`, top: `${g.y}%`, '--a': 0.04 + i * 0.17 } as V}>
-              <span className="block size-[clamp(44px,6vw,72px)] overflow-hidden rounded-full p-[3px]" style={{ background: i <= s.step ? '#CBFF65' : 'rgba(247,248,244,.15)' }}>
+            <div key={g.id} className="xp-agent absolute flex w-[clamp(88px,15vw,180px)] flex-col items-center gap-1.5" style={{ left: `${g.x}%`, top: `${g.y}%`, '--a': 0.04 + i * 0.17, '--z': g.z } as V}>
+              <span className="block size-[clamp(42px,5.6vw,72px)] overflow-hidden rounded-full p-[3px]" style={{ background: i <= s.step ? '#CBFF65' : 'rgba(247,248,244,.15)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/agents/${g.id}.jpg`} alt="" width={96} height={96} className="block h-full w-full rounded-full object-cover" />
               </span>
               <b className="text-[clamp(11px,1.2vw,14px)]">{g.role}</b>
-              <span className="xp-task hidden rounded-chip border border-lime/40 px-2.5 py-1 text-[11px] text-lime md:inline">{g.task}</span>
+              <span className="xp-task hidden rounded-chip border border-lime/40 bg-ink/70 px-2.5 py-1 text-[11px] text-lime md:inline">{g.task}</span>
             </div>
           ))}
         </div>

@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={GeistSans.variable}><a href="#main-content" className="skip-link">Skip to content</a>{children}</body></html>;
+  return <html lang="en"><body className={GeistSans.variable} suppressHydrationWarning><a href="#main-content" className="skip-link">Skip to content</a>{children}</body></html>;
 }
