@@ -155,7 +155,7 @@ function Enter() {
         <div className="xp-orbit-wrap absolute inset-x-0 top-[60%] flex justify-center">
           <Orbit />
         </div>
-        <span className="xp-name absolute inset-x-0 top-[47%] z-[3] flex flex-col items-center gap-1 sm:inset-x-auto sm:top-[30%] sm:left-[calc(50%+clamp(150px,15vw,260px))] sm:items-start">
+        <span className="xp-name absolute inset-x-0 top-[51%] z-[3] flex flex-col items-center gap-1 sm:inset-x-auto sm:top-[36%] sm:left-[calc(50%+clamp(150px,15vw,260px))] sm:items-start">
           <b className="font-display text-[clamp(18px,2.2vw,30px)] font-semibold tracking-[-0.045em] whitespace-nowrap text-paper">Dravya Bansal</b>
           <span className="text-[clamp(9px,0.9vw,11px)] font-semibold tracking-[0.18em] whitespace-nowrap text-lime uppercase">Founder, Claraverse</span>
         </span>
