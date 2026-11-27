@@ -22,8 +22,11 @@
 /* The ecosystem orbit: two tilted rings spinning around the studio core; every face turns back to the viewer. */
 .xp-orbit-wrap{--ro:clamp(0,(var(--p) - .3) * 3.2,1);transform-origin:50% 0;transform:translateY(calc(var(--k) * 26svh)) scale(calc(.62 + var(--e) * .38))}
 .xp-orbit-wrap .xp-bill,.xp-orbit-wrap .xp-ring-line{opacity:var(--ro)}
-.xp-orbit{--tilt:68deg;position:relative;width:min(100vmin,100vw);height:0;perspective:1700px}
-.xp-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt))}
+.xp-orbit{--tilt:71deg;position:relative;width:min(100vmin,100vw);height:0}
+.xp-layer{position:absolute;left:-50vw;right:-50vw;top:-100svh;height:200svh;perspective:1700px;pointer-events:none}
+.xp-back{z-index:0;clip-path:inset(0 0 50% 0)}
+.xp-front{z-index:2;clip-path:inset(50% 0 0 0)}
+.xp-tilt{position:absolute;left:0;right:0;top:50%;height:0;transform-style:preserve-3d;transform:rotateX(var(--tilt))}
 .xp-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:xp-spin var(--dur) linear infinite var(--dir)}
 .xp-ring-line{position:absolute;left:calc(var(--R) * -1);top:calc(var(--R) * -1);width:calc(var(--R) * 2);height:calc(var(--R) * 2);border-radius:50%;border:1px solid rgba(203,255,101,.22);box-shadow:0 0 40px rgba(203,255,101,.06) inset}
 .xp-slot{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateZ(var(--a0)) translateX(var(--R)) rotateZ(calc(var(--a0) * -1))}
@@ -31,10 +34,9 @@
 .xp-bill{display:flex;flex-direction:column;align-items:center;gap:6px;transform:rotateX(calc(var(--tilt) * -1))}
 @keyframes xp-spin{to{transform:rotateZ(360deg)}}
 @media (max-width:640px){.xp-orbit{--tilt:58deg}}
-.xp-glow{position:absolute;left:0;top:0;width:min(60vmin,70vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(203,255,101,.28),rgba(203,255,101,.08) 55%,transparent)}
-.xp-stand-anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.xp-stand{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(calc(var(--tilt) * -1))}
-.xp-founder{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.xp-name{will-change:transform;transform:translateZ(0);opacity:clamp(0,(var(--p) - .32) * 3.2,1);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.xp-glow{position:absolute;left:50%;top:50%;width:min(70vmin,80vw);aspect-ratio:2.4;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(203,255,101,.28),rgba(203,255,101,.08) 55%,transparent)}
+.xp-founder{z-index:1;position:absolute;left:50%;bottom:-2svh;height:clamp(260px,50svh,600px);width:auto;max-width:none;translate:-50% 0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:reduce){.xp-ring,.xp-face{animation:none}}
 .xp-arrive{--t:clamp(0,(var(--p) - .55) * 3.2,1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 30px))}
 
