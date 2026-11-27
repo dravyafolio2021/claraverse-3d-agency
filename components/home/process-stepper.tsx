@@ -88,34 +88,54 @@ const STAGES = [
  */
 export function ProcessStepper() {
   const secRef = useRef<HTMLElement>(null);
-  const [p, setP] = useState(0);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+  const [pinned, setPinned] = useState(false);
+  // How many phases are on screen so far (0–4).
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const sec = secRef.current;
-    if (!sec) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setP(1); return; }
+    const sec = secRef.current, inner = innerRef.current;
+    if (!sec || !inner) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setCount(PHASES.length); return; }
     let raf = 0;
+    let pin = false;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
+      // Pin only on wide screens where the whole row fits in one screen.
+      const fits = window.innerWidth >= 1280 && inner.offsetHeight <= vh - 32;
+      if (fits !== pin) { pin = fits; setPinned(fits); raf = requestAnimationFrame(update); return; }
       const r = sec.getBoundingClientRect();
-      // 0 when the section's top reaches 80% of the screen, 1 when its middle reaches 40%.
-      const start = vh * 0.8, end = vh * 0.4 - r.height / 2;
-      setP(Math.min(1, Math.max(0, (start - r.top) / (start - end))));
+      if (pin) {
+        // The section holds still while you scroll; each quarter of that scroll brings in the next phase.
+        const p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - vh)));
+        setCount(r.top > vh * 0.35 ? 0 : Math.min(PHASES.length, 1 + Math.floor(p / 0.24)));
+      } else {
+        // Stacked layout: each phase appears as it scrolls into view.
+        setCount(items.current.filter((el) => el && el.getBoundingClientRect().top < vh * 0.82).length);
+      }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
+    requestAnimationFrame(update);
     addEventListener('scroll', on, { passive: true });
     addEventListener('resize', on);
     return () => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); };
   }, []);
 
-  const lit = p * PHASES.length;
-  // A phase appears once the scroll reaches it, one after another.
-  const shown = (k: number) => lit > k + 0.15;
+  const shown = (k: number) => k < count;
+  const fill = count / PHASES.length;
 
   return (
-    <section ref={secRef} aria-label="How we work" className="mx-auto max-w-page px-4 pt-[clamp(64px,9vw,112px)]">
+    <section
+      ref={secRef}
+      aria-label="How we work"
+      className={pinned ? 'relative mt-[clamp(32px,4vw,56px)]' : 'pt-[clamp(64px,9vw,112px)]'}
+      style={{ height: pinned ? `calc(100vh + ${(PHASES.length - 1) * 70}vh)` : undefined }}
+    >
+      <div className={pinned ? 'sticky top-0 flex h-svh items-center' : ''}>
+      <div ref={innerRef} className="mx-auto w-full max-w-page px-4 py-4">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <div className="flex flex-col gap-3">
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">HOW WE WORK</p>
@@ -129,18 +149,21 @@ export function ProcessStepper() {
       <div className="relative mt-[clamp(28px,4vw,48px)]">
         {/* rail */}
         <div aria-hidden="true" className="absolute top-[7px] right-0 left-0 hidden h-[2px] rounded-full bg-line xl:block">
-          <div className="h-full rounded-full bg-ink" style={{ width: `${p * 100}%` }} />
+          <div className="h-full rounded-full bg-ink transition-[width] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]" style={{ width: `${fill * 100}%` }} />
         </div>
         <div aria-hidden="true" className="absolute top-0 bottom-0 left-[7px] w-[2px] rounded-full bg-line md:hidden">
-          <div className="w-full rounded-full bg-ink" style={{ height: `${p * 100}%` }} />
+          <div className="w-full rounded-full bg-ink transition-[height] duration-700" style={{ height: `${fill * 100}%` }} />
         </div>
 
         <ol className="m-0 grid list-none gap-x-5 gap-y-10 p-0 md:grid-cols-2 xl:grid-cols-4">
           {PHASES.map((ph, k) => {
-            const on = clampLit(lit - k);
+            const on = shown(k) ? 1 : 0;
             return (
               <li
                 key={ph.n}
+                ref={(el) => {
+                  items.current[k] = el;
+                }}
                 className="relative flex flex-col gap-3 pl-8 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] md:pl-0 xl:pt-8"
                 style={{ opacity: shown(k) ? 1 : 0, transform: shown(k) ? 'none' : 'translateY(48px)' }}
               >
@@ -174,10 +197,8 @@ export function ProcessStepper() {
           })}
         </ol>
       </div>
+      </div>
+      </div>
     </section>
   );
-}
-
-function clampLit(v: number) {
-  return Math.min(1, Math.max(0, v));
 }
