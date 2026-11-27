@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { PageShell } from '@/components/site/page-shell';
 import { StartProjectButton } from '@/components/site/lead-drawer';
 import { ArrowIcon } from '@/components/brand';
-import '@/components/site/cube.css';
-import './about.css';
+import { AboutExperience, MarketSplit } from '@/components/about/about-experience';
+import { clients } from '@/lib/site-data';
 
 export const metadata: Metadata = {
   title: 'About Claraverse | A 3D, agentic Shopify studio',
@@ -12,72 +12,85 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
 };
 
+const MODELS = [
+  { t: 'Fixed-price project', w: 'New stores, redesigns, migrations', d: 'One scope and one price, agreed before we start. You see the store every week until launch.' },
+  { t: 'Growth retainer', w: 'Conversion, ads, email, SEO', d: 'A monthly team working on your numbers, with a review against them every month.' },
+  { t: 'Agentic operations', w: 'Your AI agent team, run by us', d: 'Agents for catalogue, support, stock and reports, set up and supervised by our team.' },
+];
+
 export default function AboutPage() {
   return (
     <PageShell>
-<section className="gutter mx-auto max-w-page pt-[clamp(56px,8vw,104px)]">
-  <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">ABOUT CLARAVERSE</p>
-  <h1 className="mt-5 mb-0 font-display text-[clamp(36px,4.9vw,60px)] leading-[1.02] font-semibold tracking-[-0.06em]">
-    We build stores that feel alive. <br className="hidden lg:block" />
-    <span className="text-sage">And the AI team that runs them.</span>
-  </h1>
-  <div className="ab-hero mt-[clamp(32px,4vw,56px)]">
-    <div className="flex min-w-0 flex-col gap-7">
-      <p className="m-0 max-w-[560px] text-[17px] leading-[1.65] text-muted">Claraverse is a 3D, agentic Shopify studio. Design, engineering, growth and AI sit under one roof, so D2C brands get one team that builds the store and keeps it growing.</p>
-      <div className="flex flex-wrap gap-2.5">
-        <StartProjectButton source="about-hero" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-[26px] text-[15px] font-semibold text-paper">
-          Start a project <ArrowIcon className="text-lime" />
-        </StartProjectButton>
-        <Link href="/work" className="inline-flex min-h-[54px] items-center rounded-chip border border-line bg-surface px-6 text-[15px] font-semibold text-ink no-underline hover:border-ink">See our work</Link>
-      </div>
-    </div>
-    <div className="ab-visual" data-speed="0.1"><div className="ab-ring"></div><div className="ab-ring ab-ring2"></div><div className="sx-cube"><i className="f1"><b>claraverse</b></i><i className="f2"></i><i className="f3"><b>3D</b></i><i className="f4"></i><i className="f5"></i><i className="f6"></i></div><span className="ab-chip" style={{ top: "14%", left: "8%" }}>Design</span><span className="ab-chip" style={{ top: "22%", right: "8%" }}>3D</span><span className="ab-chip" style={{ bottom: "22%", left: "10%" }}>Shopify</span><span className="ab-chip" style={{ bottom: "14%", right: "10%", background: "#CBFF65", color: "#071009" }}>AI agents</span></div>
-  </div>
-</section>
+      <AboutExperience />
 
-<section className="gutter mx-auto max-w-page" style={{ paddingTop: "clamp(64px, 8vw, 104px)" }}>
-<div className="flex flex-col gap-3.5">
-  <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">OUR MISSION</p>
-  <h2 className="m-0 font-display text-[clamp(30px,4.4vw,52px)] leading-[1.03] font-semibold tracking-[-0.055em]">One team, <br className="hidden md:block" /><span className="text-sage">from first sketch to every sale.</span></h2>
-</div>
-<div className="mt-[clamp(24px,3vw,40px)] grid gap-6 text-base leading-[1.7] text-muted md:grid-cols-3 md:gap-10">
-  <p className="m-0">Most brands juggle a designer, a developer, an ads agency and a pile of apps. Things fall between the gaps, and nobody owns the result.</p>
-  <p className="m-0">We bring it together. We design and build immersive Shopify stores, connect the systems behind them, and put AI agents to work on the daily running, with our team reviewing every step.</p>
-  <p className="m-0 font-semibold text-ink">Our mission: give every ambitious D2C brand the kind of store and team that used to be reserved for the biggest names.</p>
-</div>
-<div className="ab-stats" style={{ marginTop: "clamp(40px, 5vw, 64px)" }}><div className="ab-stat"><p style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "500", fontSize: "clamp(44px, 5.4vw, 72px)", lineHeight: "1", letterSpacing: "-0.06em" }}>24<span style={{ color: "#80BF24" }}>+</span></p><p style={{ margin: "0", fontSize: "14px", fontWeight: "500", color: "#4F5B4B" }}>Projects completed</p></div><div className="ab-stat"><p style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "500", fontSize: "clamp(44px, 5.4vw, 72px)", lineHeight: "1", letterSpacing: "-0.06em" }}>4<span style={{ color: "#80BF24" }}></span></p><p style={{ margin: "0", fontSize: "14px", fontWeight: "500", color: "#4F5B4B" }}>Industry specialisms</p></div><div className="ab-stat"><p style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "500", fontSize: "clamp(44px, 5.4vw, 72px)", lineHeight: "1", letterSpacing: "-0.06em" }}>92<span style={{ color: "#80BF24" }}>%</span></p><p style={{ margin: "0", fontSize: "14px", fontWeight: "500", color: "#4F5B4B" }}>Client satisfaction</p></div><div className="ab-stat"><p style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "500", fontSize: "clamp(44px, 5.4vw, 72px)", lineHeight: "1", letterSpacing: "-0.06em" }}>4<span style={{ color: "#80BF24" }}></span></p><p style={{ margin: "0", fontSize: "14px", fontWeight: "500", color: "#4F5B4B" }}>Years of experience</p></div></div>
-</section>
+      <section aria-label="Where we work" className="gutter mx-auto grid max-w-page gap-12 pt-[clamp(88px,11vw,152px)] lg:grid-cols-2 lg:gap-20">
+        <div className="flex flex-col gap-4">
+          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">04 · BUILT IN INDIA, FOR THE WORLD</p>
+          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+            One studio. <span className="text-sage">Brands on three continents.</span>
+          </h2>
+          <p className="m-0 max-w-[460px] text-[16px] leading-relaxed text-muted">Design, engineering, growth and AI under one roof, working on your time zone.</p>
+        </div>
+        <MarketSplit />
+      </section>
 
-<section className="gutter mx-auto max-w-page" style={{ paddingTop: "clamp(72px, 9vw, 120px)", display: "flex", flexDirection: "column", gap: "32px" }}>
-<div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px 40px" }}><div style={{ display: "flex", flexDirection: "column", gap: "12px" }}><p style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#244A1A" }}>WHAT WE BELIEVE</p><h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(30px, 4.4vw, 52px)", lineHeight: "1.03", letterSpacing: "-0.055em" }}>Six principles we work by.</h2></div><Link href="/#services" className="mm-out-l">See our services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></Link></div>
-<div className="ab-prs"><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>Your growth is our scorecard</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>We measure ourselves by your revenue, conversion and repeat customers, not by hours or deliverables.</span></div><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>Data over opinions</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>Every design choice and test starts from your numbers, and we show you the evidence.</span></div><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>Craft is non-negotiable</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>Stores that feel premium in every detail, from type and motion to 3D product views.</span></div><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v2M15 12v2"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>AI to simplify, people to decide</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>Agents take the busywork. Your team and ours make the calls that matter.</span></div><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="10" rx="2.5"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>Straight talk, fixed prices</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>A clear scope and a fixed price before we start. No surprises on the invoice.</span></div><div className="ab-pr" data-reveal><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></span><b style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: "600", letterSpacing: "-0.04em" }}>Built in India, for the world</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>An Indian studio building for brands in India, the US and Europe, on your time zone.</span></div></div>
-</section>
+      <section aria-label="Clients" className="gutter mx-auto max-w-page pt-[clamp(72px,9vw,120px)]">
+        <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">THEY TRUSTED US</p>
+        <ul className="m-0 mt-6 grid list-none grid-cols-2 p-0 lg:grid-cols-4">
+          {clients.map((c) => (
+            <li key={c.name} className={`flex h-28 items-center justify-center border-t border-line text-[#5B6457] ${c.style}`}>
+              {c.name}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-<section style={{ marginTop: "clamp(72px, 9vw, 120px)", padding: "0 16px" }}>
-<div style={{ maxWidth: "1240px", margin: "0 auto", borderRadius: "32px", background: "#071009", color: "#F7F8F4", padding: "clamp(32px, 5vw, 64px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "36px" }}>
-<div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "12px 40px" }}><div style={{ display: "flex", flexDirection: "column", gap: "12px" }}><p style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#CBFF65" }}>HOW WE WORK</p><h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(30px, 4.4vw, 52px)", lineHeight: "1.03", letterSpacing: "-0.055em" }}>We fit the process to you. <span style={{ color: "#8E9A88" }}>Not the other way round.</span></h2></div></div>
-<div className="ab-steps"><div className="ab-step"><span style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: "600", color: "#80BF24" }}>01</span><b style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "600", letterSpacing: "-0.05em" }}>Discover</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#AEB9AA" }}>A one-week audit of your store, stack and funnel. You get a clear plan and a fixed price.</span></div><div className="ab-step"><span style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: "600", color: "#80BF24" }}>02</span><b style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "600", letterSpacing: "-0.05em" }}>Build</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#AEB9AA" }}>Design, 3D and a full Shopify build, demoed to you every week until launch.</span></div><div className="ab-step"><span style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: "600", color: "#80BF24" }}>03</span><b style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: "600", letterSpacing: "-0.05em" }}>Grow</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#AEB9AA" }}>AI agents switched on, then monthly reviews, new tests and new markets.</span></div></div>
-</div>
-</section>
+      <section aria-label="Ways to work with us" className="gutter mx-auto max-w-page pt-[clamp(72px,9vw,120px)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div className="flex flex-col gap-4">
+            <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">WAYS TO WORK WITH US</p>
+            <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+              Clear on time and budget. <span className="text-sage">From day one.</span>
+            </h2>
+          </div>
+          <div className="border-t border-line">
+            {MODELS.map((m, i) => (
+              <details key={m.t} className="group border-b border-line" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center gap-5 py-6 [&::-webkit-details-marker]:hidden">
+                  <span className="font-display text-[13px] font-semibold text-sage">0{i + 1}</span>
+                  <span className="flex flex-1 flex-col gap-1">
+                    <b className="font-display text-[clamp(19px,2vw,24px)] font-semibold tracking-[-0.045em]">{m.t}</b>
+                    <span className="text-[14px] text-muted">{m.w}</span>
+                  </span>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line transition-[transform,background] duration-300 group-open:rotate-45 group-open:bg-lime">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <p className="m-0 max-w-[520px] pb-6 pl-[38px] text-[15px] leading-relaxed text-muted">{m.d}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-<section className="gutter mx-auto max-w-page" style={{ paddingTop: "clamp(72px, 9vw, 120px)", display: "flex", flexDirection: "column", gap: "28px" }}>
-<p style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#244A1A" }}>THEY TRUSTED US</p>
-<div className="ab-logos"><div className="ab-logo"><span style={{ fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "26px", letterSpacing: "-0.06em", color: "#5B6457" }}>Lumiqour</span></div><div className="ab-logo"><span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "20px", letterSpacing: "0.14em", color: "#5B6457" }}>IMPERIAL KNOTS</span></div><div className="ab-logo"><span style={{ fontWeight: "700", fontStyle: "italic", fontSize: "23px", letterSpacing: "-0.04em", color: "#5B6457" }}>Weavers2Buyers</span></div><div className="ab-logo"><span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic", fontSize: "27px", color: "#5B6457" }}>Pet Stories</span></div></div>
-</section>
-
-<section className="gutter mx-auto max-w-page" style={{ paddingTop: "clamp(72px, 9vw, 120px)", display: "flex", flexDirection: "column", gap: "32px" }}>
-<div style={{ display: "flex", flexDirection: "column", gap: "12px" }}><p style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#244A1A" }}>WAYS TO WORK WITH US</p><h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(30px, 4.4vw, 52px)", lineHeight: "1.03", letterSpacing: "-0.055em" }}>Clear on time and budget. <span style={{ color: "#8E9A88" }}>From day one.</span></h2></div>
-<div className="ab-models"><div className="ab-model" data-reveal><span style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: "600", color: "#8E9A88" }}>01</span><b style={{ fontFamily: "var(--font-display)", fontSize: "21px", fontWeight: "600", letterSpacing: "-0.045em" }}>Fixed-price project</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>For new stores, redesigns and migrations. One scope, one price, agreed before we start.</span></div><div className="ab-model" data-reveal><span style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: "600", color: "#8E9A88" }}>02</span><b style={{ fontFamily: "var(--font-display)", fontSize: "21px", fontWeight: "600", letterSpacing: "-0.045em" }}>Growth retainer</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>A monthly team for conversion, ads, email and SEO, reviewed against your numbers every month.</span></div><div className="ab-model" data-reveal><span style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: "600", color: "#8E9A88" }}>03</span><b style={{ fontFamily: "var(--font-display)", fontSize: "21px", fontWeight: "600", letterSpacing: "-0.045em" }}>Agentic operations</b><span style={{ fontSize: "15px", lineHeight: "1.6", color: "#4F5B4B" }}>Your AI agent team, set up and supervised by us, running catalogue, support, stock and reports.</span></div></div>
-</section>
-
-<section className="gutter mx-auto max-w-page" style={{ paddingTop: "clamp(72px, 9vw, 120px)" }}>
-<div style={{ borderRadius: "32px", background: "#EEF5E2", padding: "clamp(36px, 6vw, 72px) clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "18px" }}>
-<p style={{ margin: "0", fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: "600", letterSpacing: "0.16em", color: "#244A1A" }}>LET’S START WITH A CONVERSATION</p>
-<h2 style={{ margin: "0", fontFamily: "var(--font-display)", fontWeight: "600", fontSize: "clamp(30px, 4.6vw, 56px)", lineHeight: "1.02", letterSpacing: "-0.06em" }}>Tell us about your store. <br className="hidden md:block" />We’ll show you what’s possible.</h2>
-<p style={{ margin: "0", fontSize: "16px", color: "#4F5B4B" }}>A Claraverse lead replies within one working day.</p>
-<div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "6px" }}><StartProjectButton source="about" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-[26px] text-[15px] font-semibold text-paper">Start a project <span className="inline-flex text-lime"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></StartProjectButton><Link href="/contact" style={{ display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", background: "#FFFFFF", border: "1px solid #DFE5D9", color: "#071009", textDecoration: "none", fontWeight: "600", fontSize: "15px" }}>Contact us</Link></div>
-</div>
-</section>
+      <section aria-label="Start a project" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,152px)]">
+        <div className="flex flex-col items-center gap-5 text-center">
+          <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">YOUR STORE, NEXT</p>
+          <h2 className="m-0 font-display text-[clamp(30px,4.6vw,60px)] leading-[1.02] font-semibold tracking-[-0.06em]">
+            Tell us about your store. <br className="hidden md:block" />
+            <span className="text-sage">We will show you what it can become.</span>
+          </h2>
+          <p className="m-0 text-[16px] text-muted">A Claraverse lead replies within one working day.</p>
+          <div className="mt-1 flex flex-wrap justify-center gap-2.5">
+            <StartProjectButton source="about" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-[26px] text-[15px] font-semibold text-paper">
+              Start a project <ArrowIcon className="text-lime" />
+            </StartProjectButton>
+            <Link href="/work" className="inline-flex min-h-[54px] items-center rounded-chip border border-line bg-surface px-6 text-[15px] font-semibold text-ink no-underline hover:border-ink">
+              See our work
+            </Link>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

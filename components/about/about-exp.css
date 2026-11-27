@@ -1,0 +1,51 @@
+/* About page scroll experience. Each scene sets --p (0 → 1) as you scroll through it; everything here is derived from it. */
+@layer components {
+/* A piece that travels from an offset into place between --a and --b of the scene's progress. */
+.xp-part{
+  --t:clamp(0,(var(--p) - var(--a)) / (var(--b) - var(--a)),1);
+  transform:translate(calc((1 - var(--t)) * var(--x,0px)),calc((1 - var(--t)) * var(--y,0px))) rotate(calc((1 - var(--t)) * var(--r,0deg))) scale(calc(1 - (1 - var(--t)) * var(--s,0)));
+  opacity:calc(var(--o0,0) + var(--t) * (1 - var(--o0,0)));
+  will-change:transform,opacity;
+}
+/* Fade in between --a and --b only. */
+.xp-fade{--t:clamp(0,(var(--p) - var(--a)) / (var(--b) - var(--a)),1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 16px))}
+
+/* Scene 1: the portal opens */
+.xp-portal{
+  --e:min(1,var(--p) * 1.45);
+  --k:calc(1 - var(--e));
+  clip-path:inset(calc(var(--k) * 56svh) calc(var(--k) * max(16px,(100vw - 760px) / 2)) calc(var(--k) * 5svh) round calc(var(--k) * 32px));
+  background:radial-gradient(90% 70% at 50% 30%,#1E3A16 0%,#0A160C 55%,#071009 100%);
+}
+.xp-intro{opacity:calc(1 - var(--p) * 2.4);transform:translateY(calc(var(--p) * -90px)) scale(calc(1 - var(--p) * .12))}
+.xp-floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;background-image:linear-gradient(rgba(203,255,101,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(203,255,101,.14) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(64deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.xp-cube-wrap{transform:scale(calc(.7 + var(--p) * .9))}
+.xp-arrive{--t:clamp(0,(var(--p) - .55) * 3.2,1);opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 30px))}
+
+/* The store being assembled */
+.xp-store{width:min(560px,88vw);aspect-ratio:1/0.82;position:relative}
+.xp-store .xp-frame{position:absolute;inset:0;border-radius:20px;border:1px dashed rgba(203,255,101,.25)}
+.xp-hero-art{position:absolute;right:0;bottom:0;width:58%;height:110%}
+
+/* Scene 3: agents */
+.xp-line{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,(var(--p) - var(--a)) / .08,1))}
+.xp-agent{--t:clamp(0,(var(--p) - var(--a)) / .08,1);opacity:calc(.12 + var(--t) * .88);transform:translate(-50%,-50%) scale(calc(.8 + var(--t) * .2))}
+.xp-agent .xp-task{opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 6px))}
+.xp-agent img{filter:grayscale(calc(1 - var(--t)))}
+
+/* Scene 4: approvals stack, then collapse */
+.xp-card{
+  --t:clamp(0,(var(--p) - var(--a)) / .12,1);
+  --c:clamp(0,(var(--p) - .74) * 5,1);
+  opacity:calc(var(--t) * (1 - var(--c) * var(--fade,0)));
+  transform:translateY(calc((1 - var(--t)) * 40px + var(--i) * 104px * (1 - var(--c)) + var(--i) * 12px * var(--c))) scale(calc(1 - var(--i) * .04 * var(--c)));
+}
+.xp-done{--c:clamp(0,(var(--p) - .8) * 5,1);opacity:var(--c);transform:translateY(calc((1 - var(--c)) * 20px))}
+.xp-line-text{--t:clamp(0,(var(--p) - var(--a)) * 6,1);opacity:calc(.18 + var(--t) * .82)}
+
+/* Markets bar */
+.xp-bar{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.xp-in .xp-bar{transform:scaleX(1)}
+
+@media (prefers-reduced-motion:reduce){.xp-part,.xp-fade,.xp-card,.xp-done,.xp-agent,.xp-arrive{transition:none}}
+}
