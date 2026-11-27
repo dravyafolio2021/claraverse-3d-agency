@@ -148,7 +148,7 @@ const FLOATS: { k: string; x: string; y: string; d: number; node: 'logo' | 'agen
   { k: 'stock', x: '87%', y: '80%', d: 1.1, node: 'chip', v: 'Restocked', label: 'Kurta set' },
 ];
 
-function IntroDecor() {
+export function IntroDecor() {
   return (
     <div className="xp-decor pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
       <div className="xp-dots absolute inset-0" />

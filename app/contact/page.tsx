@@ -4,6 +4,8 @@ import { MessageForm } from '@/components/contact/message-form';
 import { FaqList } from '@/components/site/faq-list';
 import { StartProjectButton } from '@/components/site/lead-drawer';
 import { PageShell } from '@/components/site/page-shell';
+import { ReplyStatus } from '@/components/contact/reply-status';
+import { IntroDecor } from '@/components/about/about-experience';
 
 export const metadata: Metadata = {
   title: 'Contact Claraverse | Talk to a Shopify studio',
@@ -28,44 +30,46 @@ const eyebrow = 'm-0 font-display text-[11px] font-semibold tracking-[0.16em] te
 
 export default function ContactPage() {
   return (
-    <PageShell>
-      <section className="gutter mx-auto grid max-w-page items-end gap-7 pt-[clamp(56px,8vw,104px)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="flex flex-col gap-[18px]">
+    <PageShell footerCta={false}>
+      <section aria-label="Contact" className="relative overflow-hidden" style={{ '--p': 0 } as React.CSSProperties}>
+        <IntroDecor />
+        <div className="relative z-[1] mx-auto flex min-h-[min(88svh,760px)] max-w-page flex-col items-center justify-center gap-6 px-4 pt-[clamp(110px,12vw,150px)] pb-[clamp(48px,6vw,80px)] text-center">
           <p className={eyebrow}>CONTACT</p>
-          <h1 className="m-0 font-display text-[clamp(40px,5vw,64px)] leading-[0.98] font-semibold tracking-[-0.065em]">
-            Let’s talk about
-            <br />
-            <span className="text-sage">your store.</span>
+          <h1 className="m-0 font-display text-[clamp(40px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+            Let’s talk <br className="hidden md:block" />about <span className="text-leaf">your store.</span>
           </h1>
-        </div>
-        <div className="flex flex-col gap-[18px] pb-2">
-          <p className="m-0 text-[17px] leading-relaxed text-muted">Planning a new store, or want more from the one you have? Start a project and a Claraverse lead will reply within one working day.</p>
-          <div className="flex flex-wrap gap-2.5">
-            <StartProjectButton source="contact-hero" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-lime px-6 text-[15px] font-bold text-ink">
-              Start a project <ArrowIcon />
+          <p className="m-0 max-w-[540px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Planning a new store, or want more from the one you have? A Claraverse lead replies within one working day.</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2.5">
+            <StartProjectButton source="contact-hero" className="inline-flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[15px] font-bold text-paper">
+              Start a project <ArrowIcon className="text-lime" />
             </StartProjectButton>
-            <span className="inline-flex min-h-[54px] items-center gap-2 rounded-chip border border-line bg-surface px-[18px] text-sm text-muted">
-              <span className="size-2 rounded-full bg-leaf shadow-[0_0_0_4px_rgba(128,191,36,0.2)]" />
-              Replies within one working day
-            </span>
+            <ReplyStatus />
           </div>
         </div>
       </section>
 
-      <section className="gutter mx-auto max-w-page pt-[clamp(48px,6vw,72px)]">
-        <div className="grid gap-3 md:grid-cols-3">
-          {WAYS.map((w) => (
-            <div key={w.title} className="flex min-w-0 flex-col gap-4 rounded-[22px] border border-line bg-surface p-[22px]">
-              <span className="flex size-11 items-center justify-center rounded-[14px] bg-mint">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <section aria-label="Ways to reach us" className="gutter mx-auto max-w-page pt-[clamp(40px,5vw,64px)]">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <div className="flex flex-col gap-4">
+            <p className={eyebrow}>01 · WRITE TO THE RIGHT PERSON</p>
+            <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+              Three inboxes. <span className="text-sage">Pick the one that fits.</span>
+            </h2>
+          </div>
+        </div>
+        <div className="mt-[clamp(28px,4vw,48px)] grid gap-4 md:grid-cols-3 md:gap-5">
+          {WAYS.map((w, i) => (
+            <div key={w.title} className={`group flex min-w-0 flex-col gap-6 rounded-[24px] p-7 transition-transform duration-300 hover:-translate-y-1 ${i === 0 ? 'bg-ink text-paper' : 'border border-line bg-surface'}`}>
+              <span className={`flex size-11 items-center justify-center rounded-[14px] ${i === 0 ? 'bg-lime/15 text-lime' : 'bg-mint text-forest'}`}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {w.icon}
                 </svg>
               </span>
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <b className="font-display text-[17px] font-semibold tracking-[-0.04em]">{w.title}</b>
-                <span className="text-sm leading-normal text-muted">{w.copy}</span>
+              <div className="flex min-w-0 flex-col gap-2">
+                <b className="font-display text-[20px] font-semibold tracking-[-0.045em]">{w.title}</b>
+                <span className={`text-[15px] leading-relaxed ${i === 0 ? 'text-subtle' : 'text-muted'}`}>{w.copy}</span>
               </div>
-              <a href={`mailto:${w.email}`} className="mt-auto self-start border-b-[1.5px] border-[#A9D96C] pb-[3px] text-sm font-semibold break-all text-forest no-underline select-all">
+              <a href={`mailto:${w.email}`} className={`mt-auto self-start border-b-[1.5px] pb-[3px] text-[15px] font-semibold break-all no-underline select-all ${i === 0 ? 'border-lime/60 text-lime' : 'border-[#A9D96C] text-forest'}`}>
                 {w.email}
               </a>
             </div>
@@ -73,15 +77,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="gutter mx-auto grid max-w-page items-start gap-10 pt-[clamp(64px,8vw,104px)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+      <section aria-label="Send us a message" className="gutter mx-auto grid max-w-page items-start gap-10 pt-[clamp(96px,12vw,160px)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div className="flex min-w-0 flex-col gap-[22px]">
-          <div className="flex flex-col gap-2.5">
-            <h2 className="m-0 font-display text-[clamp(26px,3.4vw,38px)] font-semibold tracking-[-0.055em]">Send us a message</h2>
+          <div className="flex flex-col gap-4">
+            <p className={eyebrow}>02 · SEND US A MESSAGE</p>
+            <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">Tell us what you need.</h2>
             <p className="m-0 text-[15px] text-muted">For anything that isn’t a new project. Pick a topic so it reaches the right person.</p>
           </div>
           <MessageForm />
         </div>
-        <aside className="flex min-w-0 flex-col gap-3">
+        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-28">
           <div className="flex flex-col gap-3.5 rounded-card bg-ink p-7 text-paper">
             <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-lime">NEW PROJECT?</p>
             <p className="m-0 font-display text-[24px] leading-[1.1] font-semibold tracking-[-0.05em]">Skip the form. Get a plan in three quick steps.</p>
@@ -90,22 +95,14 @@ export default function ContactPage() {
               Start a project <ArrowIcon />
             </StartProjectButton>
           </div>
-          <div className="flex flex-col gap-1 rounded-card border border-line bg-surface p-6">
-            <b className="text-[15px]">Working hours</b>
-            <span className="text-sm text-muted">Mon–Sat, 10:00–19:00 IST</span>
-            <span className="text-sm text-muted">Overlap calls for US and Europe on request</span>
-          </div>
-          <div className="flex flex-col gap-1 rounded-card border border-line bg-surface p-6">
-            <b className="text-[15px]">Based in India</b>
-            <span className="text-sm text-muted">Working with brands in India, the US and Europe</span>
-          </div>
+          <ReplyStatus variant="card" />
         </aside>
       </section>
 
-      <section className="gutter mx-auto grid max-w-page items-start gap-6 pt-[clamp(64px,8vw,104px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <section aria-label="Questions" className="gutter mx-auto grid max-w-page items-start gap-6 pt-[clamp(96px,12vw,160px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
         <div className="flex flex-col gap-3">
-          <p className={eyebrow}>BEFORE YOU WRITE</p>
-          <h2 className="m-0 font-display text-[clamp(26px,2.6vw,32px)] leading-[1.1] font-semibold tracking-[-0.055em]">Questions we hear most.</h2>
+          <p className={eyebrow}>03 · BEFORE YOU WRITE</p>
+          <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">Questions we <span className="text-sage">hear most.</span></h2>
         </div>
         <FaqList items={FAQS} />
       </section>
