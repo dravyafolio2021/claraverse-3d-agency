@@ -6,6 +6,7 @@ import { MetricsStrip } from '@/components/home/metrics-strip';
 import { WorkGrid } from '@/components/home/work-grid';
 import { IndustriesGrid } from '@/components/home/industries-grid';
 import { AiTeam } from '@/components/home/ai-team';
+import { StoreAssemble } from '@/components/about/about-experience';
 import { ServicesList } from '@/components/home/services-list';
 import { ProcessStepper } from '@/components/home/process-stepper';
 import { StackCarousel } from '@/components/home/stack-carousel';
@@ -40,6 +41,7 @@ export default function Home() {
       <MetricsStrip />
       <WorkGrid />
       <IndustriesGrid />
+      <StoreAssemble />
       <AiTeam />
       <ServicesList />
       <ProcessStepper />

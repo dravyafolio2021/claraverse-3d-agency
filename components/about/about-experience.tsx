@@ -198,7 +198,7 @@ function Store({ live }: { live?: boolean }) {
       {/* hero */}
       <div className="xp-part absolute inset-x-0 top-[13%] h-[45%] overflow-hidden bg-[#ECE6DA]" style={part(0.06, 0.24, '36vw', '-26svh', '12deg')}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-right" />
+        <img src="/store/hero.webp" alt="" width={1200} height={675} className="absolute inset-0 h-full w-full object-cover object-[78%_18%]" />
         <div className="relative z-[1] flex h-full w-[50%] flex-col justify-center gap-[6%] pl-[6%]">
           <span className="text-[clamp(8px,0.9vw,10px)] font-semibold tracking-[0.14em] text-forest uppercase">New · Festive edit</span>
           <b className="font-display text-[clamp(13px,2.1vw,23px)] leading-[1.02] tracking-[-0.06em] text-ink">Handwoven for every celebration.</b>
@@ -239,13 +239,13 @@ function Store({ live }: { live?: boolean }) {
   );
 }
 
-function Assemble() {
+export function StoreAssemble() {
   const s = useScene(BUILD.length);
   return (
     <Scene scene={s} screens={4} label="We build the store" className="bg-ink text-paper">
       <div className="mx-auto grid h-full max-w-page grid-rows-[auto_1fr] items-center gap-6 px-4 pt-[100px] pb-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-rows-1 lg:gap-12 lg:pt-[84px]">
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Eyebrow light>01 · WE BUILD THE STORE</Eyebrow>
+          <Eyebrow light>WE BUILD THE STORE</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">Every piece, <span className="text-sage">built to sell.</span></h2>
           <ol className="m-0 hidden list-none flex-col p-0 sm:flex">
             {BUILD.map((b, i) => {
@@ -351,7 +351,7 @@ function LiveStore() {
   );
 }
 
-function Agents() {
+export function LiveAgents() {
   const s = useScene(AGENTS.length);
   const a = AGENTS[s.step];
   return (
@@ -387,6 +387,62 @@ function Agents() {
   );
 }
 
+/* ---------- Our story ---------- */
+
+const STORY = [
+  { big: '2023', label: 'Where it began', title: 'Started in Mumbai.', body: 'Claraverse began on 28 January 2023 with one job: build Shopify stores that Indian D2C brands are proud of, and that actually sell.' },
+  { big: '₹10K+', label: 'Who we build for', title: 'From first sales to million-dollar stores.', body: 'We have worked with stores doing ₹10,000 a month and with brands selling millions a year. Same care, same team, at every stage.' },
+  { big: '3', label: 'Where we work', title: 'India, the US and Europe.', body: 'Half our clients are in India, the rest across the US and Europe. We work on your time zone.' },
+  { big: 'Now', label: 'What we build next', title: '3D stores, run by AI agents.', body: 'We pair immersive Shopify stores with an AI team that handles the daily running, while our people stay accountable for the result.' },
+];
+
+function Story() {
+  const s = useScene(STORY.length);
+  const cur = STORY[s.step];
+  return (
+    <Scene scene={s} screens={4} label="Our story" className="bg-paper text-ink">
+      <div className="mx-auto grid h-full max-w-page content-center gap-8 px-4 pt-[90px] pb-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        <div className="flex flex-col gap-4">
+          <Eyebrow>01 · OUR STORY</Eyebrow>
+          <div className="relative h-[clamp(88px,16vw,200px)]">
+            {STORY.map((st, i) => (
+              <span
+                key={st.big}
+                aria-hidden={i !== s.step}
+                className="absolute inset-0 font-display text-[clamp(64px,13vw,180px)] leading-[0.95] font-semibold tracking-[-0.07em] whitespace-nowrap text-ink transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
+                style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -40 : 40}px)`, filter: i === s.step ? 'none' : 'blur(6px)' }}
+              >
+                {st.big}
+              </span>
+            ))}
+          </div>
+          <div className="flex gap-2" aria-hidden="true">
+            {STORY.map((st, i) => (
+              <span key={st.big} className="h-1 flex-1 overflow-hidden rounded-full bg-line">
+                <span className="block h-full rounded-full bg-ink transition-[width] duration-500" style={{ width: i <= s.step ? '100%' : '0%' }} />
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="relative min-h-[220px]" aria-live="polite">
+          {STORY.map((st, i) => (
+            <div
+              key={st.title}
+              className="absolute inset-0 flex flex-col gap-3 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
+              style={{ opacity: i === s.step ? 1 : 0, transform: i === s.step ? 'none' : `translateY(${i < s.step ? -24 : 24}px)`, pointerEvents: i === s.step ? 'auto' : 'none' }}
+            >
+              <p className="m-0 text-[12px] font-semibold tracking-[0.14em] text-forest uppercase">{st.label}</p>
+              <h2 className="m-0 font-display text-[clamp(26px,3.4vw,44px)] leading-[1.04] font-semibold tracking-[-0.055em] text-balance">{st.title}</h2>
+              <p className="m-0 max-w-[480px] text-[16px] leading-relaxed text-muted">{st.body}</p>
+            </div>
+          ))}
+          <span className="sr-only">{cur.title}</span>
+        </div>
+      </div>
+    </Scene>
+  );
+}
+
 /* ---------- 4. Control ---------- */
 
 const PROMISES = ['Fixed scope. Fixed price.', 'One project lead.', 'A demo every week.', 'You own everything.'];
@@ -402,7 +458,7 @@ function Control() {
     <Scene scene={s} screens={3.5} label="You stay in control" className="bg-paper text-ink">
       <div className="mx-auto grid h-full max-w-page content-center gap-10 px-4 pt-[90px] pb-6 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="flex flex-col gap-5">
-          <Eyebrow>03 · YOU STAY IN CONTROL</Eyebrow>
+          <Eyebrow>02 · HOW WE WORK WITH YOU</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.6vw,48px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Agents do the work. <span className="text-sage">You make the calls.</span>
           </h2>
@@ -471,8 +527,7 @@ export function AboutExperience() {
   return (
     <>
       <Enter />
-      <Assemble />
-      <Agents />
+      <Story />
       <Control />
     </>
   );
