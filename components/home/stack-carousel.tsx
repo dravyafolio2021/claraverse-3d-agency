@@ -16,14 +16,14 @@ function Mark({ k }: { k: LogoKey | 'mail' }) {
   if (k === 'mail') {
     // Generic email-and-SMS mark (no official icon in the set).
     return (
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#071009" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="3" />
         <path d="M3.5 7l8.5 6 8.5-6" />
       </svg>
     );
   }
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill={LOGOS[k].color} aria-hidden="true">
       <path d={LOGOS[k].d} />
     </svg>
   );
@@ -34,11 +34,9 @@ function Set({ hidden }: { hidden?: boolean }) {
     <ul className="mq-set m-0 list-none p-0" aria-hidden={hidden || undefined}>
       {PLATFORMS.map((p) => (
         <li key={p.name} className="mq-item">
-          <span className="flex gap-2">
+          <span className="flex h-10 items-center gap-4">
             {p.logos.map((k) => (
-              <span key={k} className="mq-logo">
-                <Mark k={k} />
-              </span>
+              <Mark key={k} k={k} />
             ))}
           </span>
           <span className="flex flex-col gap-2">
