@@ -5,6 +5,9 @@ import { PageShell } from '@/components/site/page-shell';
 import { ExpertCta, FeaturedProject, HeroActions, LaunchSteps, LinkRows, NumberedCards, Reasons, SectionHead, eyebrow } from '@/components/site/sector-blocks';
 import { PROJECT_MOCKS } from '@/components/work/project-mocks';
 import { BeautyExperience } from '@/components/industries/beauty-experience';
+import { FashionExperience } from '@/components/industries/fashion-experience';
+import { PetcareExperience } from '@/components/industries/petcare-experience';
+import { SupplementsExperience } from '@/components/industries/supplements-experience';
 import { OtherIndustries } from '@/components/industries/other-industries';
 import { getIndustryPage, industryPages } from '@/lib/industry-pages';
 import { industryHref } from '@/lib/site-data';
@@ -36,7 +39,7 @@ export default async function IndustryPageRoute({ params }: Props) {
   const p = getIndustryPage((await params).slug);
   if (!p) notFound();
   const others = industryPages.filter((o) => o.slug !== p.slug);
-  if (p.slug === 'beauty') return <BeautyPage p={p} others={others} />;
+  if (EXPERIENCES[p.slug]) return <ExperiencePage p={p} others={others} />;
 
   return (
     <PageShell>
@@ -127,12 +130,22 @@ export default async function IndustryPageRoute({ params }: Props) {
 }
 
 /** Beauty & personal care: the scroll-led industry experience, then the essentials. */
-function BeautyPage({ p, others }: { p: NonNullable<ReturnType<typeof getIndustryPage>>; others: typeof industryPages }) {
+const EXPERIENCES: Record<string, (props: { faqs: { q: string; a: string }[] }) => React.ReactNode> = {
+  beauty: BeautyExperience,
+  fashion: FashionExperience,
+  supplements: SupplementsExperience,
+  petcare: PetcareExperience,
+};
+
+function ExperiencePage({ p, others }: { p: NonNullable<ReturnType<typeof getIndustryPage>>; others: typeof industryPages }) {
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   return (
     <PageShell footerCta={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <BeautyExperience faqs={p.faqs} />
+      {(() => {
+        const X = EXPERIENCES[p.slug];
+        return <X faqs={p.faqs} />;
+      })()}
 
       <OtherIndustries current={p.name} others={others} />
     </PageShell>
