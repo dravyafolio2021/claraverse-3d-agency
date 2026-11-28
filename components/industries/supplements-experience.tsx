@@ -489,7 +489,7 @@ function Loop() {
             const a = (i / LOOP.length) * 2 * Math.PI - Math.PI / 2;
             const on = i <= s.step;
             return (
-              <span key={l.day} className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1" style={{ left: `${50 + 42 * Math.cos(a)}%`, top: `${50 + 42 * Math.sin(a)}%` }}>
+              <span key={l.day} className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1" style={{ left: `${(50 + 42 * Math.cos(a)).toFixed(2)}%`, top: `${(50 + 42 * Math.sin(a)).toFixed(2)}%` }}>
                 <span className={cn('flex size-11 items-center justify-center rounded-full border-2 text-[10.5px] font-bold transition-colors duration-500', on ? 'border-lime bg-lime text-ink' : 'border-white/20 bg-[#0B1A0B] text-paper')}>{l.day.replace('Day ', 'D')}</span>
               </span>
             );

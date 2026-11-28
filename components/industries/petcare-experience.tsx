@@ -48,25 +48,44 @@ function Bag({ level, className }: { level: number; className?: string }) {
 /* ---------- 1. Hero: the bag empties, the reorder is already on its way ---------- */
 
 const GAUGE = [
-  { days: 30, note: 'A fresh 6 kg bag' },
-  { days: 21, note: 'Bruno is eating 320 g a day' },
-  { days: 12, note: 'About two weeks left' },
-  { days: 5, note: 'Reorder sent to you on WhatsApp' },
-  { days: 3, note: 'Approved. Arrives Thursday' },
+  { days: 30, note: 'A fresh 6 kg bag, just opened', ship: 0 },
+  { days: 21, note: 'Bruno eats about 320 g a day', ship: 0 },
+  { days: 12, note: 'Under two weeks left', ship: 0 },
+  { days: 5, note: 'Reorder sent to you on WhatsApp', ship: 1 },
+  { days: 3, note: 'Approved. On its way', ship: 2 },
+  { days: 30, note: 'Delivered before the last scoop', ship: 3 },
 ];
+const SHIP = ['Reminder', 'Approved', 'On the way', 'Delivered'];
+
+function Ring({ level }: { level: number }) {
+  const r = 47;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg viewBox="0 0 100 100" className="absolute -inset-[7%] h-[114%] w-[114%] -rotate-90" aria-hidden="true">
+      <circle cx="50" cy="50" r={r} fill="none" stroke="#EFE3C4" strokeWidth="2.4" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke={level < 0.25 ? '#C2552B' : '#C98F3E'} strokeWidth="2.4" strokeLinecap="round" strokeDasharray={`${c * level} ${c}`} style={{ transition: 'stroke-dasharray .7s cubic-bezier(.2,.7,.2,1), stroke .4s' }} />
+      {Array.from({ length: 30 }, (_, i) => {
+        const a = (i / 30) * 2 * Math.PI;
+        return <circle key={i} cx={(50 + 51.5 * Math.cos(a)).toFixed(2)} cy={(50 + 51.5 * Math.sin(a)).toFixed(2)} r=".7" fill="#D9C79E" />;
+      })}
+    </svg>
+  );
+}
 
 function Hero() {
   const s = useScene(GAUGE.length);
   const g = GAUGE[s.step];
+  const low = g.days <= 5 && g.ship < 3;
   return (
-    <Scene scene={s} screens={2.4} label="Petcare" className="bg-paper">
+    <Scene scene={s} screens={2.8} label="Petcare" className="bg-paper">
       <div className="xp-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
-      <div className="relative mx-auto flex h-full max-w-page flex-col items-center gap-4 px-4 pt-[104px] pb-6 text-center lg:gap-5 lg:pt-[112px]">
+      <div className="pointer-events-none absolute bottom-[-20%] left-1/2 size-[min(120vw,1100px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#F6DD9266,transparent_62%)]" aria-hidden="true" />
+      <div className="relative mx-auto flex h-full max-w-page flex-col items-center gap-4 px-4 pt-[100px] pb-5 text-center lg:gap-5 lg:pt-[108px]">
         <Eyebrow>INDUSTRIES · PETCARE</Eyebrow>
-        <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+        <h1 className="m-0 max-w-[1100px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
           Keep every bowl <span style={{ color: '#B5771F' }}>full.</span>
         </h1>
-        <p className="m-0 max-w-[580px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for pet food, treats and care brands, built around each pet: profiles, the right portions, and reorders that arrive before the bag runs out.</p>
+        <p className="m-0 max-w-[560px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for pet food, treats and care brands. Built around each pet, with reorders that arrive before the bag runs out.</p>
         <div className="flex flex-wrap justify-center gap-2.5">
           <StartProjectButton source="industry-petcare-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
             Plan my pet store <ArrowIcon className="text-lime" />
@@ -75,25 +94,71 @@ function Hero() {
             Free store audit
           </a>
         </div>
-        <div className="relative mt-3 flex min-h-0 w-full max-w-[900px] flex-1 items-start justify-center">
-          <div className="relative aspect-square h-full max-h-[440px]">
-            <span className="absolute top-[-5%] left-1/2 size-[12%] -translate-x-1/2 rounded-full border-[6px] border-[#C9A25A]" aria-hidden="true" />
-            <div className="pc-swing absolute inset-0 overflow-hidden rounded-full border-[10px] border-[#F6DD92] shadow-[0_30px_70px_rgba(120,80,20,.25)]">
+
+        <div className="relative mt-8 grid min-h-0 w-full flex-1 grid-cols-1 items-start lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
+          {/* Pet passport */}
+          <div className="hidden justify-end lg:flex" aria-hidden="true">
+            <div className="w-[260px] overflow-hidden rounded-[22px] bg-surface text-left shadow-[0_24px_60px_rgba(120,80,20,.14)]">
+              <div className="flex items-center gap-2 px-4 py-3 text-paper" style={{ background: NAVY }}>
+                <Paw className="size-4 text-[#F6DD92]" />
+                <b className="text-[12px] tracking-[0.12em]">PET PROFILE</b>
+                <span className="ml-auto rounded-chip bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold">Verified</span>
+              </div>
+              <div className="flex flex-col gap-2.5 p-4">
+                <span className="flex items-baseline justify-between">
+                  <b className="font-display text-[24px] tracking-[-0.05em]">Bruno</b>
+                  <span className="text-[12px] text-muted">4 yrs · 28 kg</span>
+                </span>
+                {[['Breed', 'Golden retriever'], ['Food', 'Adult kibble, 6 kg'], ['Avoids', 'Chicken'], ['Birthday', '14 March']].map(([k, v]) => (
+                  <span key={k} className="flex justify-between border-t border-line pt-2 text-[12.5px]">
+                    <span className="text-muted">{k}</span>
+                    <b>{v}</b>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* The tag and its food ring */}
+          <div className="relative mx-auto aspect-square h-[min(34svh,300px)] sm:h-[min(40svh,380px)] lg:h-[min(calc(100svh-500px),400px)]">
+            <span className="absolute top-[-13%] left-1/2 size-[13%] -translate-x-1/2 rounded-full border-[5px] border-[#C9A25A]" aria-hidden="true" />
+            <Ring level={g.days / 30} />
+            <div className="pc-swing absolute inset-[3%] overflow-hidden rounded-full border-[8px] border-[#F6DD92] shadow-[0_30px_70px_rgba(120,80,20,.25)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/work/photos/fetch.webp" alt="A golden retriever next to a full food bowl" width={1200} height={1200} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             </div>
-          </div>
-          <span className="absolute top-[12%] right-0 hidden items-center gap-2 rounded-chip bg-surface py-1.5 pr-3.5 pl-1.5 shadow-[0_14px_40px_rgba(7,16,9,.12)] md:flex lg:right-[4%]" aria-hidden="true">
-            <span className="flex size-7 items-center justify-center rounded-full text-paper" style={{ background: NAVY }}><Paw className="size-4" /></span>
-            <b className="text-[12.5px]">Bruno · Golden retriever · 28 kg</b>
-          </span>
-          <div className="absolute bottom-0 left-0 flex w-[min(320px,100%)] items-center gap-4 rounded-[22px] bg-surface p-4 text-left shadow-[0_24px_60px_rgba(7,16,9,.14)] md:bottom-[10%] lg:left-[2%]" aria-live="polite">
-            <Bag level={g.days / 30} className="h-[80px] w-auto shrink-0" />
-            <span className="flex min-w-0 flex-col gap-1">
-              <span className="text-[10.5px] font-bold tracking-[0.1em] uppercase" style={{ color: '#B5771F' }}>Bruno’s food</span>
-              <b className="font-display text-[22px] leading-none tracking-[-0.04em] tabular-nums">{g.days} days left</b>
-              <span className={cn('text-[12.5px] leading-snug', s.step >= 3 ? 'font-semibold text-ink' : 'text-muted')}>{g.note}</span>
+            <span className={cn('absolute -bottom-[6%] left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-chip py-1.5 pr-4 pl-1.5 whitespace-nowrap shadow-[0_14px_34px_rgba(7,16,9,.18)] transition-colors duration-500', low ? 'bg-[#C2552B] text-paper' : 'bg-ink text-paper')} aria-live="polite">
+              <Bag level={g.days / 30} className="h-7 w-auto" />
+              <b className="text-[13px] tabular-nums">{g.days} days of food left</b>
             </span>
+          </div>
+
+          {/* Autoship */}
+          <div className="hidden lg:flex" aria-hidden="true">
+            <div className="w-[270px] rounded-[22px] bg-surface p-4 text-left shadow-[0_24px_60px_rgba(120,80,20,.14)]">
+              <span className="flex items-center justify-between">
+                <b className="text-[12px] tracking-[0.12em] text-muted">AUTOSHIP</b>
+                <span className={cn('rounded-chip px-2 py-0.5 text-[10.5px] font-bold transition-colors duration-500', g.ship === 3 ? 'bg-lime text-ink' : g.ship ? 'bg-[#FBF1DC] text-[#B5771F]' : 'bg-mint text-forest')}>{g.ship === 3 ? 'Delivered' : g.ship ? 'In progress' : 'Every 25 days'}</span>
+              </span>
+              <b className="mt-2 block text-[15px] leading-snug">{g.note}</b>
+              <div className="relative mt-4 mb-1 h-8">
+                <span className="absolute top-1/2 right-2 left-2 h-[3px] -translate-y-1/2 rounded-full bg-line" />
+                <span className="absolute top-1/2 left-2 h-[3px] -translate-y-1/2 rounded-full transition-[width] duration-700" style={{ width: `calc(${(g.ship / 3) * 100}% - 16px)`, background: '#C98F3E' }} />
+                {SHIP.map((x, i) => (
+                  <span key={x} className={cn('absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-500', i <= g.ship && s.step >= 3 ? 'border-[#C98F3E] bg-[#C98F3E]' : 'border-line-strong bg-surface')} style={{ left: `calc(8px + ${(i / 3) * 100}% - ${(i / 3) * 16}px)` }} />
+                ))}
+                <span className="absolute -top-3 -translate-x-1/2 transition-[left] duration-700" style={{ left: `calc(8px + ${(g.ship / 3) * 100}% - ${(g.ship / 3) * 16}px)`, opacity: s.step >= 3 ? 1 : 0.25 }}>
+                  <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 3h14v10H1zM15 6h5l4 4v3h-9z" fill={NAVY} /><circle cx="6" cy="14" r="2.6" fill="#F6DD92" stroke={NAVY} strokeWidth="1.4" /><circle cx="19" cy="14" r="2.6" fill="#F6DD92" stroke={NAVY} strokeWidth="1.4" /></svg>
+                </span>
+              </div>
+              <span className="mt-1 flex justify-between text-[10.5px] font-semibold text-muted">
+                {SHIP.map((x, i) => <span key={x} className={cn(i <= g.ship && s.step >= 3 && 'text-ink')}>{x}</span>)}
+              </span>
+              <span className={cn('mt-3 flex items-center gap-2 rounded-[12px] bg-paper p-2 text-[12px] transition-opacity duration-500', s.step >= 4 ? 'opacity-100' : 'opacity-0')}>
+                <span className="flex size-6 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
+                Dental chews added · ₹349
+              </span>
+            </div>
           </div>
         </div>
       </div>
