@@ -879,11 +879,23 @@ export const servicePages: ServicePage[] = [
       },
       {
         "q": "What does Shopify Plus cost?",
-        "a": "Shopify Plus starts from $2,300 a month on Shopify’s current pricing, with fees based on volume."
+        "a": "In the US, Shopify lists Plus from $2,300 a month on a 3-year term, or $2,500 a month on a 1-year term. Prices differ by region, higher-volume brands may pay a variable platform fee, and using a payment provider other than Shopify Payments adds 0.20% per transaction."
       },
       {
         "q": "Can you upgrade my existing store?",
-        "a": "Yes. Most upgrades keep your current store and add Plus features on top."
+        "a": "Yes. Upgrading keeps your current store, products, orders and customers live, and adds Plus features on top."
+      },
+      {
+        "q": "What happens to our Shopify Scripts?",
+        "a": "Shopify Scripts stopped running on 30 June 2026 and have been replaced by Shopify Functions. If your discounts, shipping or payment rules relied on Scripts, we rebuild that logic as Functions."
+      },
+      {
+        "q": "Do I need Plus for B2B?",
+        "a": "Not always. Since April 2026 core B2B tools are on every Shopify plan. Plus adds unlimited catalogs for customer-specific pricing, direct catalog assignment, and partial payments and deposits."
+      },
+      {
+        "q": "How long does a Plus project take?",
+        "a": "An upgrade with checkout and B2B setup often takes a few weeks. A migration from another platform or a headless build takes longer. You get a fixed timeline and price after the review."
       }
     ]
   },

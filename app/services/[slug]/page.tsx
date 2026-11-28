@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowIcon } from '@/components/brand';
 import { SERVICE_VISUALS } from '@/components/services/service-visuals';
+import { PlusExperience } from '@/components/services/plus-experience';
 import { ThreeDExperience } from '@/components/services/three-d-experience';
 import { FaqList } from '@/components/site/faq-list';
 import { PageShell } from '@/components/site/page-shell';
@@ -52,12 +53,12 @@ export default async function ServicePageRoute({ params }: Props) {
   const more = services.filter((s) => s.group === link.group && s.slug !== p.slug);
   const cases = ['indian-supplement-brand', 'weavers2buyers'].map((s) => getProject(s)!);
 
-  if (p.slug === '3d-shopify-stores') {
+  if (p.slug === '3d-shopify-stores' || p.slug === 'shopify-plus') {
     const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
     return (
       <PageShell footerCta={false}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-        <ThreeDExperience included={p.included} faqs={p.faqs} />
+        {p.slug === 'shopify-plus' ? <PlusExperience faqs={p.faqs} projects={cases} /> : <ThreeDExperience included={p.included} faqs={p.faqs} />}
         {more.length ? (
           <section className={`${wrap} pt-[clamp(88px,11vw,144px)] flex flex-col gap-[18px]`}>
             <p className={eyebrow}>MORE IN {link.group.toUpperCase()}</p>
