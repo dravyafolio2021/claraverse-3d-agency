@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowIcon } from '@/components/brand';
 import { SERVICE_VISUALS } from '@/components/services/service-visuals';
+import { ThreeDExperience } from '@/components/services/three-d-experience';
 import { FaqList } from '@/components/site/faq-list';
 import { PageShell } from '@/components/site/page-shell';
 import { ExpertCta, HeroActions, LaunchSteps, NumberedCards, SectionHead, eyebrow } from '@/components/site/sector-blocks';
@@ -50,6 +51,31 @@ export default async function ServicePageRoute({ params }: Props) {
   const link = services.find((s) => s.slug === p.slug)!;
   const more = services.filter((s) => s.group === link.group && s.slug !== p.slug);
   const cases = ['indian-supplement-brand', 'weavers2buyers'].map((s) => getProject(s)!);
+
+  if (p.slug === '3d-shopify-stores') {
+    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+    return (
+      <PageShell footerCta={false}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <ThreeDExperience included={p.included} faqs={p.faqs} />
+        {more.length ? (
+          <section className={`${wrap} pt-[clamp(88px,11vw,144px)] flex flex-col gap-[18px]`}>
+            <p className={eyebrow}>MORE IN {link.group.toUpperCase()}</p>
+            <div className="id-others">
+              {more.map((m) => (
+                <Link key={m.slug} href={serviceHref(m.slug)} className="id-other">
+                  <span className="font-display text-[18px] font-semibold tracking-[-0.045em]">{m.name}</span>
+                  <span className="id-go">
+                    <ArrowIcon />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
