@@ -7,6 +7,7 @@ import { StartProjectButton } from '@/components/site/lead-drawer';
 import { serviceHref } from '@/lib/site-data';
 import { cn } from '@/lib/utils';
 import { Audit, Check, Packages, Questions, type Pkg } from './industry-kit';
+import '@/components/about/about-exp.css';
 import './industry-exp.css';
 
 const IMG = (n: string) => `/industries/fashion/${n}.webp`;
@@ -25,18 +26,32 @@ function Hero() {
   return (
     <Scene scene={s} screens={2.6} label="Fashion and apparel" className="bg-paper">
       <div className="fx-hero absolute inset-0">
-        <div className="fx-copy relative z-[2] mx-auto flex h-full max-w-page flex-col justify-start gap-5 px-4 pt-[104px] lg:justify-center lg:pt-[60px]">
+        <div className="xp-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
+        <div className="fx-copy relative z-[2] mx-auto flex max-w-page flex-col items-center gap-4 px-4 pt-[104px] text-center lg:gap-5 lg:pt-[112px]">
           <Eyebrow>INDUSTRIES · FASHION & APPAREL</Eyebrow>
-          <h1 className="m-0 max-w-[600px] font-display text-[clamp(36px,5.2vw,76px)] lg:max-w-[min(600px,48vw)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+          <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
             Collections that sell out, <span style={{ color: RUST }}>not sit out.</span>
           </h1>
-          <p className="m-0 max-w-[min(460px,46vw)] text-[clamp(15px,1.4vw,18px)] leading-relaxed text-muted max-lg:max-w-[460px]">Shopify stores for fashion and ethnic wear labels, built for drops, sizes and complete looks. Scroll to step into the lookbook.</p>
-          <div className="flex flex-wrap gap-2" aria-hidden="true">
-            {['Drops & waitlists', 'Size & fit', 'Shop the look', 'COD & exchanges'].map((t) => (
-              <span key={t} className="rounded-chip border border-line bg-surface px-3 py-1.5 text-[12.5px] font-semibold text-forest">{t}</span>
-            ))}
+          <p className="m-0 max-w-[560px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for fashion and ethnic wear labels, built for drops, sizes and complete looks.</p>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            <StartProjectButton source="industry-fashion-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
+              Plan my fashion store <ArrowIcon className="text-lime" />
+            </StartProjectButton>
+            <a href="#fashion-audit" className="hidden min-h-12 items-center sm:inline-flex rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
+              Free store audit
+            </a>
           </div>
         </div>
+        {[
+          { t: 'Drop · Fri 7 pm', x: '6%', y: '30%' },
+          { t: 'Your size · M', x: '84%', y: '26%' },
+          { t: 'Shop the look', x: '8%', y: '56%' },
+          { t: 'Exchange, not refund', x: '80%', y: '52%' },
+        ].map((c, i) => (
+          <span key={c.t} className="fx-copy xp-float absolute z-[1] hidden rounded-chip border border-line bg-surface px-3.5 py-2 text-[12.5px] font-semibold whitespace-nowrap text-forest shadow-[0_14px_40px_rgba(7,16,9,0.08)] xl:block" style={{ left: c.x, top: c.y, animationDelay: `${-i * 1.3}s` }} aria-hidden="true">
+            {c.t}
+          </span>
+        ))}
         <div className="fx-frame absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={IMG('look')} alt="" width={1600} height={1067} fetchPriority="high" className="fx-look absolute inset-0 h-full w-full object-cover" />
@@ -54,7 +69,7 @@ function Hero() {
               </span>
             ))}
           </div>
-          <div className="fx-bar absolute inset-x-0 bottom-[4svh] mx-auto flex w-[min(520px,calc(100%-32px))] lg:right-auto lg:left-[max(16px,calc((100vw-1200px)/2+16px))] lg:mx-0 items-center gap-3 rounded-[20px] bg-surface/95 p-2.5 pl-4 text-ink shadow-[0_20px_60px_rgba(0,0,0,.3)] backdrop-blur">
+          <div className="fx-bar absolute inset-x-0 bottom-[4svh] mx-auto flex w-[min(520px,calc(100%-32px))] items-center gap-3 rounded-[20px] bg-surface/95 p-2.5 pl-4 text-ink shadow-[0_20px_60px_rgba(0,0,0,.3)] backdrop-blur lg:right-auto lg:left-[max(16px,calc((100vw-1200px)/2+16px))] lg:mx-0">
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-[11px] font-bold tracking-[0.1em] uppercase" style={{ color: RUST }}>Shop the look</span>
               <b className="truncate text-[14px]">The Courtyard set · 3 pieces · ₹6,480</b>
@@ -70,49 +85,71 @@ function Hero() {
 /* ---------- 2. Drop day ---------- */
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+const STOCK = [
+  [40, 60, 80, 70, 40],
+  [40, 60, 80, 70, 40],
+  [28, 42, 30, 22, 30],
+  [9, 14, 0, 0, 12],
+  [6, 10, 0, 40, 8],
+];
 const DROP = [
-  { t: 'Mon', title: 'Teaser reel goes out', note: 'Creators post the first look', pos: 'xl:left-0 xl:top-[8%]' },
-  { t: 'Wed', title: 'Waitlist opens', note: 'Early access for the list', pos: 'xl:right-0 xl:top-[14%]' },
-  { t: 'Fri 7:00 pm', title: 'The drop goes live', note: 'Store stays fast under load', pos: 'xl:left-[2%] xl:top-[50%]' },
-  { t: 'Fri 7:40 pm', title: 'M and L sell out', note: '“Notify me” replaces the button', pos: 'xl:right-[2%] xl:top-[52%]' },
-  { t: 'Sat', title: 'L is back in stock', note: 'Waitlist gets it first', pos: 'xl:left-[8%] xl:bottom-[4%]' },
+  { t: 'Mon', title: 'The teaser goes out', note: 'Creators post the first look. The waitlist opens.' },
+  { t: 'Wed', title: 'The waitlist fills up', note: 'Early access for everyone on the list.' },
+  { t: 'Fri 7:00 pm', title: 'The drop goes live', note: 'The store stays fast when everyone arrives at once.' },
+  { t: 'Fri 7:40 pm', title: 'M and L sell out', note: '“Notify me” replaces the button. Nobody hits a dead end.' },
+  { t: 'Sat', title: 'L is back in stock', note: 'The waitlist hears first, on WhatsApp.' },
 ];
 
 function DropPhone({ step }: { step: number }) {
   const live = step >= 2;
-  const soldOut = (z: string) => step === 3 && (z === 'M' || z === 'L') ? true : step >= 4 && z === 'M';
+  const stock = STOCK[step];
   return (
-    <div className="relative mx-auto flex h-full max-h-[540px] w-auto flex-col overflow-hidden rounded-[34px] border-[7px] border-ink bg-surface shadow-[0_40px_90px_rgba(7,16,9,.25)]" style={{ aspectRatio: '9 / 18.5' }}>
-      <div className="relative min-h-0 flex-1">
+    <div className="relative mx-auto flex h-full w-auto flex-col overflow-hidden rounded-[34px] border-[7px] border-ink bg-surface shadow-[0_40px_90px_rgba(7,16,9,.25)]" style={{ aspectRatio: '9 / 18.5' }}>
+      <div className="relative h-[30%] shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG('drop')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover" />
-        <span className={cn('absolute top-3 left-3 rounded-chip px-2.5 py-1 text-[11px] font-bold transition-colors duration-500', live ? 'bg-lime text-ink' : 'bg-ink text-paper')}>{live ? 'LIVE NOW' : step === 1 ? 'EARLY ACCESS' : 'DROPS FRIDAY'}</span>
-        <div className={cn('absolute inset-x-3 top-12 flex items-center gap-2.5 rounded-[14px] bg-surface/95 p-2.5 text-ink shadow-lg transition-[opacity,translate] duration-500', step >= 4 ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0')}>
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-[#25D366] text-white">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" /></svg>
+        <img src={IMG('drop')} alt="" width={900} height={900} className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+        <div className={cn('absolute inset-x-2.5 top-2.5 flex items-center gap-2 rounded-[12px] bg-surface/95 p-2 text-ink shadow-lg transition-[opacity,translate] duration-500', step >= 4 ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0')}>
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-[8px] bg-[#25D366] text-white">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" /></svg>
           </span>
-          <span className="text-[11.5px] leading-snug"><b>Your size L is back.</b> Reserved for the waitlist till Sunday.</span>
+          <span className="text-[10.5px] leading-snug"><b>Your size L is back.</b> Held for you till Sunday.</span>
         </div>
       </div>
-      <div className="flex flex-col gap-2.5 p-3.5">
+      <div className={cn('flex items-center justify-between px-3.5 py-2.5 transition-colors duration-500', live ? 'bg-lime text-ink' : 'bg-ink text-paper')}>
+        <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.08em]">
+          {live ? <span className="size-2 animate-pulse rounded-full bg-[#D92D20]" /> : null}
+          {live ? 'LIVE NOW' : step === 1 ? 'EARLY ACCESS SOON' : 'DROPS FRIDAY'}
+        </span>
+        <span className="text-[11px] font-semibold tabular-nums">{live ? (step >= 4 ? 'Restocked' : step === 3 ? '3,980 shopping' : '2,140 shopping') : step === 1 ? '1,240 on the list' : '320 on the list'}</span>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <b className="text-[14px] leading-tight">Indigo block-print kurta</b>
+          <b className="text-[13.5px] leading-tight">Indigo block-print kurta</b>
           <span className="text-[13px] font-semibold">₹2,890</span>
         </div>
         {live ? (
-          <div className="flex gap-1.5">
-            {SIZES.map((z) => (
-              <span key={z} className={cn('flex h-8 flex-1 items-center justify-center rounded-[9px] border text-[12px] font-bold transition-colors duration-500', soldOut(z) ? 'border-line text-sage line-through' : z === 'S' ? 'border-ink bg-ink text-paper' : 'border-line-strong')}>{z}</span>
-            ))}
+          <div className="flex flex-1 flex-col justify-center gap-2.5">
+            {SIZES.map((z, i) => {
+              const n = stock[i];
+              return (
+                <span key={z} className="grid grid-cols-[26px_minmax(0,1fr)_56px] items-center gap-2 text-[12px]">
+                  <b className={cn(n === 0 && 'text-sage line-through')}>{z}</b>
+                  <span className="h-2.5 overflow-hidden rounded-full bg-paper">
+                    <span className="block h-full rounded-full transition-[width] duration-700" style={{ width: `${(n / 80) * 100}%`, background: n === 0 ? 'transparent' : n < 15 ? RUST : '#80BF24' }} />
+                  </span>
+                  <span className={cn('text-right font-semibold tabular-nums', n === 0 ? 'text-error' : n < 15 ? '' : 'text-muted')} style={n > 0 && n < 15 ? { color: RUST } : undefined}>{n === 0 ? 'Sold out' : n < 15 ? `${n} left` : 'In stock'}</span>
+                </span>
+              );
+            })}
           </div>
         ) : (
-          <div className="flex h-8 items-center justify-between rounded-[9px] bg-paper px-3 text-[12px] font-semibold tabular-nums">
-            <span>{step === 1 ? 'Opens for you in' : 'Drops in'}</span>
-            <span>{step === 1 ? '00 : 28 : 14' : '2d : 14h : 22m'}</span>
+          <div className="flex flex-1 flex-col items-center justify-center gap-1 rounded-[14px] bg-paper py-3">
+            <span className="text-[10.5px] font-semibold text-muted">{step === 1 ? 'Early access opens in' : 'The drop opens in'}</span>
+            <b className="font-display text-[24px] leading-none tracking-[-0.04em] tabular-nums">{step === 1 ? '2d 14h 22m' : '4d 02h 11m'}</b>
           </div>
         )}
-        <span className={cn('flex h-10 items-center justify-center rounded-[11px] text-[13px] font-bold transition-colors duration-500', step === 3 ? 'bg-paper text-ink' : 'bg-lime text-ink')}>
-          {step === 0 ? 'Join the waitlist · 1,240 in' : step === 1 ? 'Shop before everyone' : step === 3 ? 'Notify me for M or L' : 'Add to bag'}
+        <span className={cn('mt-auto flex h-10 items-center justify-center gap-1.5 rounded-[11px] text-[13px] font-bold transition-colors duration-500', step === 3 ? 'bg-ink text-paper' : 'bg-lime text-ink')}>
+          {step === 0 ? 'Join the waitlist' : step === 1 ? <><Check /> You are on the list</> : step === 3 ? 'Notify me for M or L' : 'Add to bag'}
         </span>
       </div>
     </div>
@@ -121,34 +158,32 @@ function DropPhone({ step }: { step: number }) {
 
 function DropDay() {
   const s = useScene(DROP.length);
+  const d = DROP[s.step];
   return (
     <Scene scene={s} screens={3.6} label="Drop day" className="bg-[#F4EEE6] text-ink">
-      <div className="mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
-        <div className="flex flex-col gap-3 lg:gap-5">
+      <div className="mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        <div className="flex flex-col gap-3 lg:gap-6">
           <Eyebrow>01 · DROP DAY</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Drop day, <span style={{ color: RUST }}>without the crash.</span>
           </h2>
-          <p className="m-0 hidden max-w-[400px] text-[15px] leading-relaxed text-muted sm:block">Teasers, waitlists, early access and restock alerts, on a store that stays fast when everyone shows up at once.</p>
-          <div className="flex items-center gap-2.5 xl:hidden" aria-live="polite">
-            <span className="rounded-chip bg-ink px-2.5 py-1 text-[11px] font-bold text-lime">{DROP[s.step].t}</span>
-            <b className="text-[14px]">{DROP[s.step].title}</b>
+          <div className="flex flex-col gap-2 border-l-[3px] pl-4" style={{ borderColor: RUST }} aria-live="polite">
+            <div className="relative h-[clamp(34px,4.6vw,60px)]">
+              {DROP.map((x, i) => (
+                <span key={x.t} className="absolute inset-0 font-display text-[clamp(30px,4.4vw,58px)] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap transition-[opacity,translate] duration-500" style={{ color: RUST, opacity: i === s.step ? 1 : 0, translate: i === s.step ? '0 0' : `0 ${i < s.step ? -16 : 16}px` }}>
+                  {x.t}
+                </span>
+              ))}
+            </div>
+            <b className="text-[17px] lg:text-[19px]">{d.title}</b>
+            <span className="max-w-[400px] text-[14.5px] leading-relaxed text-muted">{d.note}</span>
           </div>
-          <div className="mt-2 hidden gap-1.5 lg:flex" aria-hidden="true">
-            {DROP.map((d, i) => <span key={d.t} className={cn('h-1 flex-1 rounded-full transition-colors duration-500', i <= s.step ? 'bg-ink' : 'bg-ink/10')} />)}
+          <div className="flex gap-1.5" aria-hidden="true">
+            {DROP.map((x, i) => <span key={x.t} className={cn('h-1 flex-1 rounded-full transition-colors duration-500', i <= s.step ? 'bg-ink' : 'bg-ink/10')} />)}
           </div>
         </div>
-        <div className="relative h-[min(64svh,540px)] lg:h-[min(72svh,600px)]">
-          <div className="absolute inset-0 flex justify-center">
-            <DropPhone step={s.step} />
-          </div>
-          {DROP.map((d, i) => (
-            <div key={d.t} className={cn('absolute hidden w-[184px] flex-col gap-1 rounded-[16px] border border-line bg-surface p-3 shadow-[0_18px_44px_rgba(7,16,9,.1)] transition-[opacity,translate,scale] duration-500 xl:flex', d.pos, i <= s.step ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-95 opacity-0', i < s.step && 'opacity-60')}>
-              <span className="self-start rounded-chip px-2 py-0.5 text-[10.5px] font-bold text-paper" style={{ background: i === s.step ? RUST : '#071009' }}>{d.t}</span>
-              <b className="text-[13.5px] leading-snug">{d.title}</b>
-              <span className="text-[12px] leading-snug text-muted">{d.note}</span>
-            </div>
-          ))}
+        <div className="flex h-[min(56svh,500px)] justify-center lg:h-[min(72svh,580px)]">
+          <DropPhone step={s.step} />
         </div>
       </div>
     </Scene>
