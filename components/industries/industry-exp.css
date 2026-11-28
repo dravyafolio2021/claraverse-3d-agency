@@ -38,6 +38,9 @@
 .sp-tick{animation:sp-tick 4.5s linear both}
 @keyframes sp-tick{from{width:0}to{width:100%}}
 .sp-orbit{rotate:calc(var(--p) * 360deg)}
+.pc-range{appearance:none;height:8px;border-radius:999px;background:#fff;outline:none}
+.pc-range::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#22304F;border:4px solid #F6DD92;cursor:grab}
+.pc-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#22304F;border:4px solid #F6DD92;cursor:grab}
 .pc-swing{animation:pc-swing 6s ease-in-out infinite;transform-origin:50% -4%}
 @keyframes pc-swing{0%,100%{rotate:-2deg}50%{rotate:2deg}}
 @media (prefers-reduced-motion:reduce){.pc-swing{animation:none}.bx-chat>*{animation:none}.bx-ring,.bx-face{animation:none}}

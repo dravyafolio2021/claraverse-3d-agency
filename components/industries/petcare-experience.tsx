@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eyebrow, Scene, useScene } from '@/components/about/about-experience';
 import { ArrowIcon } from '@/components/brand';
 import { StartProjectButton } from '@/components/site/lead-drawer';
@@ -168,215 +168,247 @@ function Hero() {
 
 /* ---------- 2. Pet profile builder ---------- */
 
+function DogFace({ stage }: { stage: number }) {
+  const senior = stage === 2;
+  const pup = stage === 0;
+  return (
+    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
+      <ellipse cx="46" cy="92" rx="26" ry="50" fill="#A86F33" transform="rotate(18 46 92)" />
+      <ellipse cx="154" cy="92" rx="26" ry="50" fill="#A86F33" transform="rotate(-18 154 92)" />
+      <circle cx="100" cy="96" r="62" fill="#D9A45B" />
+      <ellipse cx="100" cy="128" rx="38" ry="30" fill={senior ? '#EDE6DA' : '#F3D9A8'} />
+      {senior ? <><path d="M68 74q12-8 24 0" stroke="#EDE6DA" strokeWidth="6" strokeLinecap="round" fill="none" /><path d="M108 74q12-8 24 0" stroke="#EDE6DA" strokeWidth="6" strokeLinecap="round" fill="none" /></> : null}
+      <circle cx="78" cy="92" r={pup ? 10 : 8} fill="#22304F" /><circle cx="122" cy="92" r={pup ? 10 : 8} fill="#22304F" />
+      <circle cx="81" cy="89" r={pup ? 3.5 : 2.6} fill="#fff" /><circle cx="125" cy="89" r={pup ? 3.5 : 2.6} fill="#fff" />
+      <ellipse cx="100" cy="116" rx="13" ry="9" fill="#22304F" />
+      <path d="M100 125v8M88 134q12 10 24 0" stroke="#22304F" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <path d="M93 138q7 16 14 0z" fill="#E77F8B" />
+      <path d="M52 156q48 22 96 0l-4 12q-44 18-88 0z" fill={NAVY} />
+      <circle cx="100" cy="176" r="10" fill="#F6DD92" stroke="#C9A25A" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function CatFace({ stage }: { stage: number }) {
+  const senior = stage === 2;
+  const kit = stage === 0;
+  return (
+    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
+      <path d="M44 40l18 56 40-30z" fill="#D98B3F" /><path d="M156 40l-18 56-40-30z" fill="#D98B3F" />
+      <path d="M52 56l12 32 22-16z" fill="#F2B9A0" /><path d="M148 56l-12 32-22-16z" fill="#F2B9A0" />
+      <circle cx="100" cy="104" r="60" fill="#E6A15A" />
+      <path d="M86 52l4 18M100 48v20M114 52l-4 18" stroke="#C9783A" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="100" cy="132" rx="30" ry="22" fill={senior ? '#EDE6DA' : '#F7E2C4'} />
+      <ellipse cx="78" cy="100" rx={kit ? 11 : 9} ry={kit ? 12 : 10} fill="#7BAE4B" /><ellipse cx="122" cy="100" rx={kit ? 11 : 9} ry={kit ? 12 : 10} fill="#7BAE4B" />
+      <ellipse cx="78" cy="100" rx="2.6" ry="8" fill="#22304F" /><ellipse cx="122" cy="100" rx="2.6" ry="8" fill="#22304F" />
+      <path d="M94 120h12l-6 7z" fill="#E77F8B" />
+      <path d="M100 127v6M90 136q10 6 20 0" stroke="#22304F" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <path d="M40 120l34 6M40 134l34 2M160 120l-34 6M160 134l-34 2" stroke="#8A6A4A" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M58 160q42 18 84 0l-3 10q-39 14-78 0z" fill={NAVY} />
+      <circle cx="100" cy="176" r="9" fill="#F6DD92" stroke="#C9A25A" strokeWidth="2" />
+    </svg>
+  );
+}
+
 const PETS = {
-  dog: { weights: [5, 10, 20, 30, 40], ages: ['Puppy', 'Adult', 'Senior'], factor: [2.5, 1.6, 1.4], bag: 6, food: ['Puppy kibble', 'Adult kibble', 'Senior kibble'] },
-  cat: { weights: [3, 4, 5, 6, 7], ages: ['Kitten', 'Adult', 'Senior'], factor: [2.0, 1.2, 1.1], bag: 3, food: ['Kitten dry food', 'Adult dry food', 'Senior dry food'] },
+  dog: { weights: [5, 10, 20, 30, 40], ages: ['Puppy', 'Adult', 'Senior'], factor: [2.5, 1.6, 1.4], food: ['Puppy kibble', 'Adult kibble', 'Senior kibble'], extras: [['Dental chews', 349], ['Joint care', 599]] as [string, number][], name: 'Bruno' },
+  cat: { weights: [3, 4, 5, 6, 7], ages: ['Kitten', 'Adult', 'Senior'], factor: [2.0, 1.2, 1.1], food: ['Kitten dry food', 'Adult dry food', 'Senior dry food'], extras: [['Hairball treats', 249], ['Clumping litter', 449]] as [string, number][], name: 'Miso' },
 };
 
 function Profile() {
   const [kind, setKind] = useState<'dog' | 'cat'>('dog');
   const [w, setW] = useState(3);
   const [age, setAge] = useState(1);
+  const [name, setName] = useState('Bruno');
   const P = PETS[kind];
   const kg = P.weights[w];
   const grams = Math.round((70 * Math.pow(kg, 0.75) * P.factor[age]) / 3.6);
-  const days = Math.floor((P.bag * 1000) / grams);
-  const name = kind === 'dog' ? 'Bruno' : 'Miso';
+  const bag = kind === 'cat' ? 3 : kg >= 20 ? 12 : kg >= 10 ? 6 : 3;
+  const days = Math.floor((bag * 1000) / grams);
+  const price = kind === 'cat' ? 1290 : bag === 12 ? 3299 : bag === 6 ? 1799 : 999;
+  const who = name.trim() || P.name;
+  const size = kind === 'cat' ? 'Cat' : kg >= 30 ? 'Large breed' : kg >= 15 ? 'Medium breed' : 'Small breed';
+  const scale = 0.62 + (w / (P.weights.length - 1)) * 0.38;
+  const pick = (k: 'dog' | 'cat') => (setKind(k), setW(k === 'dog' ? 3 : 1), setName(PETS[k].name));
+
   return (
     <section aria-label="Pet profile" className="gutter mx-auto max-w-page py-[clamp(88px,11vw,144px)]">
-      <div className="grid overflow-hidden rounded-panel lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" style={{ background: WARM }}>
-        <div className="flex flex-col gap-5 p-[clamp(22px,4vw,48px)]">
+      <div className="mb-[clamp(24px,3.4vw,40px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+        <div className="flex flex-col gap-4">
           <Eyebrow>01 · PET PROFILES</Eyebrow>
-          <h2 className="m-0 font-display text-[clamp(26px,3.2vw,42px)] leading-[1.04] font-semibold tracking-[-0.055em]">
+          <h2 className="m-0 font-display text-[clamp(26px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Shop for the pet, <span className="text-sage">not the catalogue.</span>
           </h2>
-          <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-muted">1 · Who are we shopping for?</span>
-            <div className="flex gap-2" role="group" aria-label="Pet">
-              {(['dog', 'cat'] as const).map((k) => (
-                <button key={k} type="button" aria-pressed={kind === k} onClick={() => (setKind(k), setW(k === 'dog' ? 3 : 1))} className={cn('flex h-11 cursor-pointer items-center gap-2 rounded-chip border px-5 text-[14px] font-semibold capitalize transition-colors', kind === k ? 'border-ink bg-ink text-paper' : 'border-[#E5D3AE] bg-surface hover:border-ink')}>
-                  <Paw className="size-4" /> A {k}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-muted">2 · Weight</span>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Weight">
-              {P.weights.map((x, i) => (
-                <button key={x} type="button" aria-pressed={w === i} onClick={() => setW(i)} className={cn('h-10 w-16 cursor-pointer rounded-chip border text-[13px] font-semibold transition-colors', w === i ? 'border-ink bg-ink text-paper' : 'border-[#E5D3AE] bg-surface hover:border-ink')}>
-                  {x} kg
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col gap-2">
-            <span className="text-[12px] font-semibold text-muted">3 · Life stage</span>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Life stage">
-              {P.ages.map((x, i) => (
-                <button key={x} type="button" aria-pressed={age === i} onClick={() => setAge(i)} className={cn('h-10 cursor-pointer rounded-chip border px-4 text-[13px] font-semibold transition-colors', age === i ? 'border-ink bg-ink text-paper' : 'border-[#E5D3AE] bg-surface hover:border-ink')}>
-                  {x}
-                </button>
-              ))}
-            </div>
-          </div>
-          <StartProjectButton source="industry-petcare-profiles" className="mt-1 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper">
-            Want pet profiles on your store? <ArrowIcon size={14} className="text-lime" />
-          </StartProjectButton>
         </div>
-        <div className="flex items-center justify-center p-[clamp(16px,3vw,40px)] lg:pl-0">
-          <div className="w-full max-w-[420px] overflow-hidden rounded-[24px] bg-surface shadow-[0_30px_70px_rgba(120,80,20,.18)]" aria-live="polite">
-            <div className="flex items-center gap-3 px-5 py-4 text-paper" style={{ background: NAVY }}>
-              <span className="flex size-11 items-center justify-center rounded-full bg-[#F6DD92] text-[#22304F]"><Paw className="size-6" /></span>
-              <span className="flex flex-col">
-                <span className="text-[11px] font-semibold text-paper/70">Shopping for</span>
-                <b className="font-display text-[19px] tracking-[-0.04em]">{name} · {P.ages[age].toLowerCase()} · {kg} kg</b>
+        <p className="m-0 max-w-[380px] text-[15px] leading-relaxed text-muted">Every pet gets a profile. The store then shows the right food, the right portion and the right add-ons. Build one.</p>
+      </div>
+
+      <div className="grid overflow-hidden rounded-panel border border-[#EADBB8] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" style={{ background: WARM }}>
+        <div className="flex flex-col gap-5 p-[clamp(20px,3.4vw,40px)]">
+          <div className="grid grid-cols-2 gap-2.5" role="group" aria-label="Pet">
+            {(['dog', 'cat'] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={kind === k} onClick={() => pick(k)} className={cn('flex cursor-pointer items-center gap-3 rounded-[18px] border-2 bg-surface p-2.5 text-left transition-colors', kind === k ? 'border-ink' : 'border-transparent hover:border-[#E5D3AE]')}>
+                <span className="size-12 shrink-0">{k === 'dog' ? <DogFace stage={1} /> : <CatFace stage={1} />}</span>
+                <b className="text-[15px] capitalize">A {k}</b>
+              </button>
+            ))}
+          </div>
+          <label className="flex flex-col gap-1.5 text-[12px] font-semibold text-muted">
+            Their name
+            <input value={name} maxLength={12} onChange={(e) => setName(e.target.value)} className="h-12 rounded-[14px] border-[1.5px] border-[#E5D3AE] bg-surface px-4 font-display text-[18px] font-semibold tracking-[-0.03em] text-ink outline-none focus:border-ink" />
+          </label>
+          <div className="flex flex-col gap-2">
+            <span className="flex justify-between text-[12px] font-semibold text-muted"><span>Weight</span><b className="text-ink tabular-nums">{kg} kg</b></span>
+            <input type="range" min={0} max={P.weights.length - 1} step={1} value={w} onChange={(e) => setW(+e.target.value)} aria-label="Weight" className="pc-range w-full" />
+            <span className="flex justify-between text-[11px] text-muted">{P.weights.map((x) => <span key={x}>{x}</span>)}</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span className="text-[12px] font-semibold text-muted">Life stage</span>
+            <div className="grid grid-cols-3 gap-1 rounded-chip bg-surface p-1" role="group" aria-label="Life stage">
+              {P.ages.map((x, i) => (
+                <button key={x} type="button" aria-pressed={age === i} onClick={() => setAge(i)} className={cn('h-9 cursor-pointer rounded-chip border-0 text-[13px] font-semibold transition-colors', age === i ? 'bg-ink text-paper' : 'bg-transparent text-muted hover:text-ink')}>{x}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="relative flex flex-col gap-4 bg-surface/60 p-[clamp(20px,3.4vw,40px)]" aria-live="polite">
+          <div className="flex items-center gap-5">
+            <div className="relative flex size-[clamp(120px,14vw,170px)] shrink-0 items-end justify-center rounded-full bg-[radial-gradient(circle_at_50%_60%,#F6DD92,#FBF1DC_70%)]">
+              <span className="block size-full transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)]" style={{ transform: `scale(${scale})`, transformOrigin: '50% 90%' }}>
+                {kind === 'dog' ? <DogFace stage={age} /> : <CatFace stage={age} />}
               </span>
             </div>
-            <div className="flex flex-col gap-3 p-5">
-              <div className="flex items-center gap-4 rounded-[16px] bg-paper p-3">
-                <Bag level={1} className="h-16 w-auto shrink-0" />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[11px] font-bold tracking-[0.08em] uppercase" style={{ color: '#B5771F' }}>Picked for {name}</span>
-                  <b className="text-[15px]">{P.food[age]}, {P.bag} kg</b>
-                  <span className="text-[12.5px] text-muted">About {grams} g a day</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <span className="flex flex-col rounded-[14px] border border-line p-3">
-                  <span className="text-[11px] font-semibold text-muted">A bag lasts</span>
-                  <b className="font-display text-[22px] tracking-[-0.04em] tabular-nums">{days} days</b>
-                </span>
-                <span className="flex flex-col rounded-[14px] border border-line p-3">
-                  <span className="text-[11px] font-semibold text-muted">Autoship every</span>
-                  <b className="font-display text-[22px] tracking-[-0.04em] tabular-nums">{Math.max(7, days - 4)} days</b>
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(kind === 'dog' ? ['Dental chews', 'Joint care', 'Large-breed toys'] : ['Hairball treats', 'Clumping litter', 'Scratch toys']).map((t) => (
-                  <span key={t} className="rounded-chip bg-mint px-2.5 py-1 text-[12px] font-semibold text-forest">{t}</span>
-                ))}
-              </div>
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <span className="self-start rounded-chip px-2.5 py-1 text-[11px] font-bold text-paper" style={{ background: NAVY }}>{size} · {P.ages[age]}</span>
+              <b className="truncate font-display text-[clamp(26px,3vw,38px)] leading-none tracking-[-0.055em]">{who}</b>
+              <span className="text-[14px] text-muted">{P.food[age]} · about <b className="text-ink tabular-nums">{grams} g</b> a day</span>
             </div>
+          </div>
+
+          <div className="rounded-[20px] bg-surface p-4 shadow-[0_20px_50px_rgba(120,80,20,.12)]">
+            <span className="mb-3 flex items-center justify-between">
+              <b className="text-[13px]">Picked for {who}</b>
+              <span className="rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold text-forest">Autoship every {Math.max(7, days - 3)} days</span>
+            </span>
+            <div className="grid grid-cols-3 gap-2">
+              <span className="flex flex-col gap-1.5 rounded-[14px] bg-paper p-2.5">
+                <span className="flex h-16 items-center justify-center"><Bag level={1} className="h-full w-auto" /></span>
+                <b className="text-[12px] leading-tight">{P.food[age]}, {bag} kg</b>
+                <span className="text-[11.5px] text-muted">₹{price.toLocaleString('en-IN')} · lasts {days} days</span>
+              </span>
+              {P.extras.map(([t, p]) => (
+                <span key={t} className="flex flex-col gap-1.5 rounded-[14px] bg-paper p-2.5">
+                  <span className="flex h-16 items-center justify-center text-[#B5771F]"><Paw className="size-9" /></span>
+                  <b className="text-[12px] leading-tight">{t}</b>
+                  <span className="text-[11.5px] text-muted">₹{p}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[12px] text-muted">An example plan. Portions come from your own feeding guides.</span>
+            <StartProjectButton source="industry-petcare-profiles" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper">
+              Pet profiles for my store <ArrowIcon size={14} className="text-lime" />
+            </StartProjectButton>
           </div>
         </div>
       </div>
-      <p className="m-0 mt-3 px-1 text-[12px] text-muted">An example plan. On your store, portions come from your own feeding guides.</p>
     </section>
   );
 }
 
-/* ---------- 3. Reorders on WhatsApp ---------- */
+/* ---------- 3. Reorders on WhatsApp: tap through it ---------- */
 
-const CHAT: { me: boolean; t: string; img?: boolean }[] = [
-  { me: false, t: 'Bruno’s food runs out in about 5 days. Send the usual 6 kg adult kibble?' },
-  { me: true, t: 'Yes please' },
-  { me: false, t: 'Done, it arrives Thursday. Add his dental chews too? ₹349' },
-  { me: true, t: 'Add them' },
-  { me: false, t: 'Added. ₹2,648 in total. Pay by UPI or cash on delivery?' },
-  { me: true, t: 'UPI' },
-  { me: false, t: 'Paid. Bruno’s bowl is covered for another month.' },
-  { me: true, t: 'It’s here! He found it before I did', img: true },
-];
-const CHAT_POINTS = ['Reminders timed to each pet’s portion', 'Reorder, add-ons and payment in one chat', 'Delay, skip or change size anytime'];
+type Msg = { me?: boolean; t: string };
+type Node = { bot: string; replies: { t: string; to: string; log?: string }[] };
+const FLOW: Record<string, Node> = {
+  start: { bot: 'Bruno’s food runs out in about 5 days. Send the usual 12 kg adult kibble? ₹3,299', replies: [{ t: 'Ship now', to: 'addon', log: 'Order #4821 created' }, { t: 'Delay a week', to: 'delayed', log: 'Reminder moved by 7 days' }, { t: 'Change size', to: 'size' }] },
+  delayed: { bot: 'Done. I’ll check in again next Friday. Want it sooner?', replies: [{ t: 'Ship now instead', to: 'addon', log: 'Order #4821 created' }] },
+  size: { bot: 'Which bag size from now on?', replies: [{ t: '6 kg', to: 'addon', log: 'Size changed to 6 kg · order #4821' }, { t: '20 kg', to: 'addon', log: 'Size changed to 20 kg · order #4821' }] },
+  addon: { bot: 'On its way, arriving Thursday. Add his dental chews too? ₹349', replies: [{ t: 'Add chews', to: 'pay', log: 'Dental chews added' }, { t: 'No thanks', to: 'pay' }] },
+  pay: { bot: 'Pay by UPI now, or cash on delivery?', replies: [{ t: 'UPI', to: 'done', log: 'Paid by UPI' }, { t: 'Cash on delivery', to: 'done', log: 'COD confirmed on WhatsApp' }] },
+  done: { bot: 'All set. Bruno’s bowl is covered for another month.', replies: [] },
+};
 
 function Reorder() {
-  const s = useScene(CHAT.length);
+  const [node, setNode] = useState('start');
+  const [msgs, setMsgs] = useState<Msg[]>([{ t: FLOW.start.bot }]);
+  const [log, setLog] = useState<string[]>(['Bag running low · reminder sent']);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' });
+  }, [msgs]);
+  const reply = (r: Node['replies'][number]) => {
+    const n = FLOW[r.to];
+    setMsgs((m) => [...m, { me: true, t: r.t }, { t: n.bot }]);
+    if (r.log) setLog((l) => [...l, r.log as string]);
+    if (r.to === 'done') setLog((l) => [...l, 'Next reminder set for day 25']);
+    setNode(r.to);
+  };
+  const reset = () => (setNode('start'), setMsgs([{ t: FLOW.start.bot }]), setLog(['Bag running low · reminder sent']));
+  const cur = FLOW[node];
+
   return (
-    <Scene scene={s} screens={3.4} label="Reorders on WhatsApp" className="text-ink">
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg,#f6dd92,#efbd62 60%,#e4a64a)' }} aria-hidden="true" />
-      <div className="relative mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <div className="flex flex-col gap-3 lg:gap-5">
+    <section aria-label="Reorders on WhatsApp" className="relative overflow-hidden py-[clamp(88px,11vw,144px)]" style={{ background: 'linear-gradient(160deg,#f6dd92,#efbd62 60%,#e4a64a)' }}>
+      <div className="gutter mx-auto grid max-w-page gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
+        <div className="flex flex-col gap-5">
           <Eyebrow>02 · REORDERS</Eyebrow>
-          <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+          <h2 className="m-0 font-display text-[clamp(26px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             The reorder happens <span style={{ color: NAVY }}>in one chat.</span>
           </h2>
-          <ul className="m-0 hidden list-none flex-col gap-2.5 p-0 sm:flex">
-            {CHAT_POINTS.map((x) => (
-              <li key={x} className="flex items-start gap-3 text-[15px]">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
-                {x}
-              </li>
-            ))}
-          </ul>
-          <span className="hidden items-center gap-2 text-[13px] font-semibold sm:flex">
-            <span className="rounded-chip bg-ink px-2.5 py-1 text-[11px] font-bold text-lime">AI CXO</span> sends and handles every message, you see the summary.
-          </span>
+          <p className="m-0 max-w-[440px] text-[15px] leading-relaxed text-ink/75">No app, no login, no hunting for the product. Tap through it as Bruno’s owner, and watch what your store does behind the chat.</p>
+          <div className="rounded-[22px] bg-ink p-4 text-paper shadow-[0_24px_60px_rgba(80,50,10,.25)]">
+            <span className="mb-3 flex items-center justify-between">
+              <b className="text-[12px] tracking-[0.12em] text-subtle">BEHIND THE CHAT</b>
+              <span className="rounded-chip bg-lime px-2 py-0.5 text-[10.5px] font-bold text-ink">AI CXO</span>
+            </span>
+            <ol className="m-0 flex list-none flex-col gap-2 p-0" aria-live="polite">
+              {log.map((l, i) => (
+                <li key={`${l}${i}`} className="bx-chat flex items-center gap-2.5 text-[13.5px]">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink"><Check /></span>
+                  {l}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-        <div className="mx-auto flex h-[min(64svh,560px)] w-[min(100%,340px)] flex-col overflow-hidden rounded-[34px] border-[7px] border-ink bg-[#EFE7DA] shadow-[0_40px_90px_rgba(80,50,10,.3)]" aria-hidden="true">
+
+        <div className="mx-auto flex h-[560px] w-[min(100%,360px)] flex-col overflow-hidden rounded-[36px] border-[7px] border-ink bg-[#EFE7DA] shadow-[0_40px_90px_rgba(80,50,10,.3)]">
           <div className="flex items-center gap-2.5 px-4 py-3 text-paper" style={{ background: '#1F5C4A' }}>
             <span className="flex size-8 items-center justify-center rounded-full bg-[#F6DD92] text-[#22304F]"><Paw className="size-4" /></span>
             <span className="flex flex-col">
               <b className="text-[13px]">Your store</b>
-              <span className="text-[10.5px] text-paper/70">Business account</span>
+              <span className="text-[10.5px] text-paper/70">Business account · replies instantly</span>
             </span>
           </div>
-          <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden p-3">
-            {CHAT.map((m, i) => (
-              <span key={i} className={cn('max-w-[82%] rounded-[14px] px-3 py-2 text-[12.5px] leading-snug shadow-sm transition-[opacity,translate] duration-500', m.me ? 'self-end rounded-br-[4px] bg-[#D8F5C6]' : 'self-start rounded-bl-[4px] bg-surface', m.img && 'flex w-[72%] flex-col gap-1.5 p-1.5 pb-2', i <= s.step ? 'translate-y-0 opacity-100' : 'hidden translate-y-2 opacity-0')}>
-                {m.img ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src="/work/photos/fetch-1.webp" alt="" width={600} height={600} loading="lazy" className="aspect-[4/3] w-full rounded-[10px] object-cover" />
-                ) : null}
-                <span className={m.img ? 'px-1.5' : ''}>{m.t}</span>
-              </span>
+          <div ref={box} data-lenis-prevent className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3 [scrollbar-width:none]">
+            <span className="mx-auto rounded-chip bg-white/70 px-2.5 py-0.5 text-[10.5px] text-muted">Today</span>
+            {msgs.map((m, i) => (
+              <span key={i} className={cn('bx-chat max-w-[82%] rounded-[14px] px-3 py-2 text-[13px] leading-snug shadow-sm', m.me ? 'self-end rounded-br-[4px] bg-[#D8F5C6]' : 'self-start rounded-bl-[4px] bg-surface')}>{m.t}</span>
             ))}
           </div>
-          <div className="flex items-center gap-2 bg-surface px-3 py-2.5">
-            <span className="h-8 flex-1 rounded-chip bg-paper" />
-            <span className="flex size-8 items-center justify-center rounded-full text-paper" style={{ background: '#1F5C4A' }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z" /></svg>
-            </span>
+          <div className="flex flex-wrap gap-1.5 border-t border-black/5 bg-surface p-3">
+            {cur.replies.length ? (
+              cur.replies.map((r) => (
+                <button key={r.t} type="button" onClick={() => reply(r)} className="h-9 cursor-pointer rounded-chip border-[1.5px] border-[#1F5C4A] bg-surface px-3.5 text-[12.5px] font-semibold text-[#1F5C4A] transition-colors hover:bg-[#1F5C4A] hover:text-paper">
+                  {r.t}
+                </button>
+              ))
+            ) : (
+              <button type="button" onClick={reset} className="h-9 cursor-pointer rounded-chip border-0 bg-ink px-4 text-[12.5px] font-semibold text-paper">Try another path</button>
+            )}
           </div>
         </div>
       </div>
-    </Scene>
+    </section>
   );
 }
 
 /* ---------- 4. The pet parent club ---------- */
 
-const CLUB = [
-  { t: 'Birthday boxes', d: 'Each pet’s birthday on file, with a treat box offer a week before.', art: 'gift' },
-  { t: 'Paw points', d: 'Points on every reorder, redeemed on treats and toys.', art: 'points' },
-  { t: 'Reviews with photos', d: 'Pet parents post their pet with the product. Shoppers trust that most.', art: 'photo' },
-];
-
-function ClubArt({ art }: { art: string }) {
-  if (art === 'gift')
-    return (
-      <svg viewBox="0 0 200 140" className="h-full w-auto" aria-hidden="true">
-        <rect x="56" y="58" width="88" height="64" rx="8" fill={NAVY} />
-        <rect x="50" y="44" width="100" height="22" rx="6" fill="#33446B" />
-        <rect x="94" y="44" width="12" height="78" fill="#F6DD92" />
-        <path d="M100 44c-8-18-30-18-28-4 2 10 20 6 28 4zM100 44c8-18 30-18 28-4-2 10-20 6-28 4z" fill="#F6DD92" />
-        <g transform="translate(140 18)" fill="#B5771F" opacity=".8"><circle cx="0" cy="0" r="4" /><circle cx="14" cy="10" r="3" /></g>
-      </svg>
-    );
-  if (art === 'points')
-    return (
-      <svg viewBox="0 0 200 140" className="h-full w-auto" aria-hidden="true">
-        <circle cx="100" cy="72" r="46" fill="#F6DD92" stroke="#B5771F" strokeWidth="6" />
-        <g transform="translate(78 48) scale(1.9)" fill="#B5771F">
-          <ellipse cx="4" cy="6" rx="1.8" ry="2.2" /><ellipse cx="8" cy="3" rx="1.8" ry="2.2" /><ellipse cx="13" cy="3" rx="1.8" ry="2.2" /><ellipse cx="17" cy="6" rx="1.8" ry="2.2" />
-          <path d="M10.5 8c-2.6 0-4.8 2.8-4.8 4.9 0 1.6 1.3 2.3 2.6 2.3.9 0 1.5-.5 2.2-.5s1.3.5 2.2.5c1.3 0 2.6-.7 2.6-2.3 0-2.1-2.2-4.9-4.8-4.9z" />
-        </g>
-        <rect x="132" y="22" width="52" height="24" rx="12" fill={NAVY} /><text x="158" y="39" textAnchor="middle" fontSize="12" fontWeight="700" fill="#CBFF65" fontFamily="inherit">+120</text>
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 200 140" className="h-full w-auto" aria-hidden="true">
-      <rect x="44" y="20" width="112" height="104" rx="10" fill="#fff" stroke="#E5D3AE" strokeWidth="3" />
-      <rect x="54" y="30" width="92" height="64" rx="6" fill="#F6DD92" />
-      <circle cx="100" cy="62" r="18" fill="#C98F3E" />
-      <path d="M86 50l-6-12 14 8M114 50l6-12-14 8" fill="#C98F3E" />
-      <circle cx="94" cy="60" r="2" fill="#22304F" /><circle cx="106" cy="60" r="2" fill="#22304F" /><ellipse cx="100" cy="67" rx="3" ry="2" fill="#22304F" />
-      <text x="100" y="114" textAnchor="middle" fontSize="11" fill="#B5771F" fontFamily="inherit">★★★★★</text>
-    </svg>
-  );
-}
-
 function Club() {
+  const pts = 1240;
   return (
     <section aria-label="Pet parent club" className="gutter mx-auto max-w-page pt-[clamp(88px,11vw,144px)]">
       <div className="mb-[clamp(24px,3.4vw,40px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
@@ -386,25 +418,73 @@ function Club() {
             Pet parents love a club. <span className="text-sage">Give them one.</span>
           </h2>
         </div>
-        <p className="m-0 max-w-[380px] text-[15px] leading-relaxed text-muted">Pet owners buy for the same pet for years. Birthdays, points and photo reviews keep them buying from you, not a marketplace.</p>
+        <p className="m-0 max-w-[380px] text-[15px] leading-relaxed text-muted">Pet owners buy for the same pet for years. Points, birthdays, care reminders and photo reviews keep them with you, not a marketplace.</p>
       </div>
-      <div className="grid gap-3 md:grid-cols-3">
-        {CLUB.map((c, i) => (
-          <article key={c.t} className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface">
-            <div className="relative flex h-[170px] items-center justify-center overflow-hidden" style={{ background: i === 1 ? NAVY : WARM }}>
-              {c.art === 'gift' ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src="/work/photos/fetch-2.webp" alt="" width={800} height={600} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-              ) : (
-                <span className="flex h-full items-center transition-transform duration-500 group-hover:scale-[1.04]"><ClubArt art={c.art} /></span>
-              )}
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+        <article className="flex flex-col gap-5 rounded-panel p-6 text-paper lg:row-span-2" style={{ background: NAVY }}>
+          <span className="flex items-center justify-between">
+            <span className="flex items-center gap-2"><Paw className="size-5 text-[#F6DD92]" /><b className="text-[13px] tracking-[0.12em]">WAGGING CLUB</b></span>
+            <span className="rounded-chip bg-[#F6DD92] px-2.5 py-1 text-[11px] font-bold text-[#22304F]">Gold paw</span>
+          </span>
+          <div className="flex flex-col gap-1">
+            <span className="text-[13px] text-paper/70">Bruno’s points</span>
+            <b className="font-display text-[54px] leading-none tracking-[-0.06em] tabular-nums">{pts.toLocaleString('en-IN')}</b>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span className="h-2.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-[#F6DD92]" style={{ width: `${(pts / 1500) * 100}%` }} /></span>
+            <span className="text-[12.5px] text-paper/75">260 points to a free treat box</span>
+          </div>
+          <ul className="m-0 mt-auto flex list-none flex-col gap-0 p-0">
+            {[['Reorder, 12 kg kibble', '+120'], ['Photo review', '+50'], ['Birthday bonus', '+200'], ['Referred a friend', '+300']].map(([t, p]) => (
+              <li key={t} className="flex items-center justify-between border-t border-white/10 py-2.5 text-[13.5px]">
+                <span className="text-paper/85">{t}</span>
+                <b className="text-lime tabular-nums">{p}</b>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="group grid overflow-hidden rounded-panel border border-line bg-surface sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:col-span-2 lg:col-span-2">
+          <div className="relative min-h-[200px] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/work/photos/fetch-2.webp" alt="" width={800} height={600} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          </div>
+          <div className="flex flex-col gap-3 p-6">
+            <span className="self-start rounded-chip px-2.5 py-1 text-[11px] font-bold text-paper" style={{ background: '#B5771F' }}>14 March · Birthday</span>
+            <b className="font-display text-[24px] leading-tight tracking-[-0.045em]">Bruno turns 5 next week.</b>
+            <span className="rounded-[16px] rounded-tl-[4px] bg-[#EFE7DA] p-3 text-[13.5px] leading-snug">A treat box is on us with his next order. Want us to add it?</span>
+            <span className="text-[12.5px] text-muted">Sent a week before, on WhatsApp and email.</span>
+          </div>
+        </article>
+
+        <article className="group flex flex-col gap-3 rounded-panel border border-line bg-surface p-5">
+          <div className="relative mx-auto w-[86%] rotate-[-3deg] rounded-[6px] bg-white p-2 pb-9 shadow-[0_18px_40px_rgba(7,16,9,.14)] transition-transform duration-500 group-hover:rotate-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[3px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/work/photos/fetch-1.webp" alt="" width={600} height={450} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <div className="flex flex-col gap-1.5 p-5">
-              <b className="font-display text-[20px] tracking-[-0.045em]">{c.t}</b>
-              <span className="text-[14px] leading-relaxed text-muted">{c.d}</span>
-            </div>
-          </article>
-        ))}
+            <span className="absolute bottom-2.5 left-3 text-[12px] font-semibold text-muted">“He found the box before I did.”</span>
+          </div>
+          <span className="flex items-center justify-between text-[12px]">
+            <b className="text-[15px]">Reviews with photos</b>
+            <span className="text-[#C08A2E]">★★★★★</span>
+          </span>
+        </article>
+
+        <article className="flex flex-col gap-3 rounded-panel p-5" style={{ background: WARM }}>
+          <b className="text-[15px]">Care reminders</b>
+          {[['Deworming', 'Due 2 January'], ['Grooming', 'Every 6 weeks'], ['Vaccine booster', 'March']].map(([t, d]) => (
+            <span key={t} className="flex items-center gap-3 rounded-[14px] bg-surface p-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] text-paper" style={{ background: NAVY }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+              </span>
+              <span className="flex flex-col leading-tight">
+                <b className="text-[13.5px]">{t}</b>
+                <span className="text-[12px] text-muted">{d}</span>
+              </span>
+            </span>
+          ))}
+        </article>
       </div>
     </section>
   );
