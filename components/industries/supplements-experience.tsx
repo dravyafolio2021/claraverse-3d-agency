@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eyebrow, Scene, useScene } from '@/components/about/about-experience';
 import { ArrowIcon } from '@/components/brand';
 import { StartProjectButton } from '@/components/site/lead-drawer';
@@ -79,7 +79,7 @@ function Hero() {
   );
 }
 
-/* ---------- 2. Find your stack ---------- */
+/* ---------- 2. Find your stack: a three-question quiz ---------- */
 
 const GOALS = [
   { k: 'Sleep', name: 'Magnesium glycinate', when: 'pm', c: '#B9C8F2', price: 649 },
@@ -89,12 +89,32 @@ const GOALS = [
   { k: 'Immunity', name: 'Vitamin C and zinc', when: 'am', c: '#FFB27A', price: 499 },
   { k: 'Skin & hair', name: 'Biotin and silica', when: 'pm', c: '#F2B9C8', price: 699 },
 ];
+const TIMES = ['Mornings', 'Evenings', 'Split it, morning and night'];
+const FORMS = [
+  { k: 'Capsules', add: 0, suffix: '' },
+  { k: 'Gummies', add: 100, suffix: ' gummies' },
+  { k: 'Powder', add: 50, suffix: ' powder' },
+];
 
 function Stack() {
-  const [picked, setPicked] = useState<number[]>([0, 2]);
-  const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : p.length >= 3 ? [...p.slice(1), i] : [...p, i]));
-  const items = picked.map((i) => GOALS[i]);
+  const [q, setQ] = useState(0);
+  const [goals, setGoals] = useState<number[]>([]);
+  const [time, setTime] = useState<number | null>(null);
+  const [form, setForm] = useState<number | null>(null);
+  const [every, setEvery] = useState(30);
+  const [added, setAdded] = useState(false);
+  const done = q === 3;
+  const toggle = (i: number) => setGoals((g) => (g.includes(i) ? g.filter((x) => x !== i) : g.length >= 2 ? [g[1], i] : [...g, i]));
+  const F = FORMS[form ?? 0];
+  const items = goals.map((i) => {
+    const g = GOALS[i];
+    const when = time === 0 ? 'am' : time === 1 ? 'pm' : g.when;
+    return { ...g, when, name: g.name + F.suffix, price: g.price + F.add };
+  });
   const total = items.reduce((t, g) => t + g.price, 0);
+  const canNext = (q === 0 && goals.length > 0) || (q === 1 && time !== null) || (q === 2 && form !== null);
+  const restart = () => (setQ(0), setGoals([]), setTime(null), setForm(null), setAdded(false));
+
   return (
     <section aria-label="Find your stack" className="gutter mx-auto max-w-page py-[clamp(88px,11vw,144px)]">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
@@ -103,31 +123,94 @@ function Stack() {
           <h2 className="m-0 font-display text-[clamp(26px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Shop by goal, <span className="text-sage">not by ingredient.</span>
           </h2>
-          <p className="m-0 max-w-[460px] text-[15px] leading-relaxed text-muted">A goal quiz turns “what should I take?” into a stack with a clear daily routine. Try it: pick up to three goals.</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Goals">
-            {GOALS.map((g, i) => {
-              const on = picked.includes(i);
-              return (
-                <button key={g.k} type="button" aria-pressed={on} onClick={() => toggle(i)} className={cn('flex h-11 cursor-pointer items-center gap-2 rounded-chip border px-4 text-[14px] font-semibold transition-colors', on ? 'border-ink bg-ink text-paper' : 'border-line bg-surface hover:border-ink')}>
-                  <span className="size-3 rounded-full" style={{ background: g.c }} />
-                  {g.k}
-                </button>
-              );
-            })}
+          <p className="m-0 max-w-[460px] text-[15px] leading-relaxed text-muted">Three quick questions turn “what should I take?” into a stack with a daily routine. Try it.</p>
+
+          <div className="rounded-[24px] border border-line bg-surface p-5 shadow-[0_18px_44px_rgba(36,74,26,.08)]">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="text-[12px] font-semibold text-muted tabular-nums">{done ? 'All done' : `Question ${q + 1} of 3`}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-mint"><span className="block h-full rounded-full bg-leaf transition-[width] duration-500" style={{ width: `${(q / 3) * 100}%` }} /></span>
+              {q > 0 && !done ? <button type="button" onClick={() => setQ(q - 1)} className="cursor-pointer border-0 bg-transparent text-[12.5px] font-semibold text-forest hover:text-ink">Back</button> : null}
+            </div>
+
+            <div key={q} className="bx-chat flex flex-col gap-3">
+              {q === 0 ? (
+                <>
+                  <b className="font-display text-[19px] tracking-[-0.04em]">What do you want help with? <span className="text-[13px] font-sans font-semibold text-sage">Pick up to two</span></b>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Goals">
+                    {GOALS.map((g, i) => {
+                      const on = goals.includes(i);
+                      return (
+                        <button key={g.k} type="button" aria-pressed={on} onClick={() => toggle(i)} className={cn('flex h-11 cursor-pointer items-center gap-2 rounded-chip border px-4 text-[14px] font-semibold transition-colors', on ? 'border-ink bg-ink text-paper' : 'border-line bg-paper hover:border-ink')}>
+                          <span className="size-3 rounded-full" style={{ background: g.c }} />
+                          {g.k}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              ) : null}
+              {q === 1 ? (
+                <>
+                  <b className="font-display text-[19px] tracking-[-0.04em]">When is easiest to take them?</b>
+                  <div className="flex flex-col gap-2" role="group" aria-label="Timing">
+                    {TIMES.map((t, i) => (
+                      <button key={t} type="button" aria-pressed={time === i} onClick={() => (setTime(i), setQ(2))} className={cn('flex h-12 cursor-pointer items-center justify-between rounded-[14px] border px-4 text-left text-[14px] font-semibold transition-colors', time === i ? 'border-ink bg-lime' : 'border-line bg-paper hover:border-ink')}>
+                        {t}
+                        <ArrowIcon size={14} />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {q === 2 ? (
+                <>
+                  <b className="font-display text-[19px] tracking-[-0.04em]">How do you like to take it?</b>
+                  <div className="grid grid-cols-3 gap-2" role="group" aria-label="Format">
+                    {FORMS.map((f, i) => (
+                      <button key={f.k} type="button" aria-pressed={form === i} onClick={() => (setForm(i), setQ(3))} className={cn('flex cursor-pointer flex-col items-center gap-2 rounded-[16px] border px-2 py-3 text-[13.5px] font-semibold transition-colors', form === i ? 'border-ink bg-lime' : 'border-line bg-paper hover:border-ink')}>
+                        <svg width="34" height="22" viewBox="0 0 40 24" aria-hidden="true">
+                          {i === 0 ? <><rect x="3" y="5" width="34" height="14" rx="7" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M20 5h10a7 7 0 010 14H20z" fill="#D7F57A" stroke="#2C4A22" strokeWidth="1.4" /></> : i === 1 ? <><circle cx="13" cy="12" r="8" fill="#FFB27A" stroke="#2C4A22" strokeWidth="1.4" /><circle cx="27" cy="12" r="8" fill="#F2B9C8" stroke="#2C4A22" strokeWidth="1.4" /></> : <><path d="M10 4h20l-3 17H13z" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M12 12h16l-1.5 9h-13z" fill="#D7F57A" /></>}
+                        </svg>
+                        {f.k}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {done ? (
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-lime text-ink"><Check /></span>
+                    <span className="flex flex-col">
+                      <b className="text-[15px]">Your stack is ready</b>
+                      <span className="text-[12.5px] text-muted">{goals.map((i) => GOALS[i].k).join(' + ')} · {time !== null ? TIMES[time].split(',')[0] : ''} · {F.k}</span>
+                    </span>
+                  </span>
+                  <button type="button" onClick={restart} className="cursor-pointer border-0 bg-transparent text-[13px] font-semibold text-forest hover:text-ink">Start over</button>
+                </div>
+              ) : null}
+            </div>
+
+            {q === 0 ? (
+              <button type="button" disabled={!canNext} onClick={() => setQ(1)} className="mt-4 inline-flex h-11 cursor-pointer items-center gap-2 rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper disabled:cursor-not-allowed disabled:opacity-30">
+                Next <ArrowIcon size={14} className="text-lime" />
+              </button>
+            ) : null}
           </div>
-          <StartProjectButton source="industry-supplements-quiz" className="inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-chip border-0 bg-ink px-5 text-[13.5px] font-semibold text-paper">
-            Want a quiz like this? <ArrowIcon size={14} className="text-lime" />
+
+          <StartProjectButton source="industry-supplements-quiz" className="inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-chip border border-ink/15 bg-transparent px-5 text-[13.5px] font-semibold text-ink hover:border-ink">
+            Want a quiz like this on your store? <ArrowIcon size={14} />
           </StartProjectButton>
         </div>
+
         <div className="relative overflow-hidden rounded-panel p-[clamp(16px,2.6vw,28px)] pt-[clamp(120px,16vw,200px)]" style={{ background: SOFT }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/work/photos/indian-supplement-brand-1.webp" alt="" width={1200} height={900} loading="lazy" className="absolute inset-x-0 top-0 h-[62%] w-full object-cover" />
           <span className="absolute inset-x-0 top-0 h-[62%] bg-[linear-gradient(180deg,transparent_45%,#EAF0E1)]" aria-hidden="true" />
-          <div className="relative">
-          <div className="overflow-hidden rounded-[22px] bg-surface shadow-[0_24px_60px_rgba(7,16,9,.1)]" aria-live="polite">
+          <div className="relative overflow-hidden rounded-[22px] bg-surface shadow-[0_24px_60px_rgba(7,16,9,.1)]" aria-live="polite">
             <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
               <b className="font-display text-[17px] tracking-[-0.04em]">Your daily stack</b>
-              <span className="rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold text-forest">{items.length} {items.length === 1 ? 'product' : 'products'}</span>
+              <span className="rounded-chip bg-mint px-2.5 py-1 text-[11px] font-bold text-forest">{items.length ? `${items.length} ${items.length === 1 ? 'product' : 'products'}` : 'Empty'}</span>
             </div>
             {(['am', 'pm'] as const).map((w) => {
               const list = items.filter((g) => g.when === w);
@@ -145,179 +228,230 @@ function Stack() {
                           <b className="truncate text-[14px]">{g.name}</b>
                           <span className="text-[12px] text-muted">For {g.k.toLowerCase()} · 1 a day</span>
                         </span>
-                        <span className="text-[13px] font-semibold">₹{g.price}</span>
+                        <span className="text-[13px] font-semibold tabular-nums">₹{g.price}</span>
                       </span>
                     ))
                   ) : (
-                    <span className="text-[13px] text-sage">Nothing here yet</span>
+                    <span className="h-9 rounded-[10px] border border-dashed border-line-strong" />
                   )}
                 </div>
               );
             })}
-            <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-paper">
-              <span className="flex flex-col">
-                <span className="text-[11px] font-semibold text-subtle">Monthly, subscribe & save 15%</span>
-                <b className="text-[17px] tabular-nums">
-                  ₹{Math.round(total * 0.85).toLocaleString('en-IN')} <span className="text-[12px] font-semibold text-subtle line-through">₹{total.toLocaleString('en-IN')}</span>
-                </b>
-              </span>
-              <span className="rounded-chip bg-lime px-4 py-2.5 text-[13px] font-bold text-ink">Start my stack</span>
+            <div className="flex flex-col gap-3 bg-ink px-5 py-4 text-paper">
+              {added ? (
+                <div className="bx-chat flex items-center justify-between gap-3">
+                  <span className="flex flex-col">
+                    <b className="text-[15px]">Added to your bag</b>
+                    <span className="text-[12px] text-subtle">First box ships tomorrow, then every {every} days.</span>
+                  </span>
+                  <button type="button" onClick={() => setAdded(false)} className="cursor-pointer border-0 bg-transparent text-[12.5px] font-semibold text-lime">Undo</button>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-semibold text-subtle">Ships every</span>
+                    <span className="flex rounded-chip bg-white/10 p-0.5" role="group" aria-label="Delivery frequency">
+                      {[30, 60].map((d) => (
+                        <button key={d} type="button" aria-pressed={every === d} onClick={() => setEvery(d)} className={cn('h-7 cursor-pointer rounded-chip border-0 px-3 text-[12px] font-bold transition-colors', every === d ? 'bg-lime text-ink' : 'bg-transparent text-paper/70')}>{d} days</button>
+                      ))}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex flex-col">
+                      <span className="text-[11px] font-semibold text-subtle">Subscribe & save 15%</span>
+                      <b className="text-[17px] tabular-nums">
+                        ₹{Math.round(total * 0.85).toLocaleString('en-IN')} {total ? <span className="text-[12px] font-semibold text-subtle line-through">₹{total.toLocaleString('en-IN')}</span> : null}
+                      </b>
+                    </span>
+                    <button type="button" disabled={!done} onClick={() => setAdded(true)} className="cursor-pointer rounded-chip border-0 bg-lime px-4 py-2.5 text-[13px] font-bold text-ink disabled:cursor-not-allowed disabled:opacity-40">
+                      {done ? 'Start my stack' : `Answer ${3 - q} more`}
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
-          <p className="m-0 mt-3 px-1 text-[12px] text-muted">An example quiz. On your store it follows your own products, doses and approved claims.</p>
-          </div>
+          <p className="relative m-0 mt-3 px-1 text-[12px] text-muted">An example quiz. On your store it follows your own products, doses and approved claims.</p>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 3. Trust, read off the label ---------- */
+/* ---------- 3. Trust, on the product page ---------- */
 
 const PROOF = [
-  { t: 'The dose, in plain numbers', d: 'How much of each ingredient per serving, right under the name.' },
-  { t: 'A lab report for every batch', d: 'An independent test certificate, one tap from the product page.' },
-  { t: 'Licences on show', d: 'FSSAI licence and GMP certification where buyers look for them.' },
-  { t: 'What is not inside', d: 'Allergens and everything left out, said plainly.' },
-  { t: 'Reviews from day 30', d: 'Reviews that say how long the buyer has been taking it.' },
+  { k: 'dose', t: 'The dose', d: 'Every ingredient and amount, per serving, in plain numbers.', icon: 'M5 12h14M12 5v14' },
+  { k: 'lab', t: 'Lab report', d: 'An independent test for every batch, one tap away.', icon: 'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3' },
+  { k: 'licence', t: 'Licences', d: 'FSSAI licence and GMP certification, on show.', icon: 'M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z' },
+  { k: 'free', t: 'Free from', d: 'Allergens and everything left out, said plainly.', icon: 'M5 5l14 14M12 3a9 9 0 100 18 9 9 0 000-18z' },
+  { k: 'reviews', t: 'Day-30 reviews', d: 'Reviews that say how long the buyer has been taking it.', icon: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z' },
 ];
 
-/** A detailed jar in the site's flat illustration style. */
-function LabelJar({ className }: { className?: string }) {
+function TrustPanel({ k }: { k: string }) {
+  if (k === 'dose')
+    return (
+      <div className="flex flex-col">
+        <div className="flex items-end justify-between border-b-[5px] border-ink pb-1.5">
+          <b className="font-display text-[17px] tracking-[-0.04em]">Supplement facts</b>
+          <span className="text-[11px] text-muted">1 capsule · 30 servings</span>
+        </div>
+        {[['Magnesium (as glycinate)', '400 mg', '95%'], ['L-theanine', '100 mg', '–']].map(([a, b, c]) => (
+          <span key={a} className="flex items-baseline justify-between gap-2 border-b border-line py-2.5 text-[13.5px]">
+            <b>{a}</b>
+            <span className="flex gap-5 tabular-nums"><b>{b}</b><span className="w-9 text-right text-muted">{c}</span></span>
+          </span>
+        ))}
+        <span className="pt-2 text-[12px] text-muted">Other ingredients: plant cellulose (capsule). % of RDA for adults.</span>
+      </div>
+    );
+  if (k === 'lab')
+    return (
+      <div className="flex gap-4">
+        <svg width="68" height="68" viewBox="0 0 26 26" className="shrink-0" aria-hidden="true"><rect width="26" height="26" rx="3" fill="#071009" />{[[3, 3], [15, 3], [3, 15]].map(([x, y]) => <g key={`${x}${y}`}><rect x={x} y={y} width="8" height="8" rx="1" fill="#fff" /><rect x={x + 2} y={y + 2} width="4" height="4" fill="#071009" /></g>)}<rect x="16" y="16" width="3" height="3" fill="#fff" /><rect x="20" y="20" width="3" height="3" fill="#fff" /><rect x="16" y="21" width="2" height="2" fill="#fff" /><rect x="21" y="15" width="2" height="2" fill="#fff" /></svg>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <b className="text-[14px]">Certificate of analysis · Batch MG-2611</b>
+          {[['Strength per capsule', 'Matches the label'], ['Heavy metals', 'Within limits'], ['Microbial test', 'Pass']].map(([a, b]) => (
+            <span key={a} className="flex items-center justify-between gap-2 text-[12.5px]">
+              <span className="text-muted">{a}</span>
+              <span className="flex items-center gap-1.5 font-semibold text-forest"><span className="flex size-4 items-center justify-center rounded-full bg-mint"><Check /></span>{b}</span>
+            </span>
+          ))}
+          <span className="text-[12px] font-semibold text-forest underline underline-offset-2">View the full report</span>
+        </div>
+      </div>
+    );
+  if (k === 'licence')
+    return (
+      <div className="grid grid-cols-2 gap-2">
+        {[
+          { b: 'FSSAI', t: 'Licensed', d: 'Licence number on every pack' },
+          { b: 'GMP', t: 'Certified facility', d: 'Made under audited standards' },
+          { b: 'veg', t: 'Vegetarian', d: 'Green dot on the label' },
+          { b: 'IN', t: 'Made in India', d: 'Batch and origin on the jar' },
+        ].map((x) => (
+          <span key={x.t} className="flex items-center gap-2.5 rounded-[14px] border border-line p-2.5">
+            {x.b === 'veg' ? (
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[6px] border-2 border-[#1E8E3E]"><span className="size-3.5 rounded-full bg-[#1E8E3E]" /></span>
+            ) : (
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-[#2C4A22] text-[9px] font-black text-[#2C4A22]">{x.b}</span>
+            )}
+            <span className="flex min-w-0 flex-col leading-tight">
+              <b className="text-[12.5px]">{x.t}</b>
+              <span className="text-[11px] text-muted">{x.d}</span>
+            </span>
+          </span>
+        ))}
+      </div>
+    );
+  if (k === 'free')
+    return (
+      <div className="grid grid-cols-3 gap-2">
+        {['Added sugar', 'Gluten', 'Soy', 'Dairy', 'Artificial colours', 'Preservatives'].map((x) => (
+          <span key={x} className="flex flex-col items-center gap-1.5 rounded-[14px] border border-line px-1 py-3 text-center text-[11.5px] font-semibold">
+            <span className="flex size-8 items-center justify-center rounded-full bg-[#FDECEA]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </span>
+            {x}
+          </span>
+        ))}
+      </div>
+    );
   return (
-    <svg viewBox="0 0 260 340" className={className} aria-hidden="true">
-      <ellipse cx="130" cy="326" rx="96" ry="10" fill="#2C4A22" opacity=".14" />
-      <path d="M44 236c-30-48-16-124 36-150-10 52 2 108 36 150z" fill="#2C4A22" />
-      <path d="M218 242c26-40 16-100-16-128 2 48-8 92-36 128z" fill="#4F7D35" />
-      <rect x="74" y="44" width="112" height="48" rx="14" fill="#2C4A22" />
-      {[86, 100, 114, 128, 142, 156, 170].map((x) => <rect key={x} x={x} y="52" width="4" height="32" rx="2" fill="#203A18" />)}
-      <rect x="62" y="86" width="136" height="232" rx="30" fill="#F3F1EA" />
-      <path d="M76 120c0-14 8-22 20-24v200c-12-2-20-10-20-24z" fill="#fff" opacity=".7" />
-      <rect x="80" y="148" width="100" height="104" rx="12" fill="#D7F57A" />
-      <path d="M96 168c10-10 22-10 26 0-8 10-18 10-26 0z" fill="#2C4A22" />
-      <rect x="96" y="184" width="68" height="9" rx="4.5" fill="#2C4A22" />
-      <rect x="96" y="200" width="50" height="6" rx="3" fill="#2C4A22" opacity=".55" />
-      <rect x="96" y="212" width="58" height="6" rx="3" fill="#2C4A22" opacity=".55" />
-      <rect x="96" y="232" width="30" height="10" rx="5" fill="#2C4A22" />
-      <g transform="translate(190 300) rotate(-18)"><rect width="34" height="14" rx="7" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M17 0h10a7 7 0 010 14H17z" fill="#D7F57A" stroke="#2C4A22" strokeWidth="1.4" /></g>
-      <g transform="translate(26 304) rotate(12)"><rect width="34" height="14" rx="7" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M17 0h10a7 7 0 010 14H17z" fill="#B9C8F2" stroke="#2C4A22" strokeWidth="1.4" /></g>
-    </svg>
-  );
-}
-
-function Row({ on, done, children, className }: { on: boolean; done: boolean; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={cn('relative rounded-[10px] px-3 py-2 transition-[background-color,box-shadow] duration-500', on ? 'bg-[#D7F57A] shadow-[inset_3px_0_0_#2C4A22]' : done ? 'bg-[#F4F7EE]' : 'bg-transparent', className)}>
-      {children}
+    <div className="flex flex-col gap-2.5">
+      {[
+        { d: 'Taking it 34 days', q: 'Easy to take, no aftertaste, and the refill always lands on time.', w: 'Verified buyer · Pune' },
+        { d: 'Taking it 3 months', q: 'I like that the batch report is right there. Switched from a marketplace brand.', w: 'Verified buyer · Bengaluru' },
+      ].map((r) => (
+        <span key={r.d} className="flex flex-col gap-1 rounded-[14px] border border-line p-3">
+          <span className="flex items-center justify-between text-[11px]">
+            <span className="text-[#C08A2E]">★★★★★</span>
+            <span className="rounded-chip bg-lime px-2 py-0.5 font-bold">{r.d}</span>
+          </span>
+          <b className="text-[13px] leading-snug">“{r.q}”</b>
+          <span className="text-[11px] text-muted">{r.w}</span>
+        </span>
+      ))}
     </div>
   );
 }
 
 function Trust() {
-  const s = useScene(PROOF.length);
-  const st = s.step;
+  const [a, setA] = useState(0);
+  const [hold, setHold] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (hold || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    if (ref.current) io.observe(ref.current);
+    const t = window.setInterval(() => visible && setA((x) => (x + 1) % PROOF.length), 4500);
+    return () => (io.disconnect(), window.clearInterval(t));
+  }, [hold]);
+  const pick = (i: number) => (setA(i), setHold(true));
   return (
-    <Scene scene={s} screens={3.4} label="Trust on the label" className="text-ink">
-      <div className="absolute inset-0" style={{ background: SOFT }} aria-hidden="true" />
-      <div className="relative mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
-        <div className="flex flex-col gap-4 lg:gap-6">
+    <section ref={ref} aria-label="Trust on the product page" className="gutter mx-auto max-w-page pb-[clamp(88px,11vw,144px)]">
+      <div className="grid gap-8 rounded-panel p-[clamp(20px,4vw,52px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12" style={{ background: SOFT }}>
+        <div className="flex flex-col gap-5">
           <Eyebrow>02 · TRUST</Eyebrow>
-          <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
+          <h2 className="m-0 font-display text-[clamp(26px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Designed for <span style={{ color: HERB }}>label readers.</span>
           </h2>
-          <p className="m-0 hidden max-w-[420px] text-[15px] leading-relaxed text-muted sm:block">Supplements are bought on trust. Each product page answers the five questions a careful buyer asks before the first order.</p>
-          <ol className="m-0 flex list-none flex-col gap-1 p-0" aria-live="polite">
+          <p className="m-0 max-w-[420px] text-[15px] leading-relaxed text-muted">Supplements are bought on trust. We put the five answers a careful buyer looks for right on the product page.</p>
+          <div className="flex flex-col gap-1.5" role="tablist" aria-label="What buyers check">
             {PROOF.map((p, i) => {
-              const on = i === st;
+              const on = a === i;
               return (
-                <li key={p.t} className={cn('flex gap-3 rounded-[16px] px-3 py-2.5 transition-[background-color,opacity] duration-500', on ? 'bg-surface shadow-[0_14px_34px_rgba(36,74,26,.1)]' : '', i > st ? 'opacity-40' : 'opacity-100')}>
-                  <span className={cn('mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-500', i < st ? 'bg-ink text-lime' : on ? 'bg-lime text-ink' : 'bg-white text-sage')}>{i < st ? <Check /> : i + 1}</span>
-                  <span className="flex flex-col">
-                    <b className="text-[15px]">{p.t}</b>
-                    <span className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? '1fr' : '0fr' }}>
-                      <span className="overflow-hidden text-[13.5px] leading-relaxed text-muted"><span className="block pt-0.5">{p.d}</span></span>
-                    </span>
+                <button key={p.k} type="button" role="tab" aria-selected={on} onClick={() => pick(i)} onMouseEnter={() => setHold(true)} className={cn('relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-[16px] border px-3.5 py-3 text-left transition-[background-color,border-color] duration-300', on ? 'border-ink bg-surface' : 'border-transparent bg-transparent hover:bg-white/60')}>
+                  <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-[11px] transition-colors', on ? 'bg-ink text-lime' : 'bg-white text-forest')}>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
                   </span>
-                </li>
+                  <span className="flex min-w-0 flex-col">
+                    <b className="text-[15px]">{p.t}</b>
+                    <span className={cn('text-[13px] leading-snug text-muted', on ? 'block' : 'hidden sm:block sm:truncate')}>{p.d}</span>
+                  </span>
+                  {on && !hold ? <span key={a} className="sp-tick absolute bottom-0 left-0 h-[3px] bg-leaf" /> : null}
+                </button>
               );
             })}
-          </ol>
+          </div>
         </div>
 
-        <div className="relative hidden h-[min(66svh,560px)] items-center justify-center sm:flex">
-          <LabelJar className="absolute left-0 h-[78%] w-auto lg:left-[2%]" />
-          <div className="relative ml-auto w-[min(360px,64%)] rounded-[22px] bg-surface p-4 shadow-[0_30px_70px_rgba(36,74,26,.16)] lg:mr-[2%]" aria-hidden="true">
-            <div className="flex items-end justify-between border-b-[6px] border-ink pb-2">
-              <span className="flex flex-col">
-                <b className="font-display text-[20px] leading-none tracking-[-0.04em]">Supplement facts</b>
-                <span className="mt-1 text-[11px] text-muted">Serving size 1 capsule · 30 servings</span>
-              </span>
-              <span className="text-[10px] font-semibold text-muted">Calm night</span>
+        <div className="overflow-hidden rounded-[26px] bg-surface shadow-[0_30px_70px_rgba(36,74,26,.14)]">
+          <div className="flex items-center gap-1.5 border-b border-line bg-paper px-4 py-2.5" aria-hidden="true">
+            {[0, 1, 2].map((i) => <span key={i} className="size-2.5 rounded-full bg-line-strong" />)}
+            <span className="ml-3 flex-1 truncate rounded-chip bg-surface px-3 py-1 text-[11.5px] text-muted">yourbrand.com/products/calm-night</span>
+          </div>
+          <div className="grid gap-4 p-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:p-5">
+            <div className="relative aspect-square overflow-hidden rounded-[18px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/work/photos/tend.webp" alt="" width={900} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-chip bg-surface/95 px-2.5 py-1 text-[11px] font-semibold"><span className="flex size-4 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>Lab tested</span>
             </div>
-            <div className="flex justify-between px-3 pt-2 pb-1 text-[10px] font-bold tracking-[0.06em] text-muted uppercase">
-              <span>Per capsule</span><span>% RDA</span>
-            </div>
-            <Row on={st === 0} done={st > 0}>
-              <span className="flex items-baseline justify-between gap-2 text-[13px]">
-                <span><b>Magnesium</b> <span className="text-muted">(as glycinate)</span></span>
-                <span className="flex gap-4 tabular-nums"><b>400 mg</b><span className="w-8 text-right">95%</span></span>
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] font-bold tracking-[0.1em] text-forest uppercase">Calm night</span>
+              <b className="font-display text-[22px] leading-tight tracking-[-0.045em]">Magnesium glycinate, 30 capsules</b>
+              <span className="text-[12.5px] text-[#C08A2E]">★★★★★ <span className="text-muted">Verified reviews</span></span>
+              <span className="flex items-center gap-2">
+                <b className="text-[18px]">₹649</b>
+                <span className="rounded-chip bg-mint px-2 py-0.5 text-[11px] font-bold text-forest">Subscribe & save 15%</span>
               </span>
-            </Row>
-            <Row on={st === 0} done={st > 0}>
-              <span className="flex items-baseline justify-between gap-2 text-[13px]">
-                <b>L-theanine</b>
-                <span className="flex gap-4 tabular-nums"><b>100 mg</b><span className="w-8 text-right">–</span></span>
-              </span>
-            </Row>
-            <Row on={st === 3} done={st > 3} className="mt-1">
-              <span className="flex flex-col gap-1.5">
-                <span className="text-[11.5px] text-muted">Other ingredients: plant cellulose (capsule).</span>
-                <span className="flex flex-wrap gap-1">
-                  {['No added sugar', 'Gluten free', 'No artificial colours'].map((x) => (
-                    <span key={x} className="flex items-center gap-1 rounded-chip border border-line bg-surface px-2 py-0.5 text-[10.5px] font-semibold">
-                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                      {x.replace(/^No /, '')}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </Row>
-            <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-line pt-2">
-              <Row on={st === 1} done={st > 1} className="!px-2.5">
-                <span className="flex items-center gap-2">
-                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="4" fill="#071009" />{[[3, 3], [15, 3], [3, 15]].map(([x, y]) => <g key={`${x}${y}`}><rect x={x} y={y} width="8" height="8" rx="1" fill="#fff" /><rect x={x + 2} y={y + 2} width="4" height="4" fill="#071009" /></g>)}<rect x="16" y="16" width="3" height="3" fill="#fff" /><rect x="20" y="20" width="3" height="3" fill="#fff" /><rect x="16" y="21" width="2" height="2" fill="#fff" /></svg>
-                  <span className="flex flex-col leading-tight">
-                    <b className="text-[11.5px]">Lab report</b>
-                    <span className="text-[10.5px] text-muted">Batch MG-2611</span>
-                  </span>
-                </span>
-              </Row>
-              <Row on={st === 2} done={st > 2} className="!px-2.5">
-                <span className="flex items-center gap-2">
-                  <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full border-2 border-[#2C4A22] text-[7.5px] font-black text-[#2C4A22]">GMP</span>
-                  <span className="flex flex-col leading-tight">
-                    <b className="text-[11.5px]">FSSAI licensed</b>
-                    <span className="text-[10.5px] text-muted">Lic. no. on pack</span>
-                  </span>
-                </span>
-              </Row>
+              <span className="mt-auto flex h-10 items-center justify-center rounded-[12px] bg-ink text-[13px] font-bold text-lime">Add to bag</span>
             </div>
           </div>
-          <div className={cn('absolute right-[6%] bottom-[2%] flex w-[260px] flex-col gap-1.5 rounded-[18px] bg-ink p-4 text-paper shadow-[0_24px_60px_rgba(7,16,9,.3)] transition-[opacity,translate] duration-500 lg:right-[10%]', st >= 4 ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0')} aria-hidden="true">
-            <span className="flex items-center justify-between text-[11px]">
-              <span className="text-[#E3B25B]">★★★★★</span>
-              <span className="rounded-chip bg-lime px-2 py-0.5 font-bold text-ink">Taking it 34 days</span>
-            </span>
-            <b className="text-[13.5px] leading-snug">“Easy to take, no aftertaste, and the refill always lands on time.”</b>
-            <span className="text-[11px] text-subtle">Verified buyer · Pune</span>
+          <div className="border-t border-line px-4 pt-3 pb-4 sm:px-5">
+            <div className="mb-3 flex gap-1 overflow-x-auto [scrollbar-width:none]" aria-hidden="true">
+              {PROOF.map((p, i) => (
+                <span key={p.k} className={cn('shrink-0 rounded-chip px-3 py-1.5 text-[12px] font-semibold transition-colors', a === i ? 'bg-ink text-paper' : 'bg-paper text-muted')}>{p.t}</span>
+              ))}
+            </div>
+            <div key={a} className="bx-chat min-h-[150px]" role="tabpanel">
+              <TrustPanel k={PROOF[a].k} />
+            </div>
           </div>
-          <span className={cn('absolute top-[6%] left-[30%] flex items-center gap-2 rounded-chip bg-surface px-3 py-1.5 text-[12px] font-semibold shadow-[0_14px_34px_rgba(36,74,26,.14)] transition-[opacity,translate] duration-500', st >= 1 ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')} aria-hidden="true">
-            <span className="flex size-5 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
-            Independently lab tested
-          </span>
         </div>
       </div>
-    </Scene>
+    </section>
   );
 }
 

@@ -35,6 +35,8 @@
 @media (max-width:1023px){.fx-frame{--ib:20px}.fx-look{--sx:-10%;--sy:50%}}
 /* Supplements and petcare */
 .sp-zoom{scale:calc(1.1 - var(--p) * .1)}
+.sp-tick{animation:sp-tick 4.5s linear both}
+@keyframes sp-tick{from{width:0}to{width:100%}}
 .sp-orbit{rotate:calc(var(--p) * 360deg)}
 .pc-swing{animation:pc-swing 6s ease-in-out infinite;transform-origin:50% -4%}
 @keyframes pc-swing{0%,100%{rotate:-2deg}50%{rotate:2deg}}

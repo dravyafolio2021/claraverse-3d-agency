@@ -42,11 +42,7 @@ function Hero() {
         <div ref={copy} className="fx-copy relative z-[2] mx-auto flex max-w-page flex-col items-center gap-4 px-4 pt-[100px] text-center lg:gap-5 lg:pt-[108px]">
           <Eyebrow>INDUSTRIES · FASHION & APPAREL</Eyebrow>
           <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
-            Collections that{' '}
-            <span className="relative inline-block">
-              sell out,
-              <span className="absolute -top-[0.5em] right-[0.1em] hidden rotate-[-8deg] bg-paper rounded-[6px] border-2 px-2 py-0.5 font-sans text-[clamp(10px,0.9vw,13px)] font-black tracking-[0.14em] sm:block" style={{ color: RUST, borderColor: RUST }} aria-hidden="true">SOLD OUT</span>
-            </span>{' '}
+            Collections that sell out,{' '}
             <span style={{ color: RUST }}>not sit out.</span>
           </h1>
           <p className="m-0 max-w-[560px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for fashion and ethnic wear labels, built for drops, sizes and complete looks.</p>
@@ -70,30 +66,12 @@ function Hero() {
             </span>
             <span className="text-[11.5px] text-muted">1,240 on the waitlist</span>
           </div>
-          <div className="xp-float absolute top-[56%] left-[max(24px,calc((100vw-1200px)/2-24px))] flex w-[176px] flex-col gap-2 rounded-[18px] border border-line bg-surface p-3 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-2s' }}>
-            <span className="flex gap-1.5">
-              {['kurta', 'palazzo', 'juttis'].map((k) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={k} src={IMG(k)} alt="" width={120} height={120} className="aspect-square w-0 flex-1 rounded-[9px] object-cover" />
-              ))}
-            </span>
-            <span className="flex items-center justify-between text-[12px]"><b>Shop the look</b><span className="text-muted">3 pieces</span></span>
-          </div>
           <div className="xp-float absolute top-[20%] right-[max(24px,calc((100vw-1200px)/2-40px))] flex w-[184px] flex-col gap-2 rounded-[18px] border border-line bg-surface p-3.5 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-1s' }}>
             <span className="text-[10.5px] font-bold tracking-[0.1em] text-muted uppercase">Your size</span>
             <span className="flex gap-1">
               {['XS', 'S', 'M', 'L'].map((z) => <span key={z} className={cn('flex h-7 flex-1 items-center justify-center rounded-[7px] text-[11.5px] font-bold', z === 'M' ? 'bg-ink text-paper' : 'border border-line')}>{z}</span>)}
             </span>
             <span className="flex items-center gap-1.5 text-[11.5px] text-forest"><Check /> Fits like your usual M</span>
-          </div>
-          <div className="xp-float absolute top-[54%] right-[max(24px,calc((100vw-1200px)/2-24px))] flex w-[184px] items-center gap-3 rounded-[18px] border border-line bg-surface p-3.5 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-3s' }}>
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] text-paper" style={{ background: RUST }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3" /></svg>
-            </span>
-            <span className="flex flex-col leading-tight">
-              <b className="text-[13px]">M → L exchange</b>
-              <span className="text-[11.5px] text-muted">Not a refund</span>
-            </span>
           </div>
         </div>
 
