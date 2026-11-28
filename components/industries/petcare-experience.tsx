@@ -7,6 +7,7 @@ import { StartProjectButton } from '@/components/site/lead-drawer';
 import { serviceHref } from '@/lib/site-data';
 import { cn } from '@/lib/utils';
 import { Audit, Check, Packages, Questions, type Pkg } from './industry-kit';
+import '@/components/about/about-exp.css';
 import './industry-exp.css';
 
 const NAVY = '#22304F';
@@ -59,36 +60,35 @@ function Hero() {
   const g = GAUGE[s.step];
   return (
     <Scene scene={s} screens={2.4} label="Petcare" className="bg-paper">
-      <div className="mx-auto grid h-full max-w-page content-start gap-6 px-4 pt-[100px] pb-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:content-center lg:items-center lg:gap-12 lg:pt-[84px]">
-        <div className="flex flex-col gap-5">
-          <Eyebrow>INDUSTRIES · PETCARE</Eyebrow>
-          <h1 className="m-0 font-display text-[clamp(36px,5.4vw,76px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
-            Keep every bowl <span style={{ color: '#B5771F' }}>full.</span>
-          </h1>
-          <p className="m-0 max-w-[480px] text-[clamp(15px,1.4vw,18px)] leading-relaxed text-muted">Shopify stores for pet food, treats and care brands, built around each pet: profiles, the right portions, and reorders that arrive before the bag runs out.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <StartProjectButton source="industry-petcare-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
-              Plan my pet store <ArrowIcon className="text-lime" />
-            </StartProjectButton>
-            <a href="#petcare-audit" className="inline-flex min-h-12 items-center rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-              Free store audit
-            </a>
-          </div>
+      <div className="xp-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
+      <div className="relative mx-auto flex h-full max-w-page flex-col items-center gap-4 px-4 pt-[104px] pb-6 text-center lg:gap-5 lg:pt-[112px]">
+        <Eyebrow>INDUSTRIES · PETCARE</Eyebrow>
+        <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+          Keep every bowl <span style={{ color: '#B5771F' }}>full.</span>
+        </h1>
+        <p className="m-0 max-w-[580px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for pet food, treats and care brands, built around each pet: profiles, the right portions, and reorders that arrive before the bag runs out.</p>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <StartProjectButton source="industry-petcare-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
+            Plan my pet store <ArrowIcon className="text-lime" />
+          </StartProjectButton>
+          <a href="#petcare-audit" className="hidden min-h-12 items-center rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink sm:inline-flex">
+            Free store audit
+          </a>
         </div>
-        <div className="relative mx-auto w-full max-w-[480px]">
-          <div className="relative mx-auto hidden aspect-square w-[min(100%,calc(100svh-260px))] sm:block">
-            <span className="absolute top-[-4%] left-1/2 size-[12%] -translate-x-1/2 rounded-full border-[6px] border-[#C9A25A]" aria-hidden="true" />
+        <div className="relative mt-3 flex min-h-0 w-full max-w-[900px] flex-1 items-start justify-center">
+          <div className="relative aspect-square h-full max-h-[440px]">
+            <span className="absolute top-[-5%] left-1/2 size-[12%] -translate-x-1/2 rounded-full border-[6px] border-[#C9A25A]" aria-hidden="true" />
             <div className="pc-swing absolute inset-0 overflow-hidden rounded-full border-[10px] border-[#F6DD92] shadow-[0_30px_70px_rgba(120,80,20,.25)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/work/photos/fetch.webp" alt="A golden retriever next to a full food bowl" width={1200} height={1200} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <span className="absolute top-[8%] -right-2 flex items-center gap-2 rounded-chip bg-surface py-1.5 pr-3.5 pl-1.5 shadow-[0_14px_40px_rgba(7,16,9,.12)]">
-              <span className="flex size-7 items-center justify-center rounded-full text-paper" style={{ background: NAVY }}><Paw className="size-4" /></span>
-              <b className="text-[12.5px]">Bruno · Golden retriever · 28 kg</b>
-            </span>
           </div>
-          <div className="relative flex items-center gap-4 rounded-[22px] bg-surface p-4 shadow-[0_24px_60px_rgba(7,16,9,.14)] sm:absolute sm:-bottom-6 sm:-left-6 sm:w-[320px]" aria-live="polite">
-            <Bag level={g.days / 30} className="h-[88px] w-auto shrink-0" />
+          <span className="absolute top-[12%] right-0 hidden items-center gap-2 rounded-chip bg-surface py-1.5 pr-3.5 pl-1.5 shadow-[0_14px_40px_rgba(7,16,9,.12)] md:flex lg:right-[4%]" aria-hidden="true">
+            <span className="flex size-7 items-center justify-center rounded-full text-paper" style={{ background: NAVY }}><Paw className="size-4" /></span>
+            <b className="text-[12.5px]">Bruno · Golden retriever · 28 kg</b>
+          </span>
+          <div className="absolute bottom-0 left-0 flex w-[min(320px,100%)] items-center gap-4 rounded-[22px] bg-surface p-4 text-left shadow-[0_24px_60px_rgba(7,16,9,.14)] md:bottom-[10%] lg:left-[2%]" aria-live="polite">
+            <Bag level={g.days / 30} className="h-[80px] w-auto shrink-0" />
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-[10.5px] font-bold tracking-[0.1em] uppercase" style={{ color: '#B5771F' }}>Bruno’s food</span>
               <b className="font-display text-[22px] leading-none tracking-[-0.04em] tabular-nums">{g.days} days left</b>
@@ -203,7 +203,7 @@ function Profile() {
 
 /* ---------- 3. Reorders on WhatsApp ---------- */
 
-const CHAT = [
+const CHAT: { me: boolean; t: string; img?: boolean }[] = [
   { me: false, t: 'Bruno’s food runs out in about 5 days. Send the usual 6 kg adult kibble?' },
   { me: true, t: 'Yes please' },
   { me: false, t: 'Done, it arrives Thursday. Add his dental chews too? ₹349' },
@@ -211,6 +211,7 @@ const CHAT = [
   { me: false, t: 'Added. ₹2,648 in total. Pay by UPI or cash on delivery?' },
   { me: true, t: 'UPI' },
   { me: false, t: 'Paid. Bruno’s bowl is covered for another month.' },
+  { me: true, t: 'It’s here! He found it before I did', img: true },
 ];
 const CHAT_POINTS = ['Reminders timed to each pet’s portion', 'Reorder, add-ons and payment in one chat', 'Delay, skip or change size anytime'];
 
@@ -247,8 +248,12 @@ function Reorder() {
           </div>
           <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden p-3">
             {CHAT.map((m, i) => (
-              <span key={i} className={cn('max-w-[82%] rounded-[14px] px-3 py-2 text-[12.5px] leading-snug shadow-sm transition-[opacity,translate] duration-500', m.me ? 'self-end rounded-br-[4px] bg-[#D8F5C6]' : 'self-start rounded-bl-[4px] bg-surface', i <= s.step ? 'translate-y-0 opacity-100' : 'hidden translate-y-2 opacity-0')}>
-                {m.t}
+              <span key={i} className={cn('max-w-[82%] rounded-[14px] px-3 py-2 text-[12.5px] leading-snug shadow-sm transition-[opacity,translate] duration-500', m.me ? 'self-end rounded-br-[4px] bg-[#D8F5C6]' : 'self-start rounded-bl-[4px] bg-surface', m.img && 'flex w-[72%] flex-col gap-1.5 p-1.5 pb-2', i <= s.step ? 'translate-y-0 opacity-100' : 'hidden translate-y-2 opacity-0')}>
+                {m.img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src="/work/photos/fetch-1.webp" alt="" width={600} height={600} loading="lazy" className="aspect-[4/3] w-full rounded-[10px] object-cover" />
+                ) : null}
+                <span className={m.img ? 'px-1.5' : ''}>{m.t}</span>
               </span>
             ))}
           </div>
@@ -321,8 +326,13 @@ function Club() {
       <div className="grid gap-3 md:grid-cols-3">
         {CLUB.map((c, i) => (
           <article key={c.t} className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface">
-            <div className="flex h-[170px] items-center justify-center transition-transform duration-500 group-hover:scale-[1.03]" style={{ background: i === 1 ? NAVY : WARM }}>
-              <ClubArt art={c.art} />
+            <div className="relative flex h-[170px] items-center justify-center overflow-hidden" style={{ background: i === 1 ? NAVY : WARM }}>
+              {c.art === 'gift' ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/work/photos/fetch-2.webp" alt="" width={800} height={600} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+              ) : (
+                <span className="flex h-full items-center transition-transform duration-500 group-hover:scale-[1.04]"><ClubArt art={c.art} /></span>
+              )}
             </div>
             <div className="flex flex-col gap-1.5 p-5">
               <b className="font-display text-[20px] tracking-[-0.045em]">{c.t}</b>

@@ -7,6 +7,7 @@ import { StartProjectButton } from '@/components/site/lead-drawer';
 import { serviceHref } from '@/lib/site-data';
 import { cn } from '@/lib/utils';
 import { Audit, Check, Packages, Questions, type Pkg } from './industry-kit';
+import '@/components/about/about-exp.css';
 import './industry-exp.css';
 
 const HERB = '#2F5A24';
@@ -48,28 +49,27 @@ function Hero() {
   const day = s.step + 1;
   return (
     <Scene scene={s} screens={2.4} label="Supplements and wellness" className="bg-paper">
-      <div className="mx-auto grid h-full max-w-page content-start gap-6 px-4 pt-[100px] pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:content-center lg:items-center lg:gap-14 lg:pt-[84px]">
-        <div className="flex flex-col gap-5">
-          <Eyebrow>INDUSTRIES · SUPPLEMENTS & WELLNESS</Eyebrow>
-          <h1 className="m-0 font-display text-[clamp(36px,5.4vw,76px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
-            Built for the <span style={{ color: HERB }}>daily dose.</span>
-          </h1>
-          <p className="m-0 max-w-[480px] text-[clamp(15px,1.4vw,18px)] leading-relaxed text-muted">Shopify stores for supplement and wellness brands, built around the habit: clear labels, goal-based stacks and subscriptions that ship before the jar runs out.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <StartProjectButton source="industry-supplements-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
-              Plan my supplement store <ArrowIcon className="text-lime" />
-            </StartProjectButton>
-            <a href="#supplements-audit" className="inline-flex min-h-12 items-center rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
-              Free store audit
-            </a>
-          </div>
+      <div className="xp-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
+      <div className="relative mx-auto flex h-full max-w-page flex-col items-center gap-4 px-4 pt-[104px] pb-6 text-center lg:gap-5 lg:pt-[112px]">
+        <Eyebrow>INDUSTRIES · SUPPLEMENTS & WELLNESS</Eyebrow>
+        <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
+          Built for the <span style={{ color: HERB }}>daily dose.</span>
+        </h1>
+        <p className="m-0 max-w-[580px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for supplement and wellness brands, built around the habit: clear labels, goal-based stacks and subscriptions that ship before the jar runs out.</p>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <StartProjectButton source="industry-supplements-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
+            Plan my supplement store <ArrowIcon className="text-lime" />
+          </StartProjectButton>
+          <a href="#supplements-audit" className="hidden min-h-12 items-center rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink sm:inline-flex">
+            Free store audit
+          </a>
         </div>
-        <div className="relative mx-auto w-full max-w-[540px]">
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-panel sm:block">
+        <div className="relative mt-2 w-full max-w-[900px] min-h-0 flex-1">
+          <div className="absolute inset-0 overflow-hidden rounded-panel">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/work/photos/supplements.webp" alt="Supplement jars on a wooden table" width={1200} height={900} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/work/photos/supplements.webp" alt="Supplement jars and a glass of water on a kitchen counter" width={1200} height={900} fetchPriority="high" className="sp-zoom absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
           </div>
-          <div className="relative rounded-[24px] bg-surface p-4 shadow-[0_30px_70px_rgba(7,16,9,.16)] sm:absolute sm:-bottom-10 sm:-left-8 sm:w-[300px]" aria-hidden="true">
+          <div className="absolute right-3 bottom-3 w-[min(300px,calc(100%-24px))] rounded-[22px] bg-surface p-4 text-left shadow-[0_30px_70px_rgba(7,16,9,.2)] sm:right-5 sm:bottom-5" aria-hidden="true">
             <div className="mb-3 flex items-center justify-between">
               <span className="flex flex-col">
                 <span className="text-[10.5px] font-bold tracking-[0.1em] text-forest uppercase">Daily magnesium</span>
@@ -89,6 +89,10 @@ function Hero() {
               <span className="leading-snug">{day >= 30 ? <><b>Month 2 is here.</b> Same habit, no reorder.</> : day >= 24 ? <><b>Refill ships tomorrow.</b> Skip or swap anytime.</> : <>Refill ships on day 25, before the jar runs out.</>}</span>
             </div>
           </div>
+          <span className="absolute top-4 left-4 hidden items-center gap-2 rounded-chip bg-surface/95 px-3.5 py-2 text-[12.5px] font-semibold text-forest shadow-[0_14px_40px_rgba(7,16,9,.12)] sm:flex" aria-hidden="true">
+            <span className="flex size-5 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
+            Lab tested · report per batch
+          </span>
         </div>
       </div>
     </Scene>
@@ -135,7 +139,11 @@ function Stack() {
             Want a quiz like this? <ArrowIcon size={14} className="text-lime" />
           </StartProjectButton>
         </div>
-        <div className="rounded-panel p-[clamp(16px,2.6vw,28px)]" style={{ background: SOFT }}>
+        <div className="relative overflow-hidden rounded-panel p-[clamp(16px,2.6vw,28px)] pt-[clamp(120px,16vw,200px)]" style={{ background: SOFT }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/work/photos/indian-supplement-brand-1.webp" alt="" width={1200} height={900} loading="lazy" className="absolute inset-x-0 top-0 h-[62%] w-full object-cover" />
+          <span className="absolute inset-x-0 top-0 h-[62%] bg-[linear-gradient(180deg,transparent_45%,#EAF0E1)]" aria-hidden="true" />
+          <div className="relative">
           <div className="overflow-hidden rounded-[22px] bg-surface shadow-[0_24px_60px_rgba(7,16,9,.1)]" aria-live="polite">
             <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
               <b className="font-display text-[17px] tracking-[-0.04em]">Your daily stack</b>
@@ -177,6 +185,7 @@ function Stack() {
             </div>
           </div>
           <p className="m-0 mt-3 px-1 text-[12px] text-muted">An example quiz. On your store it follows your own products, doses and approved claims.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -279,9 +288,10 @@ function Loop() {
               </span>
             );
           })}
-          <div className="absolute inset-[26%] flex flex-col items-center justify-center rounded-full bg-white/5 text-center">
-            <Jar className="h-[58%] w-auto" />
-            <b className="mt-1 text-[13px]">Ships every 30 days</b>
+          <div className="absolute inset-[22%] overflow-hidden rounded-full border-4 border-white/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/work/photos/tend-2.webp" alt="" width={600} height={600} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgba(7,16,9,.85))] px-3 pt-6 pb-[14%] text-center text-[12.5px] font-bold">Ships every 30 days</span>
           </div>
         </div>
       </div>
@@ -302,6 +312,10 @@ function Answers() {
             When they ask, <span className="text-sage">you’re the answer.</span>
           </h2>
           <p className="m-0 max-w-[440px] text-[15px] leading-relaxed text-muted">Supplement buyers research first, on Google and now in ChatGPT and other assistants. We write ingredient and goal pages, and structure your product data, so both can find and quote you.</p>
+          <div className="relative hidden h-[180px] overflow-hidden rounded-[22px] lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/work/photos/indian-supplement-brand-2.webp" alt="A shopper reading on her phone next to a weekly pill organiser" width={1200} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
           <div className="flex gap-2" role="tablist" aria-label="Where the answer shows">
             {([['ai', 'AI assistant'], ['google', 'Google']] as const).map(([k, l]) => (
               <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn('h-10 cursor-pointer rounded-chip border px-4 text-[13.5px] font-semibold transition-colors', tab === k ? 'border-ink bg-ink text-paper' : 'border-line bg-surface hover:border-ink')}>
