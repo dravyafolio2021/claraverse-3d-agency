@@ -121,7 +121,7 @@ export function Questions({ industry, n, title, items }: { industry: string; n: 
   );
 }
 
-export function Audit({ industry, label, n, bullets, challenges, tint, accent }: { industry: string; label: string; n: string; bullets: string[]; challenges: string[]; tint: string; accent: string }) {
+export function Audit({ industry, label, n, bullets, challenges, tint, accent, what = 'store audit', kind = 'industry' }: { industry: string; label: string; n: string; bullets: string[]; challenges: string[]; tint: string; accent: string; what?: string; kind?: 'industry' | 'service' }) {
   const [url, setUrl] = useState('');
   const [email, setEmail] = useState('');
   const [pick, setPick] = useState<number | null>(null);
@@ -134,7 +134,7 @@ export function Audit({ industry, label, n, bullets, challenges, tint, accent }:
     setState('sending');
     try {
       await coraBrowser().leads.create(
-        { name: email.trim().split('@')[0], email: email.trim(), source: `industry-${industry}-audit`, need: `Free ${label} store audit`, store_url: url.trim(), message: `Free ${label} store audit\nStore: ${url.trim()}\nBiggest challenge: ${pick !== null ? challenges[pick] : 'Not given'}` },
+        { name: email.trim().split('@')[0], email: email.trim(), source: `${kind}-${industry}-audit`, need: `Free ${label} ${what}`, store_url: url.trim(), message: `Free ${label} ${what}\nStore: ${url.trim()}\nBiggest challenge: ${pick !== null ? challenges[pick] : 'Not given'}` },
         { page: window.location.pathname },
       );
       setState('done');
@@ -144,10 +144,10 @@ export function Audit({ industry, label, n, bullets, challenges, tint, accent }:
   }
 
   return (
-    <section id={`${industry}-audit`} aria-label={`Free ${label} store audit`} className="gutter mx-auto max-w-page scroll-mt-28 pt-[clamp(88px,11vw,144px)]">
+    <section id={`${industry}-audit`} aria-label={`Free ${label} ${what}`} className="gutter mx-auto max-w-page scroll-mt-28 pt-[clamp(88px,11vw,144px)]">
       <div className="grid gap-8 overflow-hidden rounded-panel p-[clamp(22px,4vw,52px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14" style={{ background: tint }}>
         <div className="flex flex-col gap-5">
-          <Eyebrow>{n} · FREE {label.toUpperCase()} STORE AUDIT</Eyebrow>
+          <Eyebrow>{n} · FREE {label.toUpperCase()} {what.toUpperCase()}</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(26px,3.4vw,44px)] leading-[1.03] font-semibold tracking-[-0.055em]">Get a plan <span style={{ color: accent }}>in two days.</span></h2>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {bullets.map((x) => (
