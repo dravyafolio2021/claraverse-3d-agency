@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eyebrow, Scene, useScene, type V } from '@/components/about/about-experience';
 import { ArrowIcon } from '@/components/brand';
 import { StartProjectButton } from '@/components/site/lead-drawer';
@@ -23,39 +23,87 @@ const SPOTS = [
 
 function Hero() {
   const s = useScene(3);
+  const copy = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const c = copy.current;
+    const f = frame.current;
+    if (!c || !f) return;
+    const set = () => f.style.setProperty('--copy', `${c.offsetTop + c.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(c);
+    return () => ro.disconnect();
+  }, []);
   return (
     <Scene scene={s} screens={2.6} label="Fashion and apparel" className="bg-paper">
       <div className="fx-hero absolute inset-0">
         <div className="xp-dots pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true" />
-        <div className="fx-copy relative z-[2] mx-auto flex max-w-page flex-col items-center gap-4 px-4 pt-[104px] text-center lg:gap-5 lg:pt-[112px]">
+        <div ref={copy} className="fx-copy relative z-[2] mx-auto flex max-w-page flex-col items-center gap-4 px-4 pt-[100px] text-center lg:gap-5 lg:pt-[108px]">
           <Eyebrow>INDUSTRIES · FASHION & APPAREL</Eyebrow>
           <h1 className="m-0 max-w-[900px] font-display text-[clamp(36px,6vw,84px)] leading-[0.98] font-semibold tracking-[-0.065em] text-balance">
-            Collections that sell out, <span style={{ color: RUST }}>not sit out.</span>
+            Collections that{' '}
+            <span className="relative inline-block">
+              sell out,
+              <span className="absolute -top-[0.5em] right-[0.1em] hidden rotate-[-8deg] bg-paper rounded-[6px] border-2 px-2 py-0.5 font-sans text-[clamp(10px,0.9vw,13px)] font-black tracking-[0.14em] sm:block" style={{ color: RUST, borderColor: RUST }} aria-hidden="true">SOLD OUT</span>
+            </span>{' '}
+            <span style={{ color: RUST }}>not sit out.</span>
           </h1>
           <p className="m-0 max-w-[560px] text-[clamp(15px,1.5vw,18px)] leading-relaxed text-muted">Shopify stores for fashion and ethnic wear labels, built for drops, sizes and complete looks.</p>
           <div className="flex flex-wrap justify-center gap-2.5">
             <StartProjectButton source="industry-fashion-hero" className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-chip border-0 bg-ink px-6 text-[14px] font-semibold text-paper">
               Plan my fashion store <ArrowIcon className="text-lime" />
             </StartProjectButton>
-            <a href="#fashion-audit" className="hidden min-h-12 items-center sm:inline-flex rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink">
+            <a href="#fashion-audit" className="hidden min-h-12 items-center rounded-chip border border-ink/15 bg-surface px-5 text-[14px] font-semibold text-ink no-underline hover:border-ink sm:inline-flex">
               Free store audit
             </a>
           </div>
         </div>
-        {[
-          { t: 'Drop · Fri 7 pm', x: '6%', y: '30%' },
-          { t: 'Your size · M', x: '84%', y: '26%' },
-          { t: 'Shop the look', x: '8%', y: '56%' },
-          { t: 'Exchange, not refund', x: '80%', y: '52%' },
-        ].map((c, i) => (
-          <span key={c.t} className="fx-copy xp-float absolute z-[1] hidden rounded-chip border border-line bg-surface px-3.5 py-2 text-[12.5px] font-semibold whitespace-nowrap text-forest shadow-[0_14px_40px_rgba(7,16,9,0.08)] xl:block" style={{ left: c.x, top: c.y, animationDelay: `${-i * 1.3}s` }} aria-hidden="true">
-            {c.t}
-          </span>
-        ))}
-        <div className="fx-frame absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
+
+        <div className="fx-copy pointer-events-none absolute inset-0 z-[1] hidden xl:block" aria-hidden="true">
+          <div className="xp-float absolute top-[22%] left-[max(24px,calc((100vw-1200px)/2-40px))] flex w-[188px] flex-col gap-2 rounded-[18px] border border-line bg-surface p-3.5 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]">
+            <span className="flex items-center justify-between text-[10.5px] font-bold tracking-[0.1em] text-muted uppercase">
+              Drop 04 <span className="flex items-center gap-1.5 text-forest"><span className="size-1.5 animate-pulse rounded-full bg-leaf" />Fri 7 pm</span>
+            </span>
+            <span className="flex gap-1.5 font-display text-[18px] font-semibold tracking-[-0.04em] tabular-nums">
+              {['02', '14', '22'].map((n, i) => <span key={i} className="flex-1 rounded-[8px] bg-paper py-1 text-center">{n}</span>)}
+            </span>
+            <span className="text-[11.5px] text-muted">1,240 on the waitlist</span>
+          </div>
+          <div className="xp-float absolute top-[56%] left-[max(24px,calc((100vw-1200px)/2-24px))] flex w-[176px] flex-col gap-2 rounded-[18px] border border-line bg-surface p-3 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-2s' }}>
+            <span className="flex gap-1.5">
+              {['kurta', 'palazzo', 'juttis'].map((k) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={k} src={IMG(k)} alt="" width={120} height={120} className="aspect-square w-0 flex-1 rounded-[9px] object-cover" />
+              ))}
+            </span>
+            <span className="flex items-center justify-between text-[12px]"><b>Shop the look</b><span className="text-muted">3 pieces</span></span>
+          </div>
+          <div className="xp-float absolute top-[20%] right-[max(24px,calc((100vw-1200px)/2-40px))] flex w-[184px] flex-col gap-2 rounded-[18px] border border-line bg-surface p-3.5 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-1s' }}>
+            <span className="text-[10.5px] font-bold tracking-[0.1em] text-muted uppercase">Your size</span>
+            <span className="flex gap-1">
+              {['XS', 'S', 'M', 'L'].map((z) => <span key={z} className={cn('flex h-7 flex-1 items-center justify-center rounded-[7px] text-[11.5px] font-bold', z === 'M' ? 'bg-ink text-paper' : 'border border-line')}>{z}</span>)}
+            </span>
+            <span className="flex items-center gap-1.5 text-[11.5px] text-forest"><Check /> Fits like your usual M</span>
+          </div>
+          <div className="xp-float absolute top-[54%] right-[max(24px,calc((100vw-1200px)/2-24px))] flex w-[184px] items-center gap-3 rounded-[18px] border border-line bg-surface p-3.5 text-left shadow-[0_18px_44px_rgba(7,16,9,.08)]" style={{ animationDelay: '-3s' }}>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] text-paper" style={{ background: RUST }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3" /></svg>
+            </span>
+            <span className="flex flex-col leading-tight">
+              <b className="text-[13px]">M → L exchange</b>
+              <span className="text-[11.5px] text-muted">Not a refund</span>
+            </span>
+          </div>
+        </div>
+
+        <div ref={frame} className="fx-frame absolute inset-0 z-[1] overflow-hidden" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={IMG('look')} alt="" width={1600} height={1067} fetchPriority="high" className="fx-look absolute inset-0 h-full w-full object-cover" />
           <span className="fx-shade absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(20,10,4,.6))]" />
+          <span className="fx-tag absolute flex items-center gap-2 rounded-chip bg-surface/90 px-3 py-1.5 text-[12px] font-semibold text-ink backdrop-blur">
+            <span className="size-2 rounded-full" style={{ background: RUST }} /> Lookbook · The Courtyard edit
+          </span>
           <div className="fx-spots absolute">
             {SPOTS.map((p) => (
               <span key={p.k} className="fx-spot absolute" style={{ left: p.x, top: p.y, '--a': p.a } as V}>

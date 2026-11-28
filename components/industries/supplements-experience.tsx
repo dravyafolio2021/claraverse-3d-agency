@@ -13,26 +13,6 @@ import './industry-exp.css';
 const HERB = '#2F5A24';
 const SOFT = '#EAF0E1';
 
-/** A jar in the site's flat illustration style. */
-function Jar({ className, label = true }: { className?: string; label?: boolean }) {
-  return (
-    <svg viewBox="0 0 220 280" className={className} aria-hidden="true">
-      <path d="M38 196c-26-40-14-104 30-126-8 44 2 92 30 126z" fill="#2C4A22" />
-      <path d="M182 200c22-34 14-84-14-108 2 40-6 78-30 108z" fill="#4F7D35" />
-      <rect x="62" y="40" width="96" height="40" rx="12" fill="#2C4A22" />
-      <rect x="52" y="74" width="116" height="190" rx="26" fill="#F3F1EA" />
-      {label ? (
-        <>
-          <rect x="70" y="128" width="80" height="72" rx="10" fill="#D7F57A" />
-          <rect x="82" y="144" width="56" height="7" rx="3.5" fill="#2C4A22" />
-          <rect x="82" y="160" width="40" height="5" rx="2.5" fill="#2C4A22" opacity=".55" />
-          <rect x="82" y="172" width="48" height="5" rx="2.5" fill="#2C4A22" opacity=".55" />
-        </>
-      ) : null}
-    </svg>
-  );
-}
-
 function Capsule({ c = '#D7F57A', className }: { c?: string; className?: string }) {
   return (
     <svg viewBox="0 0 40 18" className={className} aria-hidden="true">
@@ -195,54 +175,146 @@ function Stack() {
 /* ---------- 3. Trust, read off the label ---------- */
 
 const PROOF = [
-  { t: 'The dose, in plain numbers', d: 'How much of each ingredient, per serving, right under the name.', pos: 'xl:left-0 xl:top-[10%]' },
-  { t: 'Lab report for every batch', d: 'A test certificate shoppers can open from the product page.', pos: 'xl:right-0 xl:top-[14%]' },
-  { t: 'Licences on show', d: 'FSSAI licence and certifications where shoppers look for them.', pos: 'xl:left-[2%] xl:top-[48%]' },
-  { t: 'What is not inside', d: 'No added sugar, the allergens and every other ingredient listed.', pos: 'xl:right-[2%] xl:top-[50%]' },
-  { t: 'Reviews from day 30', d: 'Reviews that say how long the buyer has been taking it.', pos: 'xl:left-[10%] xl:bottom-[2%]' },
+  { t: 'The dose, in plain numbers', d: 'How much of each ingredient per serving, right under the name.' },
+  { t: 'A lab report for every batch', d: 'An independent test certificate, one tap from the product page.' },
+  { t: 'Licences on show', d: 'FSSAI licence and GMP certification where buyers look for them.' },
+  { t: 'What is not inside', d: 'Allergens and everything left out, said plainly.' },
+  { t: 'Reviews from day 30', d: 'Reviews that say how long the buyer has been taking it.' },
 ];
+
+/** A detailed jar in the site's flat illustration style. */
+function LabelJar({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 260 340" className={className} aria-hidden="true">
+      <ellipse cx="130" cy="326" rx="96" ry="10" fill="#2C4A22" opacity=".14" />
+      <path d="M44 236c-30-48-16-124 36-150-10 52 2 108 36 150z" fill="#2C4A22" />
+      <path d="M218 242c26-40 16-100-16-128 2 48-8 92-36 128z" fill="#4F7D35" />
+      <rect x="74" y="44" width="112" height="48" rx="14" fill="#2C4A22" />
+      {[86, 100, 114, 128, 142, 156, 170].map((x) => <rect key={x} x={x} y="52" width="4" height="32" rx="2" fill="#203A18" />)}
+      <rect x="62" y="86" width="136" height="232" rx="30" fill="#F3F1EA" />
+      <path d="M76 120c0-14 8-22 20-24v200c-12-2-20-10-20-24z" fill="#fff" opacity=".7" />
+      <rect x="80" y="148" width="100" height="104" rx="12" fill="#D7F57A" />
+      <path d="M96 168c10-10 22-10 26 0-8 10-18 10-26 0z" fill="#2C4A22" />
+      <rect x="96" y="184" width="68" height="9" rx="4.5" fill="#2C4A22" />
+      <rect x="96" y="200" width="50" height="6" rx="3" fill="#2C4A22" opacity=".55" />
+      <rect x="96" y="212" width="58" height="6" rx="3" fill="#2C4A22" opacity=".55" />
+      <rect x="96" y="232" width="30" height="10" rx="5" fill="#2C4A22" />
+      <g transform="translate(190 300) rotate(-18)"><rect width="34" height="14" rx="7" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M17 0h10a7 7 0 010 14H17z" fill="#D7F57A" stroke="#2C4A22" strokeWidth="1.4" /></g>
+      <g transform="translate(26 304) rotate(12)"><rect width="34" height="14" rx="7" fill="#F3F1EA" stroke="#2C4A22" strokeWidth="1.4" /><path d="M17 0h10a7 7 0 010 14H17z" fill="#B9C8F2" stroke="#2C4A22" strokeWidth="1.4" /></g>
+    </svg>
+  );
+}
+
+function Row({ on, done, children, className }: { on: boolean; done: boolean; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cn('relative rounded-[10px] px-3 py-2 transition-[background-color,box-shadow] duration-500', on ? 'bg-[#D7F57A] shadow-[inset_3px_0_0_#2C4A22]' : done ? 'bg-[#F4F7EE]' : 'bg-transparent', className)}>
+      {children}
+    </div>
+  );
+}
 
 function Trust() {
   const s = useScene(PROOF.length);
+  const st = s.step;
   return (
-    <Scene scene={s} screens={3.2} label="Trust on the label" className="text-ink" >
-      <div className="absolute inset-0 -z-0" style={{ background: SOFT }} aria-hidden="true" />
-      <div className="relative mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
-        <div className="flex flex-col gap-3 lg:gap-5">
+    <Scene scene={s} screens={3.4} label="Trust on the label" className="text-ink">
+      <div className="absolute inset-0" style={{ background: SOFT }} aria-hidden="true" />
+      <div className="relative mx-auto grid h-full max-w-page content-start gap-5 px-4 pt-[84px] pb-6 sm:content-center lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
+        <div className="flex flex-col gap-4 lg:gap-6">
           <Eyebrow>02 · TRUST</Eyebrow>
           <h2 className="m-0 font-display text-[clamp(24px,3.2vw,44px)] leading-[1.02] font-semibold tracking-[-0.055em]">
             Designed for <span style={{ color: HERB }}>label readers.</span>
           </h2>
-          <p className="m-0 hidden max-w-[400px] text-[15px] leading-relaxed text-muted sm:block">Supplements are bought on trust. Every product page answers the questions a careful buyer asks before the first order.</p>
-          <ol className="m-0 flex list-none flex-col gap-1 p-0 xl:hidden" aria-live="polite">
-            {PROOF.map((p, i) => (
-              <li key={p.t} className={cn('flex items-center gap-2.5 text-[14px] transition-opacity duration-500', i <= s.step ? 'opacity-100' : 'opacity-35')}>
-                <span className={cn('flex size-5 shrink-0 items-center justify-center rounded-full', i <= s.step ? 'bg-ink text-lime' : 'bg-white text-sage')}><Check /></span>
-                <b className="font-semibold">{p.t}</b>
-              </li>
-            ))}
+          <p className="m-0 hidden max-w-[420px] text-[15px] leading-relaxed text-muted sm:block">Supplements are bought on trust. Each product page answers the five questions a careful buyer asks before the first order.</p>
+          <ol className="m-0 flex list-none flex-col gap-1 p-0" aria-live="polite">
+            {PROOF.map((p, i) => {
+              const on = i === st;
+              return (
+                <li key={p.t} className={cn('flex gap-3 rounded-[16px] px-3 py-2.5 transition-[background-color,opacity] duration-500', on ? 'bg-surface shadow-[0_14px_34px_rgba(36,74,26,.1)]' : '', i > st ? 'opacity-40' : 'opacity-100')}>
+                  <span className={cn('mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-500', i < st ? 'bg-ink text-lime' : on ? 'bg-lime text-ink' : 'bg-white text-sage')}>{i < st ? <Check /> : i + 1}</span>
+                  <span className="flex flex-col">
+                    <b className="text-[15px]">{p.t}</b>
+                    <span className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? '1fr' : '0fr' }}>
+                      <span className="overflow-hidden text-[13.5px] leading-relaxed text-muted"><span className="block pt-0.5">{p.d}</span></span>
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         </div>
-        <div className="relative h-[min(46svh,420px)] sm:h-[min(58svh,520px)] lg:h-[min(70svh,600px)]">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="relative h-full">
-              <Jar className="h-full w-auto" label={false} />
-              <div className="absolute top-[45.5%] left-[31.8%] flex h-[25.7%] w-[36.4%] flex-col justify-center gap-[6%] rounded-[8%] bg-[#D7F57A] px-[5%]">
-                <b className="font-display text-[clamp(9px,1.4vw,15px)] leading-none tracking-[-0.04em] text-[#2C4A22]">Calm night</b>
-                <span className="text-[clamp(6px,0.8vw,9px)] leading-tight font-semibold text-[#2C4A22]">Magnesium glycinate 400 mg</span>
-                <span className="flex gap-[6%]">
-                  {[0, 1, 2].map((i) => <span key={i} className={cn('h-[4px] flex-1 rounded-full transition-colors duration-500', i < s.step ? 'bg-[#2C4A22]' : 'bg-[#2C4A22]/25')} />)}
+
+        <div className="relative hidden h-[min(66svh,560px)] items-center justify-center sm:flex">
+          <LabelJar className="absolute left-0 h-[78%] w-auto lg:left-[2%]" />
+          <div className="relative ml-auto w-[min(360px,64%)] rounded-[22px] bg-surface p-4 shadow-[0_30px_70px_rgba(36,74,26,.16)] lg:mr-[2%]" aria-hidden="true">
+            <div className="flex items-end justify-between border-b-[6px] border-ink pb-2">
+              <span className="flex flex-col">
+                <b className="font-display text-[20px] leading-none tracking-[-0.04em]">Supplement facts</b>
+                <span className="mt-1 text-[11px] text-muted">Serving size 1 capsule · 30 servings</span>
+              </span>
+              <span className="text-[10px] font-semibold text-muted">Calm night</span>
+            </div>
+            <div className="flex justify-between px-3 pt-2 pb-1 text-[10px] font-bold tracking-[0.06em] text-muted uppercase">
+              <span>Per capsule</span><span>% RDA</span>
+            </div>
+            <Row on={st === 0} done={st > 0}>
+              <span className="flex items-baseline justify-between gap-2 text-[13px]">
+                <span><b>Magnesium</b> <span className="text-muted">(as glycinate)</span></span>
+                <span className="flex gap-4 tabular-nums"><b>400 mg</b><span className="w-8 text-right">95%</span></span>
+              </span>
+            </Row>
+            <Row on={st === 0} done={st > 0}>
+              <span className="flex items-baseline justify-between gap-2 text-[13px]">
+                <b>L-theanine</b>
+                <span className="flex gap-4 tabular-nums"><b>100 mg</b><span className="w-8 text-right">–</span></span>
+              </span>
+            </Row>
+            <Row on={st === 3} done={st > 3} className="mt-1">
+              <span className="flex flex-col gap-1.5">
+                <span className="text-[11.5px] text-muted">Other ingredients: plant cellulose (capsule).</span>
+                <span className="flex flex-wrap gap-1">
+                  {['No added sugar', 'Gluten free', 'No artificial colours'].map((x) => (
+                    <span key={x} className="flex items-center gap-1 rounded-chip border border-line bg-surface px-2 py-0.5 text-[10.5px] font-semibold">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#B42318" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                      {x.replace(/^No /, '')}
+                    </span>
+                  ))}
                 </span>
-              </div>
+              </span>
+            </Row>
+            <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-line pt-2">
+              <Row on={st === 1} done={st > 1} className="!px-2.5">
+                <span className="flex items-center gap-2">
+                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="4" fill="#071009" />{[[3, 3], [15, 3], [3, 15]].map(([x, y]) => <g key={`${x}${y}`}><rect x={x} y={y} width="8" height="8" rx="1" fill="#fff" /><rect x={x + 2} y={y + 2} width="4" height="4" fill="#071009" /></g>)}<rect x="16" y="16" width="3" height="3" fill="#fff" /><rect x="20" y="20" width="3" height="3" fill="#fff" /><rect x="16" y="21" width="2" height="2" fill="#fff" /></svg>
+                  <span className="flex flex-col leading-tight">
+                    <b className="text-[11.5px]">Lab report</b>
+                    <span className="text-[10.5px] text-muted">Batch MG-2611</span>
+                  </span>
+                </span>
+              </Row>
+              <Row on={st === 2} done={st > 2} className="!px-2.5">
+                <span className="flex items-center gap-2">
+                  <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full border-2 border-[#2C4A22] text-[7.5px] font-black text-[#2C4A22]">GMP</span>
+                  <span className="flex flex-col leading-tight">
+                    <b className="text-[11.5px]">FSSAI licensed</b>
+                    <span className="text-[10.5px] text-muted">Lic. no. on pack</span>
+                  </span>
+                </span>
+              </Row>
             </div>
           </div>
-          {PROOF.map((p, i) => (
-            <div key={p.t} className={cn('absolute hidden w-[200px] flex-col gap-1 rounded-[16px] bg-surface p-3.5 shadow-[0_18px_44px_rgba(7,16,9,.1)] transition-[opacity,translate,scale] duration-500 xl:flex', p.pos, i <= s.step ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-95 opacity-0')}>
-              <span className="flex size-6 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
-              <b className="text-[14px] leading-snug">{p.t}</b>
-              <span className="text-[12.5px] leading-snug text-muted">{p.d}</span>
-            </div>
-          ))}
+          <div className={cn('absolute right-[6%] bottom-[2%] flex w-[260px] flex-col gap-1.5 rounded-[18px] bg-ink p-4 text-paper shadow-[0_24px_60px_rgba(7,16,9,.3)] transition-[opacity,translate] duration-500 lg:right-[10%]', st >= 4 ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0')} aria-hidden="true">
+            <span className="flex items-center justify-between text-[11px]">
+              <span className="text-[#E3B25B]">★★★★★</span>
+              <span className="rounded-chip bg-lime px-2 py-0.5 font-bold text-ink">Taking it 34 days</span>
+            </span>
+            <b className="text-[13.5px] leading-snug">“Easy to take, no aftertaste, and the refill always lands on time.”</b>
+            <span className="text-[11px] text-subtle">Verified buyer · Pune</span>
+          </div>
+          <span className={cn('absolute top-[6%] left-[30%] flex items-center gap-2 rounded-chip bg-surface px-3 py-1.5 text-[12px] font-semibold shadow-[0_14px_34px_rgba(36,74,26,.14)] transition-[opacity,translate] duration-500', st >= 1 ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')} aria-hidden="true">
+            <span className="flex size-5 items-center justify-center rounded-full bg-ink text-lime"><Check /></span>
+            Independently lab tested
+          </span>
         </div>
       </div>
     </Scene>
