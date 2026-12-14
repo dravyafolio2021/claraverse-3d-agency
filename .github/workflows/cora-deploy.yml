@@ -35,7 +35,7 @@ jobs:
     env:
       CORA_OIDC_URL: 'https://claraverse.in/wp-json/cora-sites/v1/deploy/oidc'
       CORA_AUDIENCE: 'cora:claraverse.in'
-      CORA_THEME_REF: 'cr_5c4d9dff82ae3d8044dd6256'
+      CORA_THEME_REF: 'cr_151b1bd99c961458bfcaf231'
       CORA_BRANCH: 'redesign/blog-guides'
       CORA_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       CORA_TRIGGER: ${{ github.event_name }}
