@@ -11,7 +11,7 @@ export type Guide = {
   reader_url?: string; published_at?: string;
 };
 
-type Envelope<T> = {data: T; meta?: {total?: number; next_cursor?: string | null}; code?: string; message?: string};
+type Envelope<T> = {data: T; meta?: {total?: number; next_cursor?: string | null}; code?: string; message?: string; error?: {code?: string; message?: string} | string};
 class CoraReadError extends Error {
   constructor(public status: number, public code: string) { super('CORA website data: ' + status + ' ' + code); }
 }
@@ -28,7 +28,10 @@ async function read<T>(path: string): Promise<Envelope<T>> {
     try {
       const response = await fetch(url, {headers: {Authorization: 'Bearer ' + key, 'X-Cora-Site': site, Accept: 'application/json'}, cache: 'force-cache', signal: AbortSignal.timeout(20000)});
       const body = await response.json() as Envelope<T>;
-      if (!response.ok) throw new CoraReadError(response.status, typeof body.code === 'string' ? body.code : 'request_failed');
+      if (!response.ok) {
+        const code = typeof body.code === 'string' ? body.code : typeof body.error === 'object' && body.error !== null && typeof body.error.code === 'string' ? body.error.code : typeof body.error === 'string' ? body.error : 'request_failed';
+        throw new CoraReadError(response.status, code);
+      }
       if (!Object.prototype.hasOwnProperty.call(body, 'data')) throw new Error('Invalid CORA response envelope.');
       return body;
     } catch (e) {
