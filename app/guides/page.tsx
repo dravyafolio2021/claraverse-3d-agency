@@ -15,13 +15,20 @@ export const metadata: Metadata = {
 
 function chapterCount(g: Guide) { return g.chapter_count ?? g.chapters?.length ?? 0; }
 function label(g: Guide) { return g.kind ? g.kind.replace(/[_-]/g,' ') : 'Guide'; }
+// Covers use the short workspace topic; the full guide title remains visible in the card.
+function coverTitle(g: Guide) {
+  const topic = g.topic?.trim();
+  if (topic) return topic;
+  const title = g.title.replace(/^The\s+/i, '').split(':')[0].trim();
+  return title || 'Guide';
+}
 function Book({g}: {g: Guide}) {
   return <div className="guide-book" aria-label={g.title}>
     <div className="guide-book-face">
       {g.cover?.url ? <img src={g.cover.url} alt="" width={g.cover.width} height={g.cover.height} loading="lazy" /> : null}
       <div className="guide-book-shade" />
       <span className="guide-book-label">{label(g)}</span>
-      <div className="guide-book-text"><strong>{g.title}</strong><div><span>{chapterCount(g) ? chapterCount(g) + ' chapters' : 'Claraverse guide'}</span></div></div>
+      <div className="guide-book-text"><strong>{coverTitle(g)}</strong><div><span>{chapterCount(g) ? chapterCount(g) + ' chapters' : 'Guide'}</span></div></div>
     </div>
   </div>;
 }
