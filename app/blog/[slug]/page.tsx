@@ -58,37 +58,31 @@ export default async function ArticlePage({ params }: Props) {
     <PageShell footerCta={false}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title, description: a.excerpt, datePublished: a.published_at, author: { '@type': 'Organization', name: author }, image: a.cover?.url, mainEntityOfPage: url }) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title, description: a.excerpt, datePublished: a.published_at, author: { '@type': 'Organization', name: author }, image: a.cover?.url, mainEntityOfPage: url }).replace(/</g, "\\u003c") }}
       />
       <ReadProgress target="#article-body" />
       <article>
-        {/* Masthead rule, then a centred editorial header */}
-        <header className="gutter mx-auto max-w-page pt-[clamp(32px,5vw,64px)]">
-          <div className="flex items-center justify-between gap-3 border-y border-ink py-2.5 text-[11px] font-semibold tracking-[0.12em] text-forest uppercase sm:py-3 sm:text-[12px]">
-            <Link href="/blog" className="inline-flex items-center gap-2 text-forest no-underline hover:text-ink">
-              <ArrowIcon className="rotate-180" size={12} /> The Claraverse Journal
-            </Link>
-            <span className="hidden sm:inline">{cat || 'Notes from the studio'}</span>
-            <span>{formatDate(a.published_at)}</span>
-          </div>
-          <div className="mx-auto flex max-w-[920px] flex-col items-center gap-6 pt-[clamp(36px,5vw,72px)] text-center">
-            {cat ? <span className="rounded-chip bg-mint px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] text-forest uppercase sm:hidden">{cat}</span> : null}
-            <h1 className="m-0 font-display text-[clamp(30px,4.4vw,62px)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">{a.title}</h1>
-            {a.excerpt ? <p className="m-0 max-w-[680px] text-[clamp(16px,1.4vw,20px)] leading-[1.6] text-pretty text-muted">{a.excerpt}</p> : null}
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14px] text-muted">
-              <b className="text-ink">By {author}</b>
-              <span aria-hidden="true" className="text-line-strong">/</span>
-              <span>{readTime(a)}</span>
+        <header className="editorial-dark editorial-hero">
+          <div className="gutter mx-auto max-w-page editorial-hero-grid">
+            <div className="editorial-copy">
+              <nav aria-label="Breadcrumb" className="editorial-crumb"><Link href="/blog">← Journal</Link><span>/</span><span>{cat || 'Insights'}</span></nav>
+              <h1>{a.title}</h1>
+              {a.excerpt ? <p className="editorial-description">{a.excerpt}</p> : null}
+              <div className="editorial-byline">
+                <span className="editorial-avatar" aria-hidden="true">{author.slice(0,1).toUpperCase()}</span>
+                <span><strong>{author}</strong><small>{[formatDate(a.published_at),readTime(a)].filter(Boolean).join(' · ')}</small></span>
+              </div>
+            </div>
+            <div className="editorial-hero-cover">
+              {a.cover?.url ? <img src={a.cover.url} srcSet={a.cover.srcset || undefined} alt={a.cover.alt || ''} width={a.cover.width || undefined} height={a.cover.height || undefined} fetchPriority="high" /> : <span className="editorial-cover-type">{a.title}</span>}
+              {cat ? <span className="editorial-cover-badge">{cat}</span> : null}
+              {readTime(a) ? <span className="editorial-cover-time">{readTime(a)}</span> : null}
             </div>
           </div>
-          {a.cover?.url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={a.cover.url} srcSet={a.cover.srcset || undefined} alt={a.cover.alt || ''} width={a.cover.width || undefined} height={a.cover.height || undefined} className="mt-[clamp(36px,5vw,64px)] block aspect-[16/8] w-full rounded-panel object-cover" />
-          ) : null}
         </header>
-
-        <div className="gutter bp-wrap mx-auto max-w-page pt-[clamp(40px,6vw,88px)]">
-          <aside className="bp-side">
+        <div className="editorial-paper">
+        <div className="gutter mx-auto max-w-page editorial-reading-grid">
+          <aside className="bp-side editorial-toc">
             {toc.length ? (
               <>
                 <p className="m-0 mb-3 font-display text-[11px] font-semibold tracking-[0.16em] text-sage">IN THIS ARTICLE</p>
@@ -109,11 +103,11 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </div>
           </aside>
-          <div className="flex min-w-0 flex-col gap-8">
+          <div className="editorial-main flex min-w-0 flex-col gap-5">
             {toc.length ? (
-              <details className="group rounded-[18px] border border-line bg-surface lg:hidden">
+              <details id="article-contents" className="group editorial-mobile-toc rounded-[18px] border border-line bg-surface">
                 <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-display text-[12px] font-semibold tracking-[0.14em] text-forest [&::-webkit-details-marker]:hidden">
-                  IN THIS ARTICLE · {toc.length} PARTS
+                  In this article · {toc.length} sections
                   <span className="text-[18px] leading-none text-ink transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <ol className="m-0 list-none border-t border-line px-5 py-2">
@@ -128,8 +122,8 @@ export default async function ArticlePage({ params }: Props) {
                 </ol>
               </details>
             ) : null}
-            <div id="article-body" className="bp-body bp-drop" dangerouslySetInnerHTML={{ __html: html }} />
-            <div className="flex flex-wrap items-center gap-4 border-t border-ink pt-6">
+            <div id="article-body" className="bp-body editorial-body" dangerouslySetInnerHTML={{ __html: html }} />
+            <div className="editorial-author-card flex flex-wrap items-center gap-4 border border-line rounded-card bg-surface p-5">
               <span className="flex size-12 items-center justify-center rounded-full bg-ink font-display text-[15px] font-semibold text-lime" aria-hidden="true">
                 {author.slice(0, 1).toUpperCase()}
               </span>
@@ -146,6 +140,20 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </div>
           </div>
+          <aside className="editorial-rail">
+            <div className="editorial-rail-card editorial-dark">
+              <span className="editorial-kicker">CLARAVERSE · SHOPIFY EXPERTS</span>
+              <h2>Reading is the first step.<br/><span>Growth is the next.</span></h2>
+              <p>Find the conversion opportunities in your Shopify store. Let's turn this insight into action.</p>
+              <StartProjectButton source={`blog-${a.slug}-sidebar`} className="editorial-cta">Request a CRO audit <ArrowIcon size={14}/></StartProjectButton>
+              <Link href="/guides" className="editorial-secondary-link">Explore free guides →</Link>
+            </div>
+          </aside>
+        </div>
+        </div>
+        <div className="editorial-mobile-bar">
+          {toc.length ? <a href="#article-contents" className="editorial-mobile-contents">☰ Contents</a> : null}
+          <StartProjectButton source={`blog-${a.slug}-mobile`} className="editorial-cta">Request a CRO audit <ArrowIcon size={14}/></StartProjectButton>
         </div>
       </article>
 
