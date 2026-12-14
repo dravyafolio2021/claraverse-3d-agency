@@ -146,7 +146,7 @@ export default async function ArticlePage({ params }: Props) {
               <h2>Reading is the first step.<br/><span>Growth is the next.</span></h2>
               <p>Find the conversion opportunities in your Shopify store. Let's turn this insight into action.</p>
               <StartProjectButton source={`blog-${a.slug}-sidebar`} className="editorial-cta">Request a CRO audit <ArrowIcon size={14}/></StartProjectButton>
-              <Link href="/guides" className="editorial-secondary-link">Explore free guides →</Link>
+              <Link href="/resources/guides" className="editorial-secondary-link">Explore free guides →</Link>
             </div>
           </aside>
         </div>
