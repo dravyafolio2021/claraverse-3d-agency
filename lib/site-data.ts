@@ -46,7 +46,7 @@ export const industryFocus: Record<string, string[]> = {
 export const resources = {
   learn: [
     { name: 'Journal', href: '/blog' },
-    { name: 'Shopify guides', href: '/guides' },
+    { name: 'Shopify guides', href: '/resources/guides' },
   ],
   proof: [
     { name: 'Case studies', href: '/work' },
