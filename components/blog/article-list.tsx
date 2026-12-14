@@ -13,7 +13,9 @@ export function ArticleList({ articles, categories }: { articles: Article[]; cat
   const cats = [...new Set(articles.map((a) => a.category).filter(Boolean) as string[])];
   const [filter, setFilter] = useState<string | null>(null);
   const [page, setPage] = useState(0);
-  const shown = filter ? articles.filter((a) => a.category === filter) : articles;
+  const [search, setSearch] = useState('');
+  const query = search.trim().toLowerCase();
+  const shown = articles.filter(a => (!filter || a.category === filter) && (!query || [a.title, a.excerpt, categoryLabel(a.category,categories)].filter(Boolean).join(' ').toLowerCase().includes(query)));
   const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
   const slice = shown.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
   const pick = (c: string | null) => {
@@ -26,9 +28,10 @@ export function ArticleList({ articles, categories }: { articles: Article[]; cat
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex flex-col gap-4">
           <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">MORE FROM THE JOURNAL</p>
-          <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">Earlier notes.</h2>
+          <h2 className="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-semibold tracking-[-0.055em]">Explore all articles.</h2>
         </div>
-        {cats.length > 1 && articles.length >= 6 ? (
+        <label className="journal-search"><span className="sr-only">Search articles</span><input type="search" value={search} placeholder="Search articles…" onChange={e=>{setSearch(e.target.value);setPage(0);}}/></label>
+        {cats.length > 1 ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
             {[null, ...cats].map((c) => (
               <button
@@ -44,6 +47,7 @@ export function ArticleList({ articles, categories }: { articles: Article[]; cat
           </div>
         ) : null}
       </div>
+      {!shown.length ? <p role="status" className="text-muted">No articles match your search. Try another topic or keyword.</p> : null}
       <div className="bl-grid">
         {slice.map((a) => (
           <ArticleCard key={a.slug} a={a} categories={categories} />
