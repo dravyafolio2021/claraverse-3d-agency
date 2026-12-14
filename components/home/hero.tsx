@@ -1,8 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { createGlobe, type GlobeHandle } from '@/lib/dot-globe-engine';
 import { LAND_POINTS } from '@/lib/land-points';
 
 type Market = 'all' | 'us' | 'eu' | 'in';
@@ -40,7 +36,7 @@ const globeDots = (() => {
 })();
 function GlobeFallback() {
   return (
-    <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false" style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}>
+    <svg data-globe-fallback suppressHydrationWarning viewBox="0 0 600 600" aria-hidden="true" focusable="false" style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}>
       <defs><radialGradient id="hero-earth-light" cx="33%" cy="30%" r="75%"><stop offset="0" stopColor="#FFFFFF"/><stop offset=".62" stopColor="#F0F5E8"/><stop offset="1" stopColor="#D9E4CB"/></radialGradient></defs>
       <circle cx="300" cy="300" r="267.12" fill="none" stroke="#80BF24" strokeOpacity=".18" strokeWidth="5"/>
       <circle cx="300" cy="300" r="252" fill="url(#hero-earth-light)" stroke="#244A1A" strokeOpacity=".16"/>
@@ -51,35 +47,8 @@ function GlobeFallback() {
 
 /** Hero: headline, calls to action, the dotted globe and the market selector that steers it. */
 export function Hero() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const globe = useRef<GlobeHandle | null>(null);
-  const [market, setMarket] = useState<Market>('all');
-
-  useEffect(() => {
-    if (!wrap.current) return;
-    try {
-      const g = createGlobe(wrap.current, { scale: 0.42, rate: 5 });
-      globe.current = g;
-      return () => {
-        g.destroy();
-        globe.current = null;
-      };
-    } catch (error) {
-      // The server-rendered globe remains visible even if the browser cannot start Canvas2D.
-      console.warn('Interactive globe unavailable; showing static globe.', error);
-    }
-  }, []);
-
-  function pick(id: Market) {
-    setMarket(id);
-    const g = globe.current;
-    if (!g) return;
-    g.opt.filter = id === 'all' ? null : id;
-    g.focus(id === 'all' ? 'world' : id, id === 'all' ? 2 : 1e9);
-  }
-
   return (
-    <section className="gutter relative mx-auto flex max-w-page flex-col items-center gap-[22px] pt-[clamp(44px,7vw,80px)] text-center">
+    <section data-hero-globe className="gutter relative mx-auto flex max-w-page flex-col items-center gap-[22px] pt-[clamp(44px,7vw,80px)] text-center">
       <p className="m-0 inline-flex items-center gap-2 rounded-chip border border-line bg-surface py-[7px] pr-3.5 pl-2 text-[13px] font-medium text-forest">
         <span className="rounded-chip bg-lime px-2 py-[3px] text-[11px] font-semibold text-ink">NEW</span>
         Agentic Shopify studio · IN · US · EU
@@ -118,9 +87,9 @@ export function Hero() {
       </div>
 
       <div className="relative mt-[18px] aspect-square w-full max-w-[600px]" data-speed="0.12">
-        <div ref={wrap} className="absolute inset-[-4%] cursor-grab touch-pan-y" role="img" aria-label="Interactive illustration of our core markets: United States, Europe and India">
+        <div data-globe-stage className="absolute inset-[-4%] cursor-grab touch-pan-y" role="img" aria-label="Interactive illustration of our core markets: United States, Europe and India">
           <GlobeFallback />
-          <canvas className="relative block h-full w-full" style={{position:'absolute',inset:0,width:'100%',height:'100%'}} />
+          <canvas suppressHydrationWarning className="relative block h-full w-full" style={{position:'absolute',inset:0,width:'100%',height:'100%',visibility:'hidden'}} />
         </div>
       </div>
 
@@ -128,15 +97,17 @@ export function Hero() {
         <p className="m-0 font-display text-[11px] font-semibold tracking-[0.16em] text-forest">OUR CORE MARKETS</p>
         <div role="tablist" aria-label="Markets" className="grid w-full max-w-[420px] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
           {MARKETS.map((m) => {
-            const on = market === m.id;
+            const on = m.id === 'all';
             return (
               <button
                 key={m.id}
                 type="button"
                 role="tab"
                 aria-selected={on}
-                onClick={() => pick(m.id)}
-                className={`flex min-h-[68px] min-w-0 cursor-pointer items-center gap-2.5 rounded-tile border-[1.5px] py-3 pr-3 pl-3 sm:gap-3 sm:pr-[22px] sm:pl-3.5 text-left text-ink transition-all duration-200 ${on ? 'border-ink bg-lime' : 'border-line bg-surface hover:border-line-strong'}`}
+                data-globe-market={m.id}
+                data-globe-label={NOTES[m.id]}
+                suppressHydrationWarning
+                className={`flex min-h-[68px] min-w-0 cursor-pointer items-center gap-2.5 rounded-tile border-[1.5px] py-3 pr-3 pl-3 sm:gap-3 sm:pr-[22px] sm:pl-3.5 text-left text-ink transition-all duration-200 border-line bg-surface hover:border-line-strong aria-selected:border-ink aria-selected:bg-lime`}
               >
                 <span className="flex size-9 shrink-0 sm:size-10 items-center justify-center rounded-[12px] bg-mint">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -151,8 +122,8 @@ export function Hero() {
             );
           })}
         </div>
-        <p className="m-0 min-h-[22px] text-sm text-muted" aria-live="polite">
-          {NOTES[market]}
+        <p className="m-0 min-h-[22px] text-sm text-muted" aria-live="polite" data-globe-note suppressHydrationWarning>
+          {NOTES.all}
         </p>
       </div>
     </section>
