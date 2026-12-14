@@ -46,9 +46,9 @@
 .guide-card-visual:hover .guide-book{transform:translateY(-4px) rotate(-2deg)}
 .guide-card-info{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .guide-card-info .guide-tag{background:var(--color-mint);color:var(--color-forest);border:0}
-.guide-card-info h3{font-family:var(--font-display);font-size:18px;line-height:1.35;letter-spacing:-.04em;margin:0}
-.guide-card-info h3 a{color:var(--color-ink);text-decoration:none}
-.guide-card-info p{color:var(--color-muted);font-size:14px;line-height:1.6;margin:0}
+.guide-card-info h3{font-family:var(--font-display);font-size:18px;line-height:1.35;letter-spacing:-.04em;margin:0;min-height:2.7em}
+.guide-card-info h3 a{color:var(--color-ink);text-decoration:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+.guide-card-info p{color:var(--color-muted);font-size:14px;line-height:1.6;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;overflow-wrap:break-word}
 .guide-card-meta{color:var(--color-muted);font-size:12px;margin-top:auto}
 .guide-read-link{display:inline-flex;align-items:center;gap:8px;color:var(--color-forest);font-weight:700;font-size:14px;text-decoration:none}
 .guide-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:48px 20px;border:1px solid var(--color-line);border-radius:24px;background:white}
