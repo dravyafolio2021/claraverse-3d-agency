@@ -10,7 +10,7 @@ import './guides.css';
 export const metadata: Metadata = {
   title: 'Guides & playbooks | Claraverse',
   description: 'Practical Shopify, CRO and D2C growth guides from the Claraverse studio.',
-  alternates: { canonical: '/guides' },
+  alternates: { canonical: '/resources/guides' },
 };
 
 function chapterCount(g: Guide) { return g.chapter_count ?? g.chapters?.length ?? 0; }
