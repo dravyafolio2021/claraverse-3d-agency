@@ -9,7 +9,7 @@
 //   2. moves what cannot run on static hosting (API routes, middleware, proxy) into .cora/aside/;
 //   3. marks metadata routes / route handlers force-static and gives dynamic pages without generateStaticParams
 //      a placeholder param, as Cora's own server build does;
-//   4. writes .env.production.local from the repository secrets (CORA_API_URL, CORA_SITE_ID, CORA_SECRET_KEY,
+//   4. writes .env.production.local from this run's Cora build values (CORA_API_URL, CORA_SITE_ID, CORA_SECRET_KEY,
 //      CORA_PUBLISHABLE_KEY, optional CORA_SITE_URL).
 // Running it twice is safe. Node 18+, no dependencies.
 import fs from 'node:fs';
@@ -191,10 +191,10 @@ try { // keep the project's own lines, replace Cora's; a secret that is missing 
   kept = prev.filter((l) => l.trim() && !l.startsWith('# Cora build') && !ENV_KEYS.some((k) => new RegExp('^\\s*(export\\s+)?' + k + '\\s*=').test(l)));
 } catch { /* none */ }
 const lines = Object.entries(env).filter(([k, v]) => v || k !== 'NEXT_PUBLIC_SITE_URL').map(([k, v]) => `${k}=${v}`);
-fs.writeFileSync(envFile, [...kept, '# Cora build (from the repository secrets)', ...lines].join('\n') + '\n');
+fs.writeFileSync(envFile, [...kept, '# Cora build (values for this run, from Cora)', ...lines].join('\n') + '\n');
 say('Wrote .env.production.local: ' + lines.map((l) => l.split('=')[0] + (l.endsWith('=') ? ' (empty)' : '')).join(', '));
-if (!api) warn('CORA_API_URL is not set (repository secret). Pages that read Cora data will be empty or fail. In Cora › Canvas › Build, press "Set up GitHub build" again.');
-if (!env.CORA_SECRET_KEY) warn('CORA_SECRET_KEY is not set (repository secret). Pages that read Cora data at build time will be empty.');
+if (!api) warn('CORA_API_URL is not set (the "Get a build key from Cora" step gives it). Pages that read Cora data will be empty or fail. In Cora › Canvas › Build, press "Set up again".');
+if (!env.CORA_SECRET_KEY) warn('CORA_SECRET_KEY is not set (the "Get a build key from Cora" step gives it). Pages that read Cora data at build time will be empty.');
 if (!env.NEXT_PUBLIC_CORA_KEY) say('No publishable key: Cora forms and bookings in the browser show "Cora is not configured".');
 
 say('Ready for next build.');
