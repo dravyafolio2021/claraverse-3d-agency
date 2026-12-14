@@ -107,12 +107,14 @@ ${eslint}  return {
     output: 'export',
     trailingSlash: base.trailingSlash ?? true,
     images: { ...(base.images || {}), unoptimized: true },
+    // Type errors are checked by the workflow's own "Type check" step (tsc, set-aside files excluded), which blocks the
+    // upload in enforce mode. next build cannot do it here: the API routes moved aside for static hosting break its check.
     typescript: { ...(base.typescript || {}), ignoreBuildErrors: true },
   };
 }
 `;
 fs.writeFileSync(path.join(app, wrapperName), body);
-say(`Wrote ${wrapperName}: output 'export', trailingSlash (default true), images.unoptimized, typescript.ignoreBuildErrors${next16 ? '' : ', eslint.ignoreDuringBuilds'}.`);
+say(`Wrote ${wrapperName}: output 'export', trailingSlash (default true), images.unoptimized, typescript.ignoreBuildErrors (types are checked by the workflow\'s Type check step instead)${next16 ? '' : ', eslint.ignoreDuringBuilds'}.`);
 
 // ---------------------------------------------------------------------------------------------- 2. set aside
 const moved = [];
