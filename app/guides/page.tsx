@@ -21,7 +21,7 @@ function Book({g}: {g: Guide}) {
       {g.cover?.url ? <img src={g.cover.url} alt="" width={g.cover.width} height={g.cover.height} loading="lazy" /> : null}
       <div className="guide-book-shade" />
       <span className="guide-book-label">{label(g)}</span>
-      <div className="guide-book-text"><strong>{g.title}</strong><div><span>{chapterCount(g) ? chapterCount(g) + ' chapters' : 'Claraverse guide'}</span><b>CLARAVERSE</b></div></div>
+      <div className="guide-book-text"><strong>{g.title}</strong><div><span>{chapterCount(g) ? chapterCount(g) + ' chapters' : 'Claraverse guide'}</span></div></div>
     </div>
   </div>;
 }
@@ -58,16 +58,17 @@ export default async function GuidesPage() {
       <div className="gutter mx-auto max-w-page">
         {featured ? <>
           <section id="featured-guide" aria-label="Featured playbook">
-            <h2 className="guide-section-title">Start with the latest. <span>Then keep going.</span></h2>
+            <h2 className="guide-section-title">Featured <span>playbook.</span></h2>
             <article className="guide-feature editorial-dark">
               <div className="guide-feature-cover"><Book g={featured}/></div>
               <div className="guide-feature-copy">
                 <div className="guide-tags"><span className="guide-tag guide-tag-accent">Featured</span><span className="guide-tag">{label(featured)}</span>{featured.topic ? <span className="guide-tag">{featured.topic}</span> : null}</div>
                 <h3>{featured.title}</h3>
                 {featured.summary ? <p>{featured.summary}</p> : null}
+                <div className="guide-tags" aria-label="Guide details">{chapterCount(featured) ? <span className="guide-tag">{chapterCount(featured)} chapters</span> : null}{featured.read_time ? <span className="guide-tag">{featured.read_time} read</span> : null}{featured.capture && featured.capture !== 'off' && typeof featured.free_chapters === 'number' && featured.free_chapters > 0 ? <span className="guide-tag">{featured.free_chapters} free {featured.free_chapters === 1 ? 'chapter' : 'chapters'}</span> : null}</div>
                 {featured.chapters?.length ? <ol className="guide-chapters">{featured.chapters.slice(0,4).map((c,i)=><li key={c.slug || i}><span>{String(i+1).padStart(2,'0')}</span><b>{c.label || c.title || 'Chapter '+(i+1)}</b>{c.locked ? <small aria-label="Locked">🔒</small> : null}</li>)}</ol> : null}
                 <a href={guideReaderHref(featured)} className="editorial-cta guide-feature-button">Start reading {featured.read_time ? ' · '+featured.read_time : ''} <ArrowIcon size={15}/></a>
-                {featured.capture && featured.capture !== 'off' ? <small className="guide-note">Continue in the guide reader. Some chapters may require sign-up.</small> : null}
+                {featured.capture && featured.capture !== 'off' ? <small className="guide-note">Read the free chapters in the guide reader, then unlock the rest.</small> : null}
               </div>
             </article>
           </section>
