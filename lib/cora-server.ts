@@ -26,7 +26,7 @@ async function read<T>(path: string): Promise<Envelope<T>> {
   let last: unknown;
   for (let i = 0; i < 3; i++) {
     try {
-      const response = await fetch(url, {headers: {Authorization: 'Bearer ' + key, 'X-Cora-Site': site, Accept: 'application/json'}, cache: 'no-store', signal: AbortSignal.timeout(20000)});
+      const response = await fetch(url, {headers: {Authorization: 'Bearer ' + key, 'X-Cora-Site': site, Accept: 'application/json'}, cache: 'force-cache', signal: AbortSignal.timeout(20000)});
       const body = await response.json() as Envelope<T>;
       if (!response.ok) throw new CoraReadError(response.status, typeof body.code === 'string' ? body.code : 'request_failed');
       if (!Object.prototype.hasOwnProperty.call(body, 'data')) throw new Error('Invalid CORA response envelope.');
