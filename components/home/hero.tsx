@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LAND_POINTS } from '@/lib/land-points';
+import { LOGOS } from './stack-logos';
 
 type Market = 'all' | 'us' | 'eu' | 'in';
 
@@ -61,20 +62,18 @@ export function Hero() {
         </span>{' '}
         to work.
       </h1>
-      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-[22px] gap-y-3" aria-label="Built for Shopify, ChatGPT and Claude">
-        <span className="inline-flex items-center gap-2 text-[20px] font-bold italic tracking-[-0.04em] sm:text-[22px]">
-          <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M5 7h14l1.5 15.5a1.5 1.5 0 0 1-1.5 1.6H5a1.5 1.5 0 0 1-1.5-1.6z" fill="#80BF24"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="#244A1A" strokeWidth="1.8" strokeLinecap="round"/><text x="12" y="20" textAnchor="middle" fontFamily="Inter,Arial,sans-serif" fontWeight="700" fontSize="11" fill="#F7F8F4">S</text></svg>
-          shopify
-        </span>
+      <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:gap-x-7" aria-label="Platforms we work with">
+        <a href="https://www.shopify.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center" aria-label="Shopify">
+          <img src="https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-primary-logo-456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f.svg" alt="Shopify" className="block h-[26px] w-auto max-w-[122px] object-contain sm:h-[30px] sm:max-w-[136px]" />
+        </a>
         <span aria-hidden="true" className="hidden h-7 w-px bg-line-strong sm:block"/>
-        <span className="inline-flex items-center gap-2 text-[18px] font-medium tracking-[-0.02em] sm:text-[19px]">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#071009" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 4.3v8.6L12 19.7l-7.5-4.3V6.8z"/><path d="M12 7.5l3.8 2.2v4.4L12 16.3l-3.8-2.2V9.7z"/><path d="M12 2.5v5M19.5 6.8l-3.7 2.9M19.5 15.4l-3.7-1.3M12 21.5v-5M4.5 15.4l3.7-1.3M4.5 6.8l3.7 2.9"/></svg>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[19px] font-medium tracking-[-0.02em] text-ink no-underline sm:text-[22px]">
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="#000000" aria-hidden="true"><path d={LOGOS.openai.d}/></svg>
           ChatGPT
-        </span>
-        <span className="inline-flex items-center gap-2 text-[20px] font-medium tracking-[-0.02em] sm:text-[22px]" style={{fontFamily:"Georgia, 'Times New Roman', serif"}}>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="#D97757" strokeWidth="2.4" strokeLinecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
-          Claude
-        </span>
+        </a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center" aria-label="Claude">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_AI_logo.svg" alt="Claude" className="block h-[24px] w-auto max-w-[116px] object-contain sm:h-[27px] sm:max-w-[130px]" />
+        </a>
       </div>
       <p className="m-0 font-display text-[clamp(17px,2.4vw,22px)] font-medium tracking-[-0.04em]">the intelligence behind your commerce.</p>
       <div className="flex flex-wrap justify-center gap-2.5">
