@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { createGlobe, type GlobeHandle } from '@/lib/dot-globe-engine';
+import { LAND_POINTS } from '@/lib/land-points';
 
 type Market = 'all' | 'us' | 'eu' | 'in';
 
@@ -20,6 +21,34 @@ const NOTES: Record<Market, string> = {
   in: 'India · Shopify stores for ambitious D2C brands',
 };
 
+// The same landmask and initial projection as the canvas engine. Rendered in static HTML
+// so a slow/missing client bundle, unsupported canvas or reduced-motion user never sees a blank hero.
+const globeDots = (() => {
+  const buckets = ['', '', '', ''];
+  const d = Math.PI / 180, yaw = 2 * d, pitch = 28 * d, radius = 252;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  for (let i = 0; i < LAND_POINTS.length; i += 2) {
+    const lat = LAND_POINTS[i] / 10 * d, lon = LAND_POINTS[i + 1] / 10 * d;
+    const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    if (z2 <= .02) continue;
+    const bucket = z2 > .75 ? 3 : z2 > .5 ? 2 : z2 > .25 ? 1 : 0;
+    buckets[bucket] += 'M' + (300 + x1 * radius).toFixed(1) + ' ' + (300 - y2 * radius).toFixed(1) + 'h.01';
+  }
+  return buckets;
+})();
+function GlobeFallback() {
+  return (
+    <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false" style={{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}>
+      <defs><radialGradient id="hero-earth-light" cx="33%" cy="30%" r="75%"><stop offset="0" stopColor="#FFFFFF"/><stop offset=".62" stopColor="#F0F5E8"/><stop offset="1" stopColor="#D9E4CB"/></radialGradient></defs>
+      <circle cx="300" cy="300" r="267.12" fill="none" stroke="#80BF24" strokeOpacity=".18" strokeWidth="5"/>
+      <circle cx="300" cy="300" r="252" fill="url(#hero-earth-light)" stroke="#244A1A" strokeOpacity=".16"/>
+      {globeDots.map((points,i)=><path key={i} d={points} fill="none" stroke="#244A1A" strokeOpacity={[.28,.5,.75,.95][i]} strokeWidth={[2.1,2.6,3.1,3.5][i]} strokeLinecap="round"/>)}
+    </svg>
+  );
+}
+
 /** Hero: headline, calls to action, the dotted globe and the market selector that steers it. */
 export function Hero() {
   const wrap = useRef<HTMLDivElement>(null);
@@ -28,12 +57,17 @@ export function Hero() {
 
   useEffect(() => {
     if (!wrap.current) return;
-    const g = createGlobe(wrap.current, { scale: 0.42, rate: 5 });
-    globe.current = g;
-    return () => {
-      g.destroy();
-      globe.current = null;
-    };
+    try {
+      const g = createGlobe(wrap.current, { scale: 0.42, rate: 5 });
+      globe.current = g;
+      return () => {
+        g.destroy();
+        globe.current = null;
+      };
+    } catch (error) {
+      // The server-rendered globe remains visible even if the browser cannot start Canvas2D.
+      console.warn('Interactive globe unavailable; showing static globe.', error);
+    }
   }, []);
 
   function pick(id: Market) {
@@ -85,7 +119,8 @@ export function Hero() {
 
       <div className="relative mt-[18px] aspect-square w-full max-w-[600px]" data-speed="0.12">
         <div ref={wrap} className="absolute inset-[-4%] cursor-grab touch-pan-y" role="img" aria-label="Interactive illustration of our core markets: United States, Europe and India">
-          <canvas className="block h-full w-full" />
+          <GlobeFallback />
+          <canvas className="relative block h-full w-full" style={{position:'absolute',inset:0,width:'100%',height:'100%'}} />
         </div>
       </div>
 
