@@ -8,10 +8,10 @@ export function Cover({ a, label, size = 'card', className = '' }: { a: Article;
   const t = articleTile(a);
   const fs = size === 'card' ? 'text-[clamp(20px,1.9vw,26px)]' : size === 'feature' ? 'text-[clamp(24px,3vw,42px)]' : 'text-[clamp(22px,2.4vw,32px)]';
   return (
-    <div className={`relative isolate overflow-hidden ${className}`} style={{ background: t.bg }}>
+    <div className={`relative isolate overflow-hidden ${className}`} style={{ background: a.cover?.url ? '#eef0eb' : t.bg }}>
       {a.cover?.url ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={a.cover.url} srcSet={a.cover.srcset || undefined} alt={a.cover.alt || ''} loading={size === 'card' ? 'lazy' : 'eager'} width={a.cover.width || undefined} height={a.cover.height || undefined} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={a.cover.url} srcSet={a.cover.srcset || undefined} alt={a.cover.alt || ''} loading={size === 'card' ? 'lazy' : 'eager'} width={a.cover.width || undefined} height={a.cover.height || undefined} className="absolute inset-0 h-full w-full object-contain object-center" />
       ) : (
         <>
           <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-[.22]" style={{ backgroundImage: `radial-gradient(${t.accent} 1.1px, transparent 1.3px)`, backgroundSize: '18px 18px', maskImage: 'linear-gradient(200deg,#000 10%,transparent 65%)', WebkitMaskImage: 'linear-gradient(200deg,#000 10%,transparent 65%)' }} />
@@ -39,7 +39,7 @@ export function FeaturedArticle({ a, categories }: { a: Article; categories: Rec
   const cat = categoryLabel(a.category, categories);
   return (
     <Link href={blogHref(a.slug)} className="group grid gap-x-12 gap-y-6 text-ink no-underline lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center">
-      <Cover a={a} label={cat || 'Featured'} size="feature" className="aspect-[16/11] rounded-[28px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
+      <Cover a={a} label={cat || 'Featured'} size="feature" className="aspect-[1024/538] rounded-[24px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
       <div className="flex min-w-0 flex-col gap-4">
         <span className="self-start rounded-chip bg-lime px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] uppercase">Latest</span>
         {a.cover?.url ? <span className="font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1] font-semibold tracking-[-0.05em]">{a.title}</span> : null}
@@ -57,7 +57,7 @@ export function ArticleCard({ a, categories }: { a: Article; categories: Record<
   const cat = categoryLabel(a.category, categories);
   return (
     <Link href={blogHref(a.slug)} className="group flex min-w-0 flex-col gap-4 text-ink no-underline">
-      <Cover a={a} label={cat} className="aspect-[4/3] rounded-[22px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
+      <Cover a={a} label={cat} className="aspect-[1024/538] rounded-[18px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
       <span className="flex flex-col gap-2 px-1">
         {a.cover?.url ? <span className="font-display text-[19px] leading-[1.2] font-semibold tracking-[-0.045em]">{a.title}</span> : null}
         {a.excerpt ? <span className="line-clamp-2 text-[14.5px] leading-relaxed text-muted">{a.excerpt}</span> : null}
