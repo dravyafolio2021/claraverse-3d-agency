@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { SITE_URL } from '@/lib/site';
+import { HERO_GLOBE_RUNTIME } from '@/lib/hero-globe-runtime';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={GeistSans.variable} suppressHydrationWarning><a href="#main-content" className="skip-link">Skip to content</a>{children}</body></html>;
+  return <html lang="en"><body className={GeistSans.variable} suppressHydrationWarning><a href="#main-content" className="skip-link">Skip to content</a>{children}<script id="clara-globe-runtime" dangerouslySetInnerHTML={{__html:HERO_GLOBE_RUNTIME}} /></body></html>;
 }
