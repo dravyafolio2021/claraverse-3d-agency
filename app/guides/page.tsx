@@ -27,13 +27,13 @@ function Book({g}: {g: Guide}) {
 }
 function GuideCard({g}: {g: Guide}) {
   return <article className="guide-card">
-    <Link className="guide-card-visual editorial-dark" href={guideReaderHref(g)} aria-label={'Read ' + g.title}><Book g={g}/></Link>
+    <a className="guide-card-visual editorial-dark" href={guideReaderHref(g)} aria-label={'Read ' + g.title}><Book g={g}/></a>
     <div className="guide-card-info">
       <span className="guide-tag">{g.topic || label(g)}</span>
-      <h3><Link href={guideReaderHref(g)}>{g.title}</Link></h3>
+      <h3><a href={guideReaderHref(g)}>{g.title}</a></h3>
       {g.summary ? <p>{g.summary}</p> : null}
       <div className="guide-card-meta">{[chapterCount(g) ? chapterCount(g)+' chapters' : '',g.read_time].filter(Boolean).join(' · ')}</div>
-      <Link className="guide-read-link" href={guideReaderHref(g)}>Start reading <ArrowIcon size={15}/></Link>
+      <a className="guide-read-link" href={guideReaderHref(g)}>Start reading <ArrowIcon size={15}/></a>
     </div>
   </article>;
 }
@@ -66,7 +66,7 @@ export default async function GuidesPage() {
                 <h3>{featured.title}</h3>
                 {featured.summary ? <p>{featured.summary}</p> : null}
                 {featured.chapters?.length ? <ol className="guide-chapters">{featured.chapters.slice(0,4).map((c,i)=><li key={c.slug || i}><span>{String(i+1).padStart(2,'0')}</span><b>{c.label || c.title || 'Chapter '+(i+1)}</b>{c.locked ? <small aria-label="Locked">🔒</small> : null}</li>)}</ol> : null}
-                <Link href={guideReaderHref(featured)} className="editorial-cta guide-feature-button">Start reading {featured.read_time ? ' · '+featured.read_time : ''} <ArrowIcon size={15}/></Link>
+                <a href={guideReaderHref(featured)} className="editorial-cta guide-feature-button">Start reading {featured.read_time ? ' · '+featured.read_time : ''} <ArrowIcon size={15}/></a>
                 {featured.capture && featured.capture !== 'off' ? <small className="guide-note">Continue in the guide reader. Some chapters may require sign-up.</small> : null}
               </div>
             </article>
