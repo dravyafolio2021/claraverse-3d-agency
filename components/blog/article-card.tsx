@@ -18,57 +18,98 @@ type EditorialArt = (typeof EDITORIAL)[keyof typeof EDITORIAL];
 
 function EditorialCover({ art }: { art: EditorialArt }) {
   const {bg,ink,accent,motif} = art;
+  const display = 'var(--font-display), Arial, sans-serif';
+  const sans = 'var(--font-sans), Arial, sans-serif';
+  const title = (x:number,y:number,lines:readonly string[],size=62,color=ink) => <g style={{fontFamily:display}} fontSize={size} fontWeight="600" letterSpacing={-size*.045} fill={color}>{lines.map((line,i)=><text key={i} x={x} y={y+i*size*1.13}>{line}</text>)}</g>;
+  const label = (x:number,y:number,value:string,color=ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="23" fontWeight="600" letterSpacing="1.8">{value}</text>;
+  const small = (x:number,y:number,value:string,color=ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="25" fontWeight="500">{value}</text>;
   return <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1200 630" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="630" fill={bg}/>
-    <path d="M64 110H1136M64 534H1136" stroke={ink} strokeOpacity=".18" strokeWidth="1.5"/>
-    <text x="64" y="78" fill={ink} fontFamily="Arial,sans-serif" fontSize="19" fontWeight="600" letterSpacing="3">{art.category}</text>
-    <g fontFamily="Arial,Helvetica,sans-serif" fontSize="74" fontWeight="600" letterSpacing="-3.5" fill={ink}>
-      <text x="64" y="280">{art.lines[0]}</text>
-      <text x="64" y="367" fill={ink}>{art.lines[1]}</text>
-    </g>
-    <rect x="64" y="419" width="56" height="6" rx="3" fill={accent}/>
-    <g transform="translate(752 160)" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      {motif==='search' && <>
-        <rect x="4" y="25" width="336" height="300" rx="20" strokeOpacity=".36"/>
-        {[0,1,2].map(i=><g key={i} transform={'translate(26 '+(55+i*79)+')'}><rect width="42" height="42" rx="6" fill={accent} fillOpacity={.11} stroke={accent} strokeOpacity=".65"/><path d="M60 10H250M60 28H182" strokeOpacity=".32"/></g>)}
-        <circle cx="190" cy="158" r="89" fill={bg} fillOpacity=".87" stroke={accent} strokeWidth="8"/><path d="m254 222 69 69" stroke={accent} strokeWidth="15"/>
-        <path d="m153 158 24 24 49-54" stroke={accent} strokeWidth="8"/>
-      </>}
-      {motif==='sprint' && <>
-        <path d="M12 280H336M12 280V25" strokeOpacity=".35"/>
-        {[0,1,2,3].map(i=><g key={i}><rect x={29+i*77} y={215-i*48} width="53" height={65+i*48} rx="8" fill={i===3?accent:ink} fillOpacity={i===3?1:.12} stroke="none"/><circle cx={55+i*77} cy={195-i*48} r="6" fill={accent} stroke="none"/></g>)}
-        <path d="M55 195 132 147 209 99 286 51" stroke={accent} strokeWidth="4"/>
-      </>}
-      {motif==='mobile' && <>
-        <rect x="82" y="0" width="190" height="340" rx="27" fill={bg} strokeWidth="5"/>
-        <rect x="101" y="32" width="152" height="138" rx="9" fill={accent} fillOpacity=".16" stroke="none"/>
-        <path d="M125 13H229M104 198H238M104 219H208M104 242H179" strokeOpacity=".45"/>
-        <rect x="104" y="267" width="146" height="36" rx="9" fill={accent} stroke="none"/>
-        <circle cx="272" cy="244" r="38" fill={bg} stroke={accent} strokeWidth="4"/><path d="m257 244 11 11 20-23" stroke={accent} strokeWidth="5"/>
-      </>}
-      {motif==='funnel' && <>
-        <path d="M12 25H338L286 111H64Z" fill={accent} fillOpacity=".18"/>
-        <path d="M78 135H272L233 209H117Z" fill={accent} fillOpacity=".3"/>
-        <path d="M128 233H222L199 304H151Z" fill={accent} fillOpacity=".55"/>
-        <path d="M286 115 338 146M234 211 284 242" stroke={accent} strokeWidth="3" strokeDasharray="6 9"/>
-        <circle cx="341" cy="148" r="9" fill={accent} stroke="none"/><circle cx="287" cy="244" r="9" fill={accent} stroke="none"/>
-      </>}
-      {motif==='stack' && <>
-        {[0,1,2].map(i=><g key={i} transform={'translate('+(22+i*20)+' '+(4+i*91)+')'}><rect width="280" height="74" rx="10" fill={bg} stroke={accent} strokeOpacity={.8-i*.18}/><path d="M21 27H141M21 46H105" strokeOpacity=".4"/><path d="m230 37 10 10 19-21" stroke={accent} strokeWidth="4"/></g>)}
-        <path d="M8 14V283M8 14h8M8 283h8" strokeOpacity=".45"/>
-      </>}
-      {motif==='compare' && <>
-        <rect x="10" y="48" width="147" height="244" rx="13" strokeOpacity=".4"/>
-        <rect x="185" y="6" width="159" height="286" rx="13" strokeWidth="4"/>
-        <path d="M26 75H141M201 34H328" strokeOpacity=".4"/>
-        <rect x="26" y="92" width="115" height="82" rx="5" fill={ink} fillOpacity=".08" stroke="none"/>
-        <rect x="201" y="51" width="127" height="124" rx="6" fill={accent} fillOpacity=".24" stroke="none"/>
-        <path d="M26 194H141M26 211H104M201 197H328M201 215H290" strokeOpacity=".45"/>
-        <rect x="201" y="238" width="127" height="32" rx="6" fill={accent} stroke="none"/>
-        <path d="M144 155H195m-10-10 10 10-10 10" stroke={accent} strokeWidth="5"/>
-      </>}
-    </g>
-    <text x="64" y="576" fill={ink} opacity=".65" fontFamily="Arial,sans-serif" fontSize="17" letterSpacing="2">FIELD NOTES</text>
+    {motif==='search' && <>
+      <path d="M730 0H1200V630H730Z" fill="#1C392B"/>
+      {[0,1,2,3,4].map(i=><circle key={i} cx="970" cy="315" r={90+i*52} fill="none" stroke="#D6E8C6" strokeOpacity=".09" strokeWidth="1.5"/>)}
+      {label(65,79,'AI SEARCH / SHOPIFY',accent)}
+      {title(65,242,['Found by','AI search.'],78)}
+      {small(69,444,'A practical readiness audit','#C9D8C9')}
+      <path d="M69 487H126" stroke={accent} strokeWidth="7" strokeLinecap="round"/>
+      <g transform="translate(710 130) rotate(-6 200 170)">
+        <rect x="8" y="15" width="404" height="336" rx="26" fill="#081710" opacity=".45"/>
+        <rect width="404" height="336" rx="26" fill="#F1F5EC"/>
+        <rect x="24" y="24" width="356" height="56" rx="13" fill="#DCE7D7"/>
+        <circle cx="52" cy="52" r="12" fill="none" stroke="#254332" strokeWidth="3"/><path d="m61 61 10 10" stroke="#254332" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M90 52H285" stroke="#779180" strokeWidth="5" strokeLinecap="round"/>
+        {[0,1,2].map(i=><g key={i} transform={'translate(24 '+(101+i*71)+')'}><rect width="356" height="57" rx="10" fill={i===0?'#D0EAB0':'#FFFFFF'}/><rect x="12" y="12" width="35" height="33" rx="6" fill="#66875D" opacity={i===0?1:.25}/><path d="M65 20H210M65 37H170" stroke="#254332" opacity=".45" strokeWidth="4" strokeLinecap="round"/>{i===0&&<path d="m310 27 9 9 17-18" fill="none" stroke="#244A1A" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>}</g>)}
+      </g>
+      <g transform="translate(1030 420)"><circle r="66" fill={accent}/><path d="M0-36V36M-36 0H36M-25-25 25 25M25-25-25 25" stroke="#173923" strokeWidth="5" strokeLinecap="round"/></g>
+    </>}
+    {motif==='sprint' && <>
+      {label(64,76,'THE CRO SPRINT', '#765738')}
+      <path d="M64 105H1136" stroke={ink} strokeOpacity=".18" strokeWidth="2"/>
+      <text x="52" y="367" fill={ink} style={{fontFamily:display}} fontSize="252" fontWeight="600" letterSpacing="-20">30</text>
+      <text x="405" y="365" fill="#99704B" style={{fontFamily:display}} fontSize="61" fontWeight="600" letterSpacing="-4">days.</text>
+      {title(662,215,['Test. Learn.','Release.'],59)}
+      {small(666,365,'A structured testing plan')}
+      <g transform="translate(64 443)">
+        {['Audit','Fix','Release','Measure'].map((name,i)=><g key={name} transform={'translate('+i*271+' 0)'}><rect width="252" height="117" rx="13" fill={i===3?'#332E26':'#F7F3EA'} stroke="#B5A38D" strokeOpacity=".5"/><text x="19" y="34" fill={i===3?'#DAB994':'#87684C'} style={{fontFamily:sans}} fontSize="21" fontWeight="600">0{i+1}</text><text x="19" y="86" fill={i===3?'#F7F3EA':ink} style={{fontFamily:sans}} fontSize="33" fontWeight="600">{name}</text></g>)}
+      </g>
+    </>}
+    {motif==='mobile' && <>
+      <rect width="510" height="630" fill="#C7D9BD"/>
+      <circle cx="250" cy="315" r="220" fill="#E8F0E1"/>
+      <circle cx="250" cy="315" r="192" fill="none" stroke="#65865D" strokeOpacity=".2" strokeWidth="2"/>
+      <g transform="translate(126 62) rotate(-8 128 249)">
+        <rect x="12" y="15" width="250" height="492" rx="37" fill="#173923" opacity=".13"/>
+        <rect width="250" height="492" rx="37" fill="#173923"/>
+        <rect x="10" y="10" width="230" height="472" rx="29" fill="#F9FAF5"/>
+        <rect x="92" y="21" width="66" height="13" rx="7" fill="#173923"/>
+        <rect x="25" y="58" width="200" height="204" rx="12" fill="#E2E8D7"/>
+        <ellipse cx="125" cy="234" rx="63" ry="12" fill="#83987B" opacity=".2"/>
+        <rect x="87" y="99" width="76" height="122" rx="18" fill="#77916A"/><rect x="103" y="76" width="44" height="32" rx="7" fill="#344F32"/><rect x="97" y="139" width="56" height="38" rx="5" fill="#E4E8D8"/>
+        <path d="M28 287H188M28 307H132" stroke="#344F32" strokeOpacity=".6" strokeWidth="6" strokeLinecap="round"/>
+        {[0,1,2].map(i=><rect key={i} x={28+i*47} y="335" width="35" height="30" rx="5" fill={i===0?'#B3D28C':'#E6E9E2'} stroke="#79936E" strokeOpacity=".6"/>)}
+        <rect x="26" y="391" width="198" height="50" rx="11" fill="#244A1A"/><path d="M75 416H175" stroke="#F3F6ED" strokeWidth="5" strokeLinecap="round"/>
+      </g>
+      <g transform="translate(397 416)"><circle r="51" fill="#244A1A"/><path d="m-21 0 14 14 29-32" fill="none" stroke="#D5F5A3" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></g>
+      {label(566,84,'MOBILE COMMERCE','#476E42')}
+      {title(563,252,['The mobile','PDP audit.'],65)}
+      {small(568,426,'Clarity. Trust. Conversion.')}
+      <path d="M568 477H1130" stroke="#54813E" strokeOpacity=".35" strokeWidth="2"/>
+    </>}
+    {motif==='funnel' && <>
+      {label(64,77,'CONVERSION DIAGNOSTICS','#506C7E')}
+      {title(63,187,['Where revenue leaks.'],66)}
+      <path d="M64 225H1136" stroke={ink} strokeOpacity=".2" strokeWidth="2"/>
+      <g transform="translate(64 281)">
+        {['Product page','Cart','Checkout'].map((name,i)=><g key={name} transform={'translate('+(i*376)+' 0)'}><rect width="320" height="201" rx="18" fill={i===2?'#263E4B':'#F2F5F5'} stroke="#8AA1AE" strokeOpacity=".5"/><text x="24" y="45" fill={i===2?'#ADC4CD':'#637F90'} style={{fontFamily:sans}} fontSize="22" fontWeight="600">0{i+1}</text><text x="24" y="104" fill={i===2?'#F6F8F7':ink} style={{fontFamily:sans}} fontSize="33" fontWeight="600">{name}</text><rect x="24" y="141" width="272" height="13" rx="6" fill={i===2?'#647B87':'#C8D5DB'}/><rect x="24" y="141" width={i===0?232:i===1?164:106} height="13" rx="6" fill={i===2?'#BBDE9E':'#668496'}/>{i<2&&<g><path d="M321 100H369" stroke="#506C7E" strokeWidth="3" strokeDasharray="5 5"/><circle cx="347" cy="100" r="10" fill="#D7A27E" stroke={bg} strokeWidth="3"/></g>}</g>)}
+      </g>
+      {small(64,556,'Find the friction before you fix the funnel.','#506C7E')}
+    </>}
+    {motif==='stack' && <>
+      <rect x="0" y="0" width="501" height="630" fill="#243B30"/>
+      <path d="M0 490 501 185M0 550 501 245M0 610 501 305" stroke="#A6C5A1" strokeOpacity=".09" strokeWidth="2"/>
+      <g transform="translate(72 91) rotate(-8 180 220)">
+        <rect x="30" y="29" width="325" height="420" rx="21" fill="#B4D0AB" opacity=".26"/>
+        <rect x="14" y="14" width="325" height="420" rx="21" fill="#CAD7C8"/>
+        <rect width="325" height="420" rx="21" fill="#F2F5EA"/>
+        <rect x="29" y="29" width="84" height="12" rx="6" fill="#72936A"/>
+        <text x="29" y="99" fill="#20372A" style={{fontFamily:display}} fontWeight="600" fontSize="32">Handoff</text>
+        {['Architecture','Integrations','QA & release','Documentation'].map((name,i)=><g key={name} transform={'translate(28 '+(133+i*61)+')'}><rect width="269" height="46" rx="8" fill="#DEE7D9"/><rect x="11" y="11" width="24" height="24" rx="5" fill="#B5D796"/><path d="m16 23 5 5 9-11" fill="none" stroke="#244A1A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/><text x="47" y="30" fill="#294334" style={{fontFamily:sans}} fontSize="19" fontWeight="600">{name}</text></g>)}
+      </g>
+      {label(557,84,'SHOPIFY ENGINEERING',accent)}
+      {title(555,231,['Built to','be handed','over.'],64)}
+      {small(558,501,'An engineering checklist','#C1D3C1')}
+    </>}
+    {motif==='compare' && <>
+      {label(64,77,'REDESIGN / INVESTMENT','#856344')}
+      {title(64,208,['The economics','of a redesign.'],63)}
+      {small(67,385,'Budget with the scope in mind.','#856344')}
+      <path d="M67 440H466" stroke="#99704B" strokeOpacity=".55" strokeWidth="2"/>
+      <g transform="translate(650 104)">
+        {['Targeted fixes','Theme redesign','Custom build'].map((name,i)=><g key={name} transform={'translate('+(i*24)+' '+(i*134)+')'}><rect width="410" height="115" rx="15" fill={i===2?'#3D3329':'#F8F5EE'} stroke="#B9A78F" strokeOpacity=".6"/><text x="23" y="35" fill={i===2?'#D5BD9E':'#99704B'} style={{fontFamily:sans}} fontSize="21" fontWeight="600">0{i+1} / SCOPE</text><text x="23" y="84" fill={i===2?'#F8F5EE':ink} style={{fontFamily:sans}} fontSize="30" fontWeight="600">{name}</text><path d="M364 70h20m-8-8 8 8-8 8" stroke={i===2?'#D5BD9E':'#99704B'} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/></g>)}
+      </g>
+      <path d="M64 553H1136" stroke={ink} strokeOpacity=".15" strokeWidth="2"/>
+      {label(64,591,'SHOPIFY REDESIGN · INDIA','#856344')}
+    </>}
   </svg>;
 }
 
