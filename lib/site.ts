@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://claraverse-3d-agency.vercel.app';
+export const SITE_URL = 'https://claraverse.in';
 export const SITE_NAME = 'Claraverse';
 export const CONTACT_EMAIL = 'hello@claraverse.in';
 
