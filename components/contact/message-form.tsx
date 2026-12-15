@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ArrowIcon, Button } from '@/components/brand';
 import { Field } from '@/components/site/lead-form';
 import { coraBrowser } from '@/lib/cora-browser';
@@ -8,6 +8,7 @@ import { contact } from '@/lib/site-data';
 import { cn } from '@/lib/utils';
 
 const TOPICS = ['General', 'Existing client', 'Partnership', 'Careers', 'Press'] as const;
+const CONTACT_FORM_KEY = 'frm_f99851f0';
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 /** General contact form for anything that isn't a new project. Sends to Cora; falls back to email. */
@@ -17,11 +18,13 @@ export function MessageForm() {
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const msgId = useId();
+  const request = useRef<{ signature: string; id: string } | null>(null);
+  const inFlight = useRef(false);
 
   const errors = {
     name: v.name.trim() ? '' : 'Tell us your name',
     email: EMAIL.test(v.email.trim()) ? '' : 'Enter a valid email',
-    msg: v.msg.trim().length > 4 ? '' : 'Add a short message',
+    msg: v.msg.trim().length < 5 ? 'Add a short message' : v.msg.trim().length > 2000 ? 'Keep your message under 2,000 characters' : '',
   };
   const shown = tried ? errors : { name: '', email: '', msg: '' };
   const set = (k: keyof typeof v) => (val: string) => setV((s) => ({ ...s, [k]: val }));
@@ -29,15 +32,31 @@ export function MessageForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (Object.values(errors).some(Boolean)) return setTried(true);
+    if (inFlight.current) return;
+    inFlight.current = true;
     setStatus('sending');
     try {
-      await coraBrowser().leads.create(
-        { name: v.name.trim(), email: v.email.trim(), message: `[${TOPICS[topic]}] ${v.msg.trim()}`, source: 'contact-message', topic: TOPICS[topic], company: v.company.trim() || undefined },
-        { page: window.location.pathname },
-      );
+      const values = { topic: TOPICS[topic], name: v.name.trim(), email: v.email.trim(), company: v.company.trim(), message: v.msg.trim() };
+      const signature = JSON.stringify(values);
+      if (request.current?.signature !== signature) {
+        request.current = { signature, id: crypto.randomUUID() };
+      }
+      const page = new URL(window.location.href);
+      const utm = Object.fromEntries(['source', 'medium', 'campaign', 'term', 'content'].flatMap((key) => {
+        const value = page.searchParams.get(`utm_${key}`);
+        return value ? [[key, value]] : [];
+      }));
+      const submission = await coraBrowser().forms.submit(CONTACT_FORM_KEY, values, {
+        idempotencyKey: request.current.id,
+        page: `${page.origin}${page.pathname}`,
+        utm,
+      });
+      if (submission.status !== 'received' || !submission.id) throw new Error('No submission receipt');
       setStatus('sent');
     } catch {
       setStatus('failed');
+    } finally {
+      inFlight.current = false;
     }
   }
 
@@ -62,6 +81,7 @@ export function MessageForm() {
           <Button
             variant="soft"
             onClick={() => {
+              request.current = null;
               setV({ name: '', email: '', company: '', msg: '' });
               setTried(false);
               setStatus('idle');
@@ -109,6 +129,7 @@ export function MessageForm() {
         <textarea
           id={msgId}
           rows={5}
+          maxLength={2000}
           value={v.msg}
           placeholder="How can we help?"
           aria-invalid={!!shown.msg}
