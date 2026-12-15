@@ -8,7 +8,7 @@ const assetPrefix =
   'https://claraverse.in/wp-content/uploads/cora-nextjs-builds/theme_57/out';
 
 const nextConfig: NextConfig = {
-  ...(process.env.NODE_ENV === 'production' ? { assetPrefix, experimental: { workerThreads: true } } : {}),
+  ...(process.env.NODE_ENV === 'production' ? { assetPrefix } : {}),
 };
 
 export default nextConfig;
