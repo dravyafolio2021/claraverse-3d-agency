@@ -20,9 +20,9 @@ function EditorialCover({ art }: { art: EditorialArt }) {
   const {bg,ink,accent,motif} = art;
   const display = 'var(--font-display), Arial, sans-serif';
   const sans = 'var(--font-sans), Arial, sans-serif';
-  const title = (x:number,y:number,lines:readonly string[],size=62,color=ink) => <g style={{fontFamily:display}} fontSize={size} fontWeight="600" letterSpacing={-size*.045} fill={color}>{lines.map((line,i)=><text key={i} x={x} y={y+i*size*1.13}>{line}</text>)}</g>;
-  const label = (x:number,y:number,value:string,color=ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="23" fontWeight="600" letterSpacing="1.8">{value}</text>;
-  const small = (x:number,y:number,value:string,color=ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="25" fontWeight="500">{value}</text>;
+  const title = (x:number,y:number,lines:readonly string[],size=62,color: string = ink) => <g style={{fontFamily:display}} fontSize={size} fontWeight="600" letterSpacing={-size*.045} fill={color}>{lines.map((line,i)=><text key={i} x={x} y={y+i*size*1.13}>{line}</text>)}</g>;
+  const label = (x:number,y:number,value:string,color: string = ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="23" fontWeight="600" letterSpacing="1.8">{value}</text>;
+  const small = (x:number,y:number,value:string,color: string = ink) => <text x={x} y={y} fill={color} style={{fontFamily:sans}} fontSize="25" fontWeight="500">{value}</text>;
   return <svg className="absolute inset-0 block h-full w-full" viewBox="0 0 1200 630" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="630" fill={bg}/>
     {motif==='search' && <>
@@ -116,7 +116,7 @@ function EditorialCover({ art }: { art: EditorialArt }) {
 /** The article's cover image, or a typographic cover built from its title when it has none. */
 export function Cover({ a, label, size = 'card', className = '' }: { a: Article; label?: string; size?: 'card' | 'feature' | 'hero'; className?: string }) {
   const t = articleTile(a);
-  const art = EDITORIAL[a.slug as keyof typeof EDITORIAL];
+  const art = Object.hasOwn(EDITORIAL, a.slug) ? EDITORIAL[a.slug as keyof typeof EDITORIAL] : undefined;
   const fs = size === 'card' ? 'text-[clamp(20px,1.9vw,26px)]' : size === 'feature' ? 'text-[clamp(24px,3vw,42px)]' : 'text-[clamp(22px,2.4vw,32px)]';
   return (
     <div className={`relative isolate overflow-hidden ${className}`} style={{ background: art?.bg || (a.cover?.url ? '#eef0eb' : t.bg) }}>
@@ -153,7 +153,7 @@ export function FeaturedArticle({ a, categories }: { a: Article; categories: Rec
       <Cover a={a} label={cat || 'Featured'} size="feature" className="aspect-[1024/538] rounded-[24px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
       <div className="flex min-w-0 flex-col gap-4">
         <span className="self-start rounded-chip bg-lime px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] uppercase">Latest</span>
-        {a.cover?.url ? <span className="font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1] font-semibold tracking-[-0.05em]">{a.title}</span> : null}
+        {(a.cover?.url || Object.hasOwn(EDITORIAL, a.slug)) ? <span className="font-display text-[clamp(24px,2.6vw,34px)] leading-[1.1] font-semibold tracking-[-0.05em]">{a.title}</span> : null}
         {a.excerpt ? <span className="line-clamp-4 text-[17px] leading-relaxed text-muted">{a.excerpt}</span> : null}
         <span className="text-[13px] text-sage">{meta(a, true)}</span>
         <span className="mt-2 inline-flex items-center gap-2 font-semibold text-forest">
@@ -170,8 +170,8 @@ export function ArticleCard({ a, categories }: { a: Article; categories: Record<
     <Link href={blogHref(a.slug)} className="group flex min-w-0 flex-col gap-4 text-ink no-underline">
       <Cover a={a} label={cat} className="aspect-[1024/538] rounded-[18px] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-1.5" />
       <span className="flex flex-col gap-2 px-1">
-        {a.cover?.url ? <span className="font-display text-[19px] leading-[1.2] font-semibold tracking-[-0.045em]">{a.title}</span> : null}
-        {a.excerpt ? <span className="line-clamp-2 text-[14.5px] leading-relaxed text-muted">{a.excerpt}</span> : null}
+        {(a.cover?.url || Object.hasOwn(EDITORIAL, a.slug)) ? <span className="line-clamp-2 font-display text-[19px] leading-[1.2] font-semibold tracking-[-0.045em]">{a.title}</span> : null}
+        {a.excerpt ? <span className="line-clamp-3 text-[14.5px] leading-relaxed text-muted">{a.excerpt}</span> : null}
         <span className="text-[12.5px] text-sage">{meta(a)}</span>
       </span>
     </Link>
