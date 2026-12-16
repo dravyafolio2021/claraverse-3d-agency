@@ -1,0 +1,25 @@
+{
+    "name": "Cora live preview",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+    "features": {
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "forwardPorts": [
+        3000
+    ],
+    "portsAttributes": {
+        "3000": {
+            "label": "Cora live preview",
+            "onAutoForward": "silent"
+        }
+    },
+    "containerEnv": {
+        "CORA_PREVIEW_BRANCH": "cora-live/56",
+        "NEXT_TELEMETRY_DISABLED": "1"
+    },
+    "postCreateCommand": "bash .devcontainer/cora-preview/cora.sh setup",
+    "postStartCommand": "bash .devcontainer/cora-preview/cora.sh start",
+    "hostRequirements": {
+        "cpus": 2
+    }
+}
