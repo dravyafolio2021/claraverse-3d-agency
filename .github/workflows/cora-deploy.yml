@@ -33,7 +33,7 @@ jobs:
         shell: bash
         working-directory: '.'
     env:
-      CORA_OIDC_URL: 'https://cx.claraverse.in/wp-json/cora-sites/v1/deploy/oidc'
+      CORA_OIDC_URL: 'https://claraverse.in/wp-json/cora-sites/v1/deploy/oidc'
       CORA_AUDIENCE: 'cora:claraverse.in'
       CORA_THEME_REF: 'cr_151b1bd99c961458bfcaf231'
       CORA_BRANCH: 'redesign/blog-guides'
