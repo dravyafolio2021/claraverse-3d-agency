@@ -107,6 +107,10 @@ ${eslint}  return {
     output: 'export',
     trailingSlash: base.trailingSlash ?? true,
     images: { ...(base.images || {}), unoptimized: true },
+    // Cora serves the export from its uploads folder. Turbopack's runtime only boots when its chunk URLs match the
+    // <script> URLs in the HTML, so build with that folder as the asset prefix (Cora sends it per theme); a project's
+    // own assetPrefix wins.
+    ...(!base.assetPrefix && process.env.CORA_NEXT_ASSET_PREFIX ? { assetPrefix: process.env.CORA_NEXT_ASSET_PREFIX } : {}),
     // Type errors are checked by the workflow's own "Type check" step (tsc, set-aside files excluded), which blocks the
     // upload in enforce mode. next build cannot do it here: the API routes moved aside for static hosting break its check.
     typescript: { ...(base.typescript || {}), ignoreBuildErrors: true },
